@@ -101,6 +101,14 @@ details.card[open] summary{margin-bottom:8px}
 @media(min-width:620px){.sigs{grid-template-columns:1fr 1fr}}
 .foot{margin-top:24px;font-size:15px;color:var(--mu)}
 .foot .cr{margin-top:6px}
+.blank{display:inline-block;min-width:140px;border-bottom:1px solid var(--tx);height:1.2em;vertical-align:baseline}
+.blank.wide{min-width:260px}
+.dq{margin:0 0 14px;padding:0 0 6px;border-bottom:1px solid var(--bd)}
+.dqi{margin:0 0 4px}
+.dl{margin:6px 0}
+.she{font-size:14px;color:var(--mu);margin:6px 0 2px}
+.dt{white-space:pre-wrap;padding:4px 0}
+.dw{height:6.5em}
 .print-only{display:none}
 .sr{position:absolute;left:-9999px}
 @media print{
@@ -121,6 +129,9 @@ details.card[open] summary{margin-bottom:8px}
  .sheet .shl{margin:6px 0}
  .sheet .shl.small{font-size:10.5pt}
  .namebox.wide{min-width:340px}
+ .dq{break-inside:avoid;page-break-inside:avoid;border-color:#000}
+ .dw{height:6.5em;border:0}
+ .she{color:#333}
  body.pm .wrap>*{display:none!important}
  body.pm .wrap>.po,body.pm .wrap>.foot{display:block!important}
  body.pm .wrap>.po .no-print{display:none!important}

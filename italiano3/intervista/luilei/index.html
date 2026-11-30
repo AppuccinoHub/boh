@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boh · Intervista · Step 3a · Lui/Lei helper</title>
+<!-- Boh · Italiano 3 · Intervista a un parente più grande · Step 3a · Lui/Lei helper — created by Assunta Scotto, 2026-11-30. © 2026 Assunta Scotto. Not for redistribution. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Manrope:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-author="Assunta Scotto" data-created="2026-11-30" data-project="boh-italiano3-intervista">
+<div class="wrap">
+  <div class="top no-print"><a class="back" href="../">&larr; Project home</a></div>
+  <p class="eyebrow">Step 3a of 3</p>
+  <h1>Lui/Lei helper</h1>
+  <p class="lede">Your person answered about <b>themselves</b> ("I went..."). Your project is about <b>them</b> ("She went..."). Change each answer into one short sentence in the <b>third person</b> (lui/lei).</p>
+  <noscript><p class="note bad">This page needs JavaScript. Please turn it on and reload.</p></noscript>
+
+  <section class="card" aria-labelledby="exh">
+    <h2 id="exh">Example</h2>
+    <p lang="it"><b>Question:</b> Dove sei andato a scuola?<br>
+    <b>They said:</b> Sono andato a Montclair State University per scuola.<br>
+    <b>Your sentence:</b> È andato a MSU.</p>
+    <p class="mu">Two changes: <b>sono</b> became <b>è</b>, and the answer is now about him, not "I". The sentence is short: one idea.</p>
+  </section>
+
+  <details class="card" open>
+    <summary>Change "I" into lui/lei</summary>
+    <ul lang="it" style="padding-left:22px;margin:8px 0">
+      <li><b>io</b> → lui / lei (you can usually leave it out)</li>
+      <li><b>sono</b> → <b>è</b> · Sono nato → È nato · Sono andata → È andata</li>
+      <li><b>ho</b> → <b>ha</b> · Ho visto → Ha visto</li>
+      <li><b>ero</b> → <b>era</b> · <b>avevo</b> → <b>aveva</b></li>
+      <li>-avo → <b>-ava</b> · -evo → <b>-eva</b> · -ivo → <b>-iva</b> · abitavo → abitava · facevo → faceva · dormivo → dormiva</li>
+      <li><b>mio / mia / miei / mie</b> → <b>suo / sua / suoi / sue</b> · la mia casa → la sua casa</li>
+      <li><b>mi</b> → <b>si</b> · mi chiamavo → si chiamava · mi sono sposato → si è sposato</li>
+    </ul>
+    <p class="mu">Choose one gender and keep it: nato / nata, andato / andata, piccolo / piccola. Long answer? Use <a href="../semplice/">Make it simple</a>: key fact, one idea per sentence.</p>
+  </details>
+
+  <div id="list"></div>
+
+  <section class="card" id="sendbox" aria-labelledby="sh">
+    <h2 id="sh">Next</h2>
+    <div class="counter" id="llcnt" style="position:static;border:0;padding:0;margin:0 0 8px" aria-live="polite"></div>
+    <div class="row">
+      <button type="button" class="btn pri" id="send">Put my sentences in my report</button>
+      <a class="btn" href="../rapporto/">Go to my report</a>
+    </div>
+    <p class="mu" id="sendmsg" aria-live="polite" style="margin-top:8px"></p>
+  </section>
+</div>
+<script src="../app.js"></script>
+<script>
+(function(){
+  var st=INT.state(), esc=INT.esc, items=INT.chosen(st), list=document.getElementById('list');
+  var MAP={io:'(leave it out, or use lui/lei)',sono:'è',ho:'ha',mio:'suo',mia:'sua',miei:'suoi',mie:'sue',mi:'si'};
+  var VO='avevo ero andavo abitavo giocavo facevo mangiavo studiavo lavoravo passavo cucinavo parlavo ascoltavo ballavo cantavo leggevo vivevo dormivo dicevo volevo potevo dovevo vedevo compravo aiutavo guardavo usavo portavo preparavo vendevo stavo uscivo venivo tornavo frequentavo cambiavo cominciavo finivo imparavo viaggiavo'.split(' ');
+  VO.forEach(function(w){ MAP[w]=w.slice(0,-1)+'a'; });
+  function hints(t){
+    var out=[], seen={};
+    (t.toLowerCase().match(/[a-zàèéìòù']+/g)||[]).forEach(function(w){
+      if(MAP.hasOwnProperty(w)&&!seen[w]){
+        seen[w]=1;
+        out.push('"'+w+'" is the "I" form. For one person try: '+MAP[w]+'.'+(w==='sono'?' (If you mean several people, sono is correct.)':''));
+      }
+    });
+    return out;
+  }
+  if(!items.length){
+    list.innerHTML='<p class="note warn">You have not chosen any questions yet. <a href="../domande/">Go to Step 1</a> to choose them.</p>';
+  }else{
+    list.innerHTML=items.map(function(q,i){
+      var note=(st.notes[q.id]||'').trim();
+      return '<section class="card" aria-labelledby="q'+i+'">'+
+        '<h2 id="q'+i+'" style="font-size:17px"><span class="mu">'+(i+1)+'.</span> <span lang="it">'+esc(q.it)+'</span></h2>'+
+        '<p class="mu" style="margin:0 0 4px">What they said (your notes):</p>'+
+        '<div class="note info" style="white-space:pre-wrap;margin:0 0 10px">'+(note?esc(note):'No note yet. <a href="../appunti/">Add it in Step 2</a>.')+'</div>'+
+        '<label for="s'+i+'"><b>My sentence (lui/lei)</b></label>'+
+        '<textarea id="s'+i+'" data-q="'+esc(String(q.id))+'" spellcheck="false" autocomplete="off" style="min-height:84px" placeholder="'+esc(q.st||'Write one short sentence')+'"></textarea>'+
+        '<div class="row" style="margin-top:6px">'+(q.st?'<button type="button" class="btn" data-st="'+i+'">Use the starter</button>':'')+'</div>'+
+        '<div id="a'+i+'" class="acc-slot"></div>'+
+        '<p class="note warn" id="h'+i+'" hidden></p></section>';
+    }).join('');
+    items.forEach(function(q,i){
+      var t=document.getElementById('s'+i), h=document.getElementById('h'+i);
+      t.value=st.ll[q.id]||'';
+      function chk(){
+        var m=hints(t.value);
+        if(m.length){ h.hidden=false; h.innerHTML=m.map(esc).join('<br>'); } else { h.hidden=true; }
+      }
+      t.addEventListener('input',function(){ st.ll[q.id]=t.value; INT.commit(st); chk(); count(); });
+      chk();
+    });
+    list.addEventListener('click',function(e){
+      var b=e.target.closest('[data-st]'); if(!b)return;
+      var i=+b.getAttribute('data-st'), t=document.getElementById('s'+i);
+      if(!t.value.trim()){ t.value=items[i].st; t.dispatchEvent(new Event('input',{bubbles:true})); }
+      t.focus();
+    });
+    var firstT=document.getElementById('s0'); 
+  }
+  function count(){
+    var n=0; items.forEach(function(q){ if((st.ll[q.id]||'').trim())n++; });
+    document.getElementById('llcnt').innerHTML='<span class="cc'+(n===items.length&&n>0?' ok':'')+'"><b>Sentences</b> '+n+'/'+items.length+(n===items.length&&n>0?' ✓':'')+'</span>';
+  }
+  count();
+  var armed=false;
+  document.getElementById('send').addEventListener('click',function(){
+    var m=document.getElementById('sendmsg'), b=this;
+    var lines=items.map(function(q){return (st.ll[q.id]||'').trim();}).filter(Boolean);
+    if(!lines.length){ m.textContent='Write at least one sentence first.'; return; }
+    if(st.report&&st.report.trim()&&!armed){
+      armed=true; b.textContent='Replace my report with these sentences';
+      m.textContent='Your report already has text. Press the button again to replace it.'; return;
+    }
+    st.report=lines.join('\n'); INT.commit(st); armed=false; b.textContent='Put my sentences in my report';
+    m.innerHTML='Done. '+lines.length+' sentence'+(lines.length===1?'':'s')+' are in <a href="../rapporto/">your report</a>.';
+  });
+  INT.footer();
+})();
+</script>
+</body>
+</html>

@@ -131,6 +131,8 @@
     s.notes = s.notes && typeof s.notes === "object" ? s.notes : {};
     s.checks = s.checks && typeof s.checks === "object" ? s.checks : {};
     s.report = typeof s.report === "string" ? s.report : "";
+    s.ll = s.ll && typeof s.ll === "object" ? s.ll : {};
+    s.doc = s.doc && typeof s.doc === "object" ? s.doc : {};
     return s;
   }
   function commit(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); return true; } catch (e) { return false; } }

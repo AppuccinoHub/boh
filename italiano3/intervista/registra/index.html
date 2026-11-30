@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boh · Intervista · Record your project</title>
+<!-- Boh · Italiano 3 · Intervista a un parente più grande · Record your project — created by Assunta Scotto, 2026-11-30. © 2026 Assunta Scotto. Not for redistribution. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Manrope:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-author="Assunta Scotto" data-created="2026-11-30" data-project="boh-italiano3-intervista">
+<div class="wrap">
+  <div class="top no-print"><a class="back" href="../">&larr; Project home</a></div>
+  <p class="eyebrow">Recording</p>
+  <h1>Record your project</h1>
+  <p class="lede">Record yourself presenting your report in Italian (1 to 2 minutes). The recording stays on your device. Nothing is sent anywhere. When you are done, you download it and attach it in Google Classroom.</p>
+  <noscript><p class="note bad">This page needs JavaScript. Please turn it on and reload.</p></noscript>
+
+  <section class="card" aria-labelledby="gh">
+    <h2 id="gh">Get ready</h2>
+    <label class="chk"><input type="checkbox" data-k="rc1"> I am in a quiet place.</label>
+    <label class="chk"><input type="checkbox" data-k="rc2"> I read my report out loud once before I record.</label>
+    <label class="chk"><input type="checkbox" data-k="rc3"> I will say only what my person is comfortable sharing: no address or phone number.</label>
+    <details style="margin-top:8px"><summary class="lnk" style="display:flex">Show my report to read from</summary><div id="rpt" lang="it" style="white-space:pre-wrap;font-size:19px;line-height:1.7;margin-top:8px"></div></details>
+  </section>
+
+  <section class="card" aria-labelledby="rh">
+    <h2 id="rh">Record</h2>
+    <label for="nm"><b>My name</b> <span class="mu">(used in the file name)</span></label>
+    <input type="text" id="nm" autocomplete="off" maxlength="40">
+    <div class="timer" id="tm" aria-live="off" style="font-size:40px;font-weight:800;margin:14px 0 4px">0:00</div>
+    <p class="mu" id="stat" aria-live="polite" style="margin:0 0 10px">Press Start. Your browser will ask to use the microphone. Choose Allow.</p>
+    <div class="row">
+      <button type="button" class="btn pri" id="start">Start recording</button>
+      <button type="button" class="btn" id="stop" disabled>Stop</button>
+      <button type="button" class="btn" id="again" hidden>Record again</button>
+    </div>
+    <p class="note bad" id="err" role="alert" hidden></p>
+    <div id="done" hidden style="margin-top:14px">
+      <p style="margin:0 0 6px"><b>Listen to it.</b> If it is good, download it.</p>
+      <audio id="pl" controls style="width:100%"></audio>
+      <div class="row" style="margin-top:10px"><a class="btn pri" id="dl" href="#" download>Download my recording</a></div>
+      <p class="mu" id="dlnote" style="margin-top:8px"></p>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="th">
+    <h2 id="th">Then turn it in</h2>
+    <ol style="padding-left:22px;margin:0">
+      <li>Find the file in your Downloads folder.</li>
+      <li>Open the assignment in <b>Google Classroom</b> and attach the file.</li>
+      <li>Also attach your <a href="../documento/">project document</a> (saved as a PDF).</li>
+    </ol>
+  </section>
+
+  <section class="card" aria-labelledby="ph2">
+    <h2 id="ph2">If the microphone does not work</h2>
+    <p>Use the voice recorder app on your phone, or the Recorder app on your Chromebook. Save the file and attach that file in Google Classroom instead.</p>
+  </section>
+</div>
+<script src="../app.js"></script>
+<script>
+(function(){
+  var st=INT.state(), esc=INT.esc;
+  var $=function(i){return document.getElementById(i);};
+  var nm=$('nm'), tm=$('tm'), stat=$('stat'), err=$('err');
+  nm.value=st.doc.name||'';
+  nm.addEventListener('input',function(){ st.doc.name=nm.value; INT.commit(st); });
+  Array.prototype.forEach.call(document.querySelectorAll('input[data-k]'),function(c){
+    c.checked=!!st.checks[c.getAttribute('data-k')];
+    c.addEventListener('change',function(){ st.checks[c.getAttribute('data-k')]=c.checked; INT.commit(st); });
+  });
+  $('rpt').textContent=(st.report||'').trim()||'You have not written your report yet. Go to Step 3 first.';
+
+  var MAXS=180, SOFT=120, rec=null, stream=null, chunks=[], t0=0, timer=null, url=null;
+  function show(m){ err.hidden=false; err.textContent=m; }
+  function fmt(s){ return Math.floor(s/60)+':'+('0'+Math.floor(s%60)).slice(-2); }
+  function tick(){
+    var s=(Date.now()-t0)/1000; tm.textContent=fmt(s);
+    if(s>=MAXS){ stop(); }
+    else if(s>=SOFT){ stat.textContent='You are over 2 minutes. Wrap up.'; }
+  }
+  function cleanStream(){ if(stream){ stream.getTracks().forEach(function(t){t.stop();}); stream=null; } }
+
+  $('start').addEventListener('click',function(){
+    err.hidden=true;
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==='undefined'){
+      show('This browser cannot record here. Use the voice recorder app on your phone or the Recorder app on your Chromebook, then attach that file.'); return;
+    }
+    navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
+      stream=s; chunks=[];
+      try{ rec=new MediaRecorder(s); }catch(e){ cleanStream(); show('This browser could not start recording. Use your phone or Chromebook recorder app instead.'); return; }
+      rec.ondataavailable=function(e){ if(e.data&&e.data.size)chunks.push(e.data); };
+      rec.onstop=finish;
+      rec.start(); t0=Date.now(); tm.textContent='0:00'; timer=setInterval(tick,250);
+      $('start').disabled=true; $('stop').disabled=false; $('again').hidden=true; $('done').hidden=true;
+      stat.textContent='Recording... Speak clearly. Press Stop when you are done.';
+    },function(e){
+      show(e&&e.name==='NotFoundError'?'No microphone found. Use the voice recorder app on your phone or the Recorder app on your Chromebook.':'The microphone is blocked. Click the lock or microphone icon in the address bar, allow the microphone, and try again.');
+    });
+  });
+  function stop(){
+    if(timer){ clearInterval(timer); timer=null; }
+    $('stop').disabled=true;
+    if(rec&&rec.state!=='inactive'){ try{ rec.stop(); }catch(e){} }
+    cleanStream();
+  }
+  $('stop').addEventListener('click',stop);
+  $('again').addEventListener('click',function(){
+    if(url){ URL.revokeObjectURL(url); url=null; }
+    $('done').hidden=true; $('again').hidden=true; $('start').disabled=false; tm.textContent='0:00';
+    stat.textContent='Press Start when you are ready.';
+  });
+
+  function safeName(){
+    var n=(nm.value||'').trim().replace(/[^A-Za-z0-9]+/g,'_').replace(/^_+|_+$/g,'');
+    var d=new Date(), p=function(x){return ('0'+x).slice(-2);};
+    return (n||'Student')+'_Intervista_'+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
+  }
+  function extOf(m){ return /mp4|aac/.test(m)?'m4a':/ogg/.test(m)?'ogg':/webm/.test(m)?'webm':'audio'; }
+  function ready(blob,fname,note){
+    if(url)URL.revokeObjectURL(url);
+    url=URL.createObjectURL(blob);
+    $('pl').src=url; var a=$('dl'); a.href=url; a.setAttribute('download',fname);
+    $('dlnote').textContent=note+' File name: '+fname;
+    st.doc.rec=fname; INT.commit(st);
+    $('done').hidden=false; $('again').hidden=false; $('start').disabled=true;
+    stat.textContent='Recording finished.';
+  }
+  function finish(){
+    var type=(rec&&rec.mimeType)||(chunks[0]&&chunks[0].type)||'audio/webm';
+    var raw=new Blob(chunks,{type:type});
+    if(!raw.size){ show('Nothing was recorded. Try again.'); $('start').disabled=false; return; }
+    var base=safeName();
+    stat.textContent='Getting your file ready...';
+    var AC=window.AudioContext||window.webkitAudioContext;
+    function fallback(){ ready(raw,base+'.'+extOf(type),'It may not play in every program. Chrome and Firefox will play it.'); }
+    if(!AC||!raw.arrayBuffer){ fallback(); return; }
+    raw.arrayBuffer().then(function(ab){
+      var ctx=new AC();
+      return new Promise(function(res,rej){
+        var p=ctx.decodeAudioData(ab,res,rej); if(p&&p.then)p.then(res,rej);
+      }).then(function(buf){ try{ctx.close();}catch(e){} return buf; });
+    }).then(function(buf){
+      ready(toWav(buf),base+'.wav','This is a WAV file. It plays on any computer.');
+    }).catch(fallback);
+  }
+  function toWav(buf){
+    var ch=buf.numberOfChannels, n=buf.length, sr=buf.sampleRate, mono=new Float32Array(n), c, i;
+    for(c=0;c<ch;c++){ var d=buf.getChannelData(c); for(i=0;i<n;i++)mono[i]+=d[i]/ch; }
+    var out=22050, ratio=sr/out, m=Math.floor(n/ratio), pcm=new Int16Array(m);
+    for(i=0;i<m;i++){
+      var a=Math.floor(i*ratio), b=Math.min(n,Math.floor((i+1)*ratio)), s=0, k;
+      if(b<=a)b=a+1;
+      for(k=a;k<b&&k<n;k++)s+=mono[k];
+      s/=(b-a); if(s>1)s=1; if(s<-1)s=-1;
+      pcm[i]=s<0?s*32768:s*32767;
+    }
+    var bytes=m*2, v=new DataView(new ArrayBuffer(44+bytes));
+    function w(o,t){ for(var j=0;j<t.length;j++)v.setUint8(o+j,t.charCodeAt(j)); }
+    w(0,'RIFF'); v.setUint32(4,36+bytes,true); w(8,'WAVE'); w(12,'fmt '); v.setUint32(16,16,true);
+    v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,out,true); v.setUint32(28,out*2,true);
+    v.setUint16(32,2,true); v.setUint16(34,16,true); w(36,'data'); v.setUint32(40,bytes,true);
+    for(i=0;i<m;i++)v.setInt16(44+i*2,pcm[i],true);
+    return new Blob([v],{type:'audio/wav'});
+  }
+  window.addEventListener('pagehide',function(){ cleanStream(); });
+  INT.footer();
+})();
+</script>
+</body>
+</html>

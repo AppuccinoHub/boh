@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boh · Intervista · Step 3b · Project document</title>
+<!-- Boh · Italiano 3 · Intervista a un parente più grande · Step 3b · Project document — created by Assunta Scotto, 2026-11-30. © 2026 Assunta Scotto. Not for redistribution. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Manrope:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-author="Assunta Scotto" data-created="2026-11-30" data-project="boh-italiano3-intervista">
+<div class="wrap">
+  <div class="top no-print"><a class="back" href="../">&larr; Project home</a></div>
+  <p class="eyebrow">Step 3b of 3</p>
+  <h1>Project document</h1>
+  <p class="lede">This is the document you turn in with your recording. It collects your questions, what your person said, and your sentence in the third person (lui/lei). Print it and write by hand, or type your notes and sentences on the earlier pages first. Then save it as a PDF.</p>
+  <noscript><p class="note bad">This page needs JavaScript. Please turn it on and reload.</p></noscript>
+
+  <section class="card no-print" aria-labelledby="fh">
+    <h2 id="fh">Before you print</h2>
+    <label for="nm"><b>My name</b></label>
+    <input type="text" id="nm" autocomplete="off" maxlength="60">
+    <label for="pp" style="display:block;margin-top:10px"><b>Who I interviewed</b> <span class="mu">(for example: my grandmother. No address or last name needed.)</span></label>
+    <input type="text" id="pp" autocomplete="off" maxlength="60">
+    <p class="mu" style="margin:10px 0 0">Anything you have not typed yet will print as blank space so you can write it by hand.</p>
+    <p class="note info"><a href="../appunti/">Edit my notes</a> · <a href="../luilei/">Edit my lui/lei sentences</a></p>
+  </section>
+
+  <section class="card" id="docbox" aria-labelledby="dh">
+    <h2 id="dh" class="sr">Project document</h2>
+    <h2 class="sh dh">Intervista a un parente più grande</h2>
+    <p class="dl">Name: <b id="pnm"></b> &nbsp; Date: <b id="pdt"></b></p>
+    <p class="dl">Person I interviewed: <b id="ppp"></b></p>
+    <div id="rows"></div>
+    <div class="dq"><p class="dl"><b>My photo or drawing:</b> ☐ I am turning it in as a separate file or on paper.</p></div>
+    <div class="dq"><p class="dl"><b>My recording file name:</b> <span id="rec"></span></p><p class="she">Turn in this document and your recording.</p></div>
+  </section>
+
+  <section class="card no-print">
+    <div class="row">
+      <button type="button" class="btn pri" id="print">Print or save as PDF</button>
+      <a class="btn" href="../registra/">Record your project here</a>
+    </div>
+    <p class="mu" id="pmsg" aria-live="polite" style="margin-top:8px">On the print screen, choose <b>Save as PDF</b> to download it. Then attach the PDF and your recording in Google Classroom.</p>
+  </section>
+</div>
+<script src="../app.js"></script>
+<script>
+(function(){
+  var st=INT.state(), esc=INT.esc, items=INT.chosen(st);
+  var nm=document.getElementById('nm'), pp=document.getElementById('pp');
+  nm.value=st.doc.name||''; pp.value=st.doc.person||'';
+  function dt(){ var d=new Date(); return (d.getMonth()+1)+'/'+d.getDate()+'/'+d.getFullYear(); }
+  function paint(){
+    document.getElementById('pnm').innerHTML=nm.value.trim()?esc(nm.value):'<span class="blank"></span>';
+    document.getElementById('ppp').innerHTML=pp.value.trim()?esc(pp.value):'<span class="blank wide"></span>';
+    document.getElementById('pdt').textContent=dt();
+    document.getElementById('rec').innerHTML=st.doc.rec?esc(st.doc.rec):'<span class="blank wide"></span>';
+  }
+  function save(){ st.doc.name=nm.value; st.doc.person=pp.value; INT.commit(st); paint(); }
+  nm.addEventListener('input',save); pp.addEventListener('input',save);
+  paint();
+  var rows=document.getElementById('rows');
+  if(!items.length){
+    rows.innerHTML='<p class="note warn no-print">You have not chosen any questions yet. <a href="../domande/">Go to Step 1</a>.</p>';
+  }else{
+    rows.innerHTML=items.map(function(q,i){
+      var note=(st.notes[q.id]||'').trim(), sen=(st.ll[q.id]||'').trim();
+      return '<div class="dq"><p class="dqi"><b>'+(i+1)+'.</b> <span lang="it">'+esc(q.it)+'</span></p>'+
+        '<p class="she">What they said:</p>'+(note?'<div class="dt">'+esc(note)+'</div>':'<div class="dw"></div>')+
+        '<p class="she">My sentence (lui/lei):</p>'+(sen?'<div class="dt" lang="it">'+esc(sen)+'</div>':'<div class="dw"></div>')+'</div>';
+    }).join('');
+  }
+  document.getElementById('print').addEventListener('click',function(){
+    if(!items.length){ document.getElementById('pmsg').textContent='Choose your questions in Step 1 first.'; return; }
+    INT.printOnly(document.getElementById('docbox'));
+  });
+  INT.footer();
+})();
+</script>
+</body>
+</html>
