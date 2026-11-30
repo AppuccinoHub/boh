@@ -54,6 +54,7 @@
 <script>
 (function(){
   var st=INT.state(), esc=INT.esc, items=INT.chosen(st), list=document.getElementById('list');
+  function isWU(q){ return !q.own && q.g===1; }
   var MAP={io:'(leave it out, or use lui/lei)',sono:'è',ho:'ha',mio:'suo',mia:'sua',miei:'suoi',mie:'sue',mi:'si'};
   var VO='avevo ero andavo abitavo giocavo facevo mangiavo studiavo lavoravo passavo cucinavo parlavo ascoltavo ballavo cantavo leggevo vivevo dormivo dicevo volevo potevo dovevo vedevo compravo aiutavo guardavo usavo portavo preparavo vendevo stavo uscivo venivo tornavo frequentavo cambiavo cominciavo finivo imparavo viaggiavo'.split(' ');
   VO.forEach(function(w){ MAP[w]=w.slice(0,-1)+'a'; });
@@ -73,7 +74,7 @@
     list.innerHTML=items.map(function(q,i){
       var note=(st.notes[q.id]||'').trim();
       return '<section class="card" aria-labelledby="q'+i+'">'+
-        '<h2 id="q'+i+'" style="font-size:17px"><span class="mu">'+(i+1)+'.</span> <span lang="it">'+esc(q.it)+'</span></h2>'+
+        '<h2 id="q'+i+'" style="font-size:17px"><span class="mu">'+(i+1)+'.</span> <span lang="it">'+esc(q.it)+'</span>'+(isWU(q)?' <span class="tag wu">warm-up · optional</span>':'')+'</h2>'+
         '<p class="mu" style="margin:0 0 4px">What they said (your notes):</p>'+
         '<div class="note info" style="white-space:pre-wrap;margin:0 0 10px">'+(note?esc(note):'No note yet. <a href="../appunti/">Add it in Step 2</a>.')+'</div>'+
         '<label for="s'+i+'"><b>My sentence (lui/lei)</b></label>'+
@@ -101,14 +102,14 @@
     var firstT=document.getElementById('s0'); 
   }
   function count(){
-    var n=0; items.forEach(function(q){ if((st.ll[q.id]||'').trim())n++; });
-    document.getElementById('llcnt').innerHTML='<span class="cc'+(n===items.length&&n>0?' ok':'')+'"><b>Sentences</b> '+n+'/'+items.length+(n===items.length&&n>0?' ✓':'')+'</span>';
+    var n=0, tot=0; items.forEach(function(q){ if(isWU(q))return; tot++; if((st.ll[q.id]||'').trim())n++; });
+    document.getElementById('llcnt').innerHTML='<span class="cc'+(n===tot&&n>0?' ok':'')+'"><b>Sentences for graded questions</b> '+n+'/'+tot+(n===tot&&n>0?' ✓':'')+'</span> <span class="mu">Warm-up sentences are optional and stay out of your report.</span>';
   }
   count();
   var armed=false;
   document.getElementById('send').addEventListener('click',function(){
     var m=document.getElementById('sendmsg'), b=this;
-    var lines=items.map(function(q){return (st.ll[q.id]||'').trim();}).filter(Boolean);
+    var lines=items.filter(function(q){return !isWU(q);}).map(function(q){return (st.ll[q.id]||'').trim();}).filter(Boolean);
     if(!lines.length){ m.textContent='Write at least one sentence first.'; return; }
     if(st.report&&st.report.trim()&&!armed){
       armed=true; b.textContent='Replace my report with these sentences';
