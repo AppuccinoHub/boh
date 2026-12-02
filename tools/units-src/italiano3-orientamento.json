@@ -1,0 +1,209 @@
+{
+  "credit": "L'orientamento · BOH Italiano 3. Created by Assunta Scotto, December 2, 2026. All rights reserved. Original work of Assunta Scotto.",
+  "level": "italiano3",
+  "key": "orientamento",
+  "guideUnit": 0,
+  "proficiency": "Intermediate Low",
+  "title": "Extra · L'orientamento",
+  "tab": "L'orientamento",
+  "tabSub": "EXTRA",
+  "eyebrow": "ITALIANO 3 · EXTRA",
+  "question": "How do I find my way, and how do I say where things are?",
+  "words": "(il nord, sorge, sotto, a destra)",
+  "workingOn": "finding north and saying where things are",
+  "canDo": [
+    "I can name the four directions and use a compass.",
+    "I can say where the sun rises and sets.",
+    "I can say where something is: under, behind, next to, between.",
+    "I can give simple directions: a destra, a sinistra."
+  ],
+  "culture": "Italian kids study l'orientamento in elementary-school geography: how to find north with the sun, the North Star and a compass. In Italian towns, people often give directions with landmarks instead of street numbers: dopo la chiesa, a destra.",
+  "vocab": [
+    { "group": "La bussola", "words": [
+      ["la bussola", "the compass"],
+      ["il nord", "the north"],
+      ["il sud", "the south"],
+      ["l'est", "the east"],
+      ["l'ovest", "the west"],
+      ["la stella polare", "the North Star"]
+    ] },
+    { "group": "Il sole", "words": [
+      ["il sole", "the sun"],
+      ["l'alba", "sunrise, dawn"],
+      ["il tramonto", "sunset"],
+      ["sorge", "it rises"],
+      ["tramonta", "it sets"]
+    ] },
+    { "group": "Dov'è la palla?", "words": [
+      ["la palla", "the ball"],
+      ["la scatola", "the box"],
+      ["dentro", "in, inside"],
+      ["su", "on (touching)"],
+      ["sopra", "above, over"],
+      ["sotto", "under"],
+      ["dietro", "behind"],
+      ["davanti a", "in front of"],
+      ["accanto a", "next to"],
+      ["tra", "between"],
+      ["a destra", "to the right"],
+      ["a sinistra", "to the left"],
+      ["al centro", "in the center"]
+    ] }
+  ],
+  "wordTricks": {
+    "la bussola": ["Non Esco Senza Ombrello", "Go around the compass clockwise: N-E-S-O = Nord, Est, Sud, Ovest."],
+    "il nord": ["Non Esco Senza Ombrello", "N-E-S-O, clockwise: Nord, Est, Sud, Ovest. Nord is at the top."],
+    "il sud": ["Non Esco Senza Ombrello", "N-E-S-O, clockwise: Nord, Est, Sud, Ovest. Sud is at the bottom."],
+    "l'est": ["E = Entra", "Il sole sorge a Est: the sun comes IN (entra) in the morning."],
+    "l'ovest": ["O = Out", "Il sole tramonta a Ovest: the sun goes OUT at night."],
+    "la stella polare": ["Always north", "La stella polare = the North Star. It is always a nord."],
+    "il sole": ["E = Entra, O = Out", "Il sole sorge a Est (comes in) e tramonta a Ovest (goes out)."],
+    "l'alba": ["E = Entra", "L'alba is when the sun comes in, a Est."],
+    "sorge": ["E = Entra", "Il sole sorge a Est: the sun comes IN."],
+    "il tramonto": ["O = Out", "Il tramonto is when the sun goes out, a Ovest."],
+    "tramonta": ["O = Out", "Il sole tramonta a Ovest: the sun goes OUT."],
+    "su": ["Su or sopra?", "Su = on, touching. Sopra = above, up high like a soprano."],
+    "sopra": ["Sopra = soprano", "The soprano sings the high notes, up above everyone. Sopra = above."],
+    "a destra": ["Destra = dexterity", "Your skilled hand is your right hand: dexterity, destra."],
+    "a sinistra": ["Sinistra = sinister", "Sinister is an old word for left: sinistra."],
+    "tra": ["Tra = fra", "Tra and fra mean the same thing: between."]
+  },
+  "grammar": {
+    "head": "Where is it? È + the place word: La palla è sotto la scatola.",
+    "verbs": [],
+    "rows": [],
+    "tricks": [
+      "Non Esco Senza Ombrello: N-E-S-O, clockwise around the compass = Nord, Est, Sud, Ovest.",
+      "E = Entra, O = Out: il sole sorge a Est (the sun comes in) e tramonta a Ovest (the sun goes out).",
+      "Destra = dexterity, your skilled right hand. Sinistra = sinister, an old word for left.",
+      "Sopra = soprano: the soprano sings up above everyone. Su = on and touching; sopra = above."
+    ],
+    "chips": ["Dov'è la palla?", "La palla è sotto la scatola.", "Il sole sorge a est.", "Vado a destra, poi a sinistra."]
+  },
+  "sentences": [
+    ["Il sole sorge a est.", "The sun rises in the east."],
+    ["Il sole tramonta a ovest.", "The sun sets in the west."],
+    ["La palla è sotto la scatola.", "The ball is under the box."],
+    ["La palla è dentro la scatola.", "The ball is in the box."],
+    ["La palla è dietro la scatola.", "The ball is behind the box."],
+    ["La stella polare è a nord.", "The North Star is in the north."],
+    ["La palla è tra due scatole.", "The ball is between two boxes."],
+    ["La palla è accanto a una scatola.", "The ball is next to a box."],
+    ["Il libro è su una sedia.", "The book is on a chair."],
+    ["La lampada è sopra il tavolo.", "The lamp is above the table."],
+    ["Vado a destra, poi a sinistra.", "I go right, then left."],
+    ["La bussola indica il nord.", "The compass points north."]
+  ],
+  "provaExtras": {
+    "pD1": { "alts": ["Il sole sorge ad est.", "Il sole sorge ad est"] },
+    "pD2": { "alts": ["Il sole tramonta ad ovest.", "Il sole tramonta ad ovest"] },
+    "pD6": { "alts": ["La stella polare e' a nord."] }
+  },
+  "forms": [
+    { "prompt": "Il gatto è ___ il letto. (under)", "answer": "sotto", "alts": [], "traps": ["sopra", "dentro"],
+      "why": "sotto = under: sotto il letto.", "trick": ["Sotto = under", "Sotto il letto, sotto la scatola: under."] },
+    { "prompt": "La lampada è ___ il tavolo. (above)", "answer": "sopra", "alts": [], "traps": ["sotto", "dietro"],
+      "why": "sopra = above: sopra il tavolo.", "trick": ["Sopra = soprano", "The soprano sings up above everyone. Sopra = above."] },
+    { "prompt": "La palla è ___ la scatola. (in, inside)", "answer": "dentro", "alts": [], "traps": ["dietro", "sotto"],
+      "why": "dentro = in, inside: dentro la scatola.", "trick": ["Dentro = inside", "Dentro la scatola: the ball is inside the box."] },
+    { "prompt": "Il libro è ___ una sedia. (on)", "answer": "su", "alts": ["sopra"], "traps": ["sotto", "dentro"],
+      "why": "su = on, touching: su una sedia. Sopra also works here.", "trick": ["Su or sopra?", "Su = on, touching. Sopra = above, up high like a soprano."] },
+    { "prompt": "La palla è ___ la scatola. (behind)", "answer": "dietro", "alts": [], "traps": ["davanti a", "sopra"],
+      "why": "dietro = behind: dietro la scatola.", "trick": ["Dietro = behind", "Dietro la porta: behind the door."] },
+    { "prompt": "La palla è ___ una scatola. (in front of)", "answer": "davanti a", "alts": ["davanti ad"], "traps": ["dietro", "accanto a"],
+      "why": "davanti a = in front of: davanti a una scatola.", "trick": ["Davanti a = in front of", "Davanti is the front side. Dietro is the back side."] },
+    { "prompt": "La palla è ___ una scatola. (next to)", "answer": "accanto a", "alts": ["accanto ad"], "traps": ["davanti a", "dentro"],
+      "why": "accanto a = next to: accanto a una scatola.", "trick": ["Accanto a = next to", "Accanto a me: next to me, side by side."] },
+    { "prompt": "La palla è ___ due scatole. (between)", "answer": "tra", "alts": ["fra"], "traps": ["dentro", "sotto"],
+      "why": "tra = between: tra due scatole. Fra means the same.", "trick": ["Tra = fra", "Tra and fra mean the same thing: between."] },
+    { "prompt": "La scuola è ___. (to the right)", "answer": "a destra", "alts": [], "traps": ["a sinistra", "al centro"],
+      "why": "a destra = to the right.", "trick": ["Destra = dexterity", "Your skilled hand is your right hand: dexterity, destra."] },
+    { "prompt": "La chiesa è ___. (to the left)", "answer": "a sinistra", "alts": [], "traps": ["a destra", "al centro"],
+      "why": "a sinistra = to the left.", "trick": ["Sinistra = sinister", "Sinister is an old word for left: sinistra."] },
+    { "prompt": "La palla è ___. (in the center)", "answer": "al centro", "alts": ["in mezzo"], "traps": ["a destra", "a sinistra"],
+      "why": "al centro = in the center. Learn it as one piece.", "trick": ["Al centro", "One piece: al centro = in the center. Not 'centrale'."] },
+    { "prompt": "Il sole sorge a ___. (east)", "answer": "est", "alts": [], "traps": ["ovest", "sud"],
+      "why": "Il sole sorge a est.", "trick": ["E = Entra", "Il sole sorge a Est: the sun comes IN."] },
+    { "prompt": "Il sole tramonta a ___. (west)", "answer": "ovest", "alts": [], "traps": ["est", "nord"],
+      "why": "Il sole tramonta a ovest.", "trick": ["O = Out", "Il sole tramonta a Ovest: the sun goes OUT."] }
+  ],
+  "fill": [
+    { "text": "Il sole ___ a est.", "answers": ["sorge"], "cue": "rises", "hint": "rises → s…", "why": "Il sole sorge a est. E = Entra: the sun comes in." },
+    { "text": "Il sole ___ a ovest.", "answers": ["tramonta"], "cue": "sets", "hint": "sets → tram…", "why": "Il sole tramonta a ovest. O = Out: the sun goes out." },
+    { "text": "Di notte guardo la stella ___.", "answers": ["polare"], "cue": "North (Star)", "hint": "the North Star → la stella p…", "why": "la stella polare = the North Star. It is always a nord." },
+    { "text": "La ___ indica il nord.", "answers": ["bussola"], "cue": "compass", "hint": "compass → b…", "why": "la bussola = the compass." },
+    { "text": "Il gatto dorme ___ il letto.", "answers": ["sotto"], "cue": "under", "hint": "under → s…", "why": "sotto = under: sotto il letto." },
+    { "text": "Il libro è ___ una sedia.", "answers": ["su", "sopra"], "cue": "on", "hint": "on → s…", "why": "su = on, touching. Sopra works too: on top of." },
+    { "text": "Vado a ___, poi a sinistra.", "answers": ["destra"], "cue": "right", "hint": "right → d…", "why": "a destra = to the right. Destra = dexterity." },
+    { "text": "La mattina presto guardo l'___.", "answers": ["alba"], "cue": "sunrise", "hint": "sunrise → a…", "why": "l'alba = sunrise, dawn." }
+  ],
+  "read": {
+    "title": "Senza bussola",
+    "passage": [
+      ["Sei in montagna con gli amici e non hai la bussola.", "You're in the mountains with friends and you don't have a compass."],
+      ["Di giorno guardi il sole: sorge a est e tramonta a ovest.", "During the day you look at the sun: it rises in the east and sets in the west."],
+      ["Di notte cerchi la stella polare, che è sempre a nord.", "At night you look for the North Star, which is always in the north."],
+      ["Ma se è nuvoloso, non vedi né il sole né le stelle.", "But if it's cloudy, you see neither the sun nor the stars."],
+      ["Si dice che il muschio cresce sempre a nord.", "People say that moss always grows on the north side."],
+      ["Non è sempre vero: il muschio cresce dove c'è ombra e umidità.", "It's not always true: moss grows where there is shade and moisture."],
+      ["Allora la bussola è la soluzione migliore!", "So the compass is the best solution!"]
+    ],
+    "gloss": {
+      "cerchi": "you look for",
+      "nuvoloso": "cloudy",
+      "né il sole né le stelle": "neither the sun nor the stars",
+      "Si dice": "People say",
+      "il muschio": "moss",
+      "cresce": "grows",
+      "ombra": "shade",
+      "umidità": "moisture, dampness"
+    },
+    "questions": [
+      { "q": "Dove sorge il sole?", "answer": "a est", "traps": ["a ovest", "a nord"], "why": "Il sole sorge a est e tramonta a ovest." },
+      { "q": "Dov'è la stella polare?", "answer": "sempre a nord", "traps": ["sempre a sud", "sempre a est"], "why": "La stella polare è sempre a nord." },
+      { "q": "Vero o falso? Il muschio cresce sempre a nord.", "answer": "Falso: non sempre.", "traps": ["Vero: sempre.", "Vero: solo di notte."], "why": "Non è sempre vero: il muschio cresce dove c'è ombra e umidità." },
+      { "q": "Dove cresce il muschio?", "answer": "dove c'è ombra e umidità", "traps": ["dove c'è molto sole", "solo in montagna"], "why": "Il muschio cresce dove c'è ombra e umidità." }
+    ]
+  },
+  "listen": [
+    { "q": "Dove sorge il sole?", "en": "Where does the sun rise?", "frames": ["Il sole sorge a …"] },
+    { "q": "La tua scuola è a destra o a sinistra di casa tua?", "en": "Is your school to the right or to the left of your house?", "frames": ["La mia scuola è a …"] },
+    { "q": "Che cosa c'è sotto il tuo letto?", "en": "What is under your bed?", "frames": ["Sotto il mio letto c'è …", "Sotto il mio letto ci sono …"] }
+  ],
+  "chat": {
+    "who": ["Luca", "Sofia"],
+    "lines": [
+      [0, "Sofia, dove sei? 😅", "Sofia, where are you?"],
+      [1, "Sono accanto a un albero grande. E tu?", "I'm next to a big tree. And you?"],
+      [0, "Sono davanti a una chiesa. Il sole è a destra.", "I'm in front of a church. The sun is on the right."],
+      [1, "Allora vai a ovest! Il sole tramonta lì. 🌅", "Then go west! The sun sets there."],
+      [0, "Ma adesso è nuvoloso! Non vedo il sole.", "But now it's cloudy! I can't see the sun."],
+      [1, "Tranquillo! Il mio telefono ha una bussola. Vado a nord! 🧭", "Relax! My phone has a compass. I'm going north!"]
+    ],
+    "words": { "albero": "tree", "chiesa": "church", "Allora": "Then, so", "lì": "there", "nuvoloso": "cloudy", "Tranquillo": "Relax, don't worry" }
+  },
+  "parla": {
+    "prompts": [
+      ["Dov'è il tuo zaino adesso?", "Il mio zaino è sotto / accanto a / dietro …"],
+      ["Chi c'è a destra di te? E a sinistra?", "A destra di me c'è … A sinistra c'è …"],
+      ["Dove sorge il sole? E dove tramonta?", "Il sole sorge a … e tramonta a …"]
+    ],
+    "checks": ["Ho fatto le 3 domande.", "Ho risposto con frasi intere.", "Ho usato tre parole di posizione (sotto, dietro, a destra …)."]
+  },
+  "finish": "Now I know how to find north and say where things are!",
+  "idiom": {
+    "it": "Perdere la bussola",
+    "en": "to lose your head, to lose your bearings",
+    "ex": "Con tutti questi compiti, perdo la bussola!",
+    "exEn": "With all this homework, I'm losing my head!",
+    "note": "Said when you feel lost, confused or overwhelmed. Literally: to lose the compass."
+  },
+  "flags": [
+    "Side unit, not in the district guide: guideUnit is 0 and the title says Extra.",
+    "No preposizioni articolate: every place word is a bare form (sotto la scatola, su una sedia, davanti a una scatola). Al centro is taught as one memorized piece.",
+    "The Boh Italiano 3 'casa' unit already teaches nel, sulla, al. If your class has done it, the bare forms here are still correct.",
+    "Moss is taught as a true-or-false reading question: it is NOT always on the north side.",
+    "Idiom 'Perdere la bussola' needs your approval before it goes live (your rule).",
+    "Fra is accepted wherever tra is the answer in the forms rounds; in the vocabulary typing round only tra is accepted."
+  ]
+}

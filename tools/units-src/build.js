@@ -12,7 +12,7 @@ const LEVELS = ['italiano1', 'italiano2', 'italiano3', 'italiano4', 'ap'];
 const ORDER = {   /* where the new units go: after the units already in the game, in guide order */
   italiano1: ['scuola', 'famiglia', 'cibo', 'scuolaitalia'],
   italiano2: ['feste', 'cibo', 'weekend', 'passato', 'andare', 'scuolavita'],
-  italiano3: ['casa', 'futuro', 'vorrei', 'nazione'],
+  italiano3: ['casa', 'futuro', 'vorrei', 'nazione', 'orientamento'],
   italiano4: ['globale', 'tecno', 'arte', 'dante'],
   ap: []
 };
@@ -30,11 +30,13 @@ function buildUnit(u) {
   const lvn = u.level === 'ap' ? 5 : +u.level.slice(-1);
   const words = []; u.vocab.forEach(g => g.words.forEach(w => words.push(w)));
   const itW = words.map(w => w[0]), enW = words.map(w => w[1]);
+  /* optional "wordTricks": { "italian word": [title, text] } gives a word its own memory trick in the tips box (Dec 2 2026, L'orientamento) */
+  const wt = w => (u.wordTricks && u.wordTricks[w[0]]) || [w[0], w[0] + ' = ' + w[1] + '.'];
   const QB = [];
   words.forEach((w, i) => {
-    QB.push({ id: 'v' + (i + 1), cat: 'v', type: 'mc', prompt: w[0], sub: 'Che cosa vuol dire?', say: w[0], why: w[0] + ' = ' + w[1] + '.', trick: [w[0], w[0] + ' = ' + w[1] + '.'],
+    QB.push({ id: 'v' + (i + 1), cat: 'v', type: 'mc', prompt: w[0], sub: 'Che cosa vuol dire?', say: w[0], why: w[0] + ' = ' + w[1] + '.', trick: wt(w),
       options: [{ id: 'a', label: w[1], correct: true }].concat(rot(enW, i, 3).map((t, k) => ({ id: 'bcd'[k], label: t }))) });
-    QB.push({ id: 'fr' + (i + 1), cat: 'fr', type: 'selfcheck', prompt: w[1], sub: 'Write it in Italian.', answer: w[0], alts: uniq(alts(w[0]).concat([noArt(w[0]), strip(noArt(w[0]))])).filter(x => x !== w[0]), trick: [w[0], w[0] + ' = ' + w[1] + '.'] });
+    QB.push({ id: 'fr' + (i + 1), cat: 'fr', type: 'selfcheck', prompt: w[1], sub: 'Write it in Italian.', answer: w[0], alts: uniq(alts(w[0]).concat([noArt(w[0]), strip(noArt(w[0]))])).filter(x => x !== w[0]), trick: wt(w) });
   });
   u.forms.forEach((f, i) => {
     QB.push({ id: 'f' + (i + 1), cat: 'f', type: 'mc', prompt: f.prompt, sub: 'Which form?', why: f.why, trick: f.trick,
@@ -78,8 +80,8 @@ function buildUnit(u) {
 
   /* ---------------- the lesson path: 4 stops, then La Prova */
   const work = 'Working on · ' + u.workingOn;
-  const pick = words.map((w, i) => ({ t: 'mc', lv: 1, kicker: 'Pick it · Scegli', prompt: w[1], answer: w[0], traps: rot(itW, i, 2), why: w[0] + ' = ' + w[1] + '.', fm: 'pick', trick: [w[0], w[0] + ' = ' + w[1] + '.'] }));
-  const hear = words.map((w, i) => ({ t: 'mc', lv: 1, kicker: 'Hear it · Ascolta', say: w[0], listen: true, prompt: '🔊 Ascolta e tocca', answer: w[0], traps: rot(itW, i, 2), why: 'You heard: ' + w[0] + ' = ' + w[1] + '.', fm: 'hear', trick: [w[0], w[0] + ' = ' + w[1] + '.'] }));
+  const pick = words.map((w, i) => ({ t: 'mc', lv: 1, kicker: 'Pick it · Scegli', prompt: w[1], answer: w[0], traps: rot(itW, i, 2), why: w[0] + ' = ' + w[1] + '.', fm: 'pick', trick: wt(w) }));
+  const hear = words.map((w, i) => ({ t: 'mc', lv: 1, kicker: 'Hear it · Ascolta', say: w[0], listen: true, prompt: '🔊 Ascolta e tocca', answer: w[0], traps: rot(itW, i, 2), why: 'You heard: ' + w[0] + ' = ' + w[1] + '.', fm: 'hear', trick: wt(w) }));
   const s1items = [{ t: 'impara', head: words.length + ' words. Then use them, over and over.', groups: u.vocab.map(g => [g.group, g.words]),
     tricks: [u.culture], spiaLabel: 'Frasi utili', spia: u.grammar.chips.slice(0, 3) }];
   for (let i = 0; i < 6 && i < pick.length; i++) s1items.push(pick[(i * 3) % pick.length]);
