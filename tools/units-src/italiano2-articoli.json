@@ -233,7 +233,7 @@
     ],
     [
       "La professoressa è in aula.",
-      "The teacher is in the classroom."
+      "The teacher (woman) is in the classroom."
     ],
     [
       "Lo studente studia la storia.",
@@ -278,34 +278,6 @@
   ],
   "forms": [
     {
-      "prompt": "___ libro (the)",
-      "answer": "il",
-      "alts": [],
-      "traps": [
-        "lo",
-        "la"
-      ],
-      "why": "libro ends in -o: il libro.",
-      "trick": [
-        "-o = il",
-        "Most words that end in -o take il: il libro, il quaderno."
-      ]
-    },
-    {
-      "prompt": "___ matita (the)",
-      "answer": "la",
-      "alts": [],
-      "traps": [
-        "il",
-        "l'"
-      ],
-      "why": "matita ends in -a: la matita.",
-      "trick": [
-        "-a = la",
-        "Most words that end in -a take la: la matita, la gomma."
-      ]
-    },
-    {
       "prompt": "___ studente (the)",
       "answer": "lo",
       "alts": [],
@@ -337,34 +309,6 @@
       ]
     },
     {
-      "prompt": "___ zio (the)",
-      "answer": "lo",
-      "alts": [],
-      "traps": [
-        "il",
-        "l'"
-      ],
-      "why": "zio starts with z: lo zio.",
-      "trick": [
-        "Lo = troublemaker",
-        "Z at the start takes lo: lo zio, gli zii, uno zio."
-      ]
-    },
-    {
-      "prompt": "___ libri (the, two or more)",
-      "answer": "i",
-      "alts": [],
-      "traps": [
-        "gli",
-        "le"
-      ],
-      "why": "il libro → i libri.",
-      "trick": [
-        "il → i",
-        "One: il libro. Two or more: i libri."
-      ]
-    },
-    {
       "prompt": "___ studenti (the, two or more)",
       "answer": "gli",
       "alts": [],
@@ -393,20 +337,6 @@
       ]
     },
     {
-      "prompt": "___ quaderno (a)",
-      "answer": "un",
-      "alts": [],
-      "traps": [
-        "uno",
-        "una"
-      ],
-      "why": "quaderno is a boy word: un quaderno.",
-      "trick": [
-        "un goes with il",
-        "il quaderno → un quaderno."
-      ]
-    },
-    {
       "prompt": "___ zio (a)",
       "answer": "uno",
       "alts": [],
@@ -418,20 +348,6 @@
       "trick": [
         "uno goes with lo",
         "The troublemakers take uno: uno zio, uno studente."
-      ]
-    },
-    {
-      "prompt": "___ gomma (a)",
-      "answer": "una",
-      "alts": [],
-      "traps": [
-        "un",
-        "un'"
-      ],
-      "why": "gomma ends in -a: una gomma.",
-      "trick": [
-        "una goes with la",
-        "la gomma → una gomma."
       ]
     },
     {
@@ -448,6 +364,90 @@
       "trick": [
         "un' = una that lost its a",
         "Girl word + vowel: un'ora, un'aula. Boys never get the apostrophe."
+      ]
+    },
+    {
+      "prompt": "___ libro (the)",
+      "answer": "il",
+      "alts": [],
+      "traps": [
+        "lo",
+        "la"
+      ],
+      "why": "libro ends in -o: il libro.",
+      "trick": [
+        "-o = il",
+        "Most words that end in -o take il: il libro, il quaderno."
+      ]
+    },
+    {
+      "prompt": "___ matita (the)",
+      "answer": "la",
+      "alts": [],
+      "traps": [
+        "il",
+        "l'"
+      ],
+      "why": "matita ends in -a: la matita.",
+      "trick": [
+        "-a = la",
+        "Most words that end in -a take la: la matita, la gomma."
+      ]
+    },
+    {
+      "prompt": "___ zio (the)",
+      "answer": "lo",
+      "alts": [],
+      "traps": [
+        "il",
+        "l'"
+      ],
+      "why": "zio starts with z: lo zio.",
+      "trick": [
+        "Lo = troublemaker",
+        "Z at the start takes lo: lo zio, gli zii, uno zio."
+      ]
+    },
+    {
+      "prompt": "___ libri (the, two or more)",
+      "answer": "i",
+      "alts": [],
+      "traps": [
+        "gli",
+        "le"
+      ],
+      "why": "il libro → i libri.",
+      "trick": [
+        "il → i",
+        "One: il libro. Two or more: i libri."
+      ]
+    },
+    {
+      "prompt": "___ quaderno (a)",
+      "answer": "un",
+      "alts": [],
+      "traps": [
+        "uno",
+        "una"
+      ],
+      "why": "quaderno is a boy word: un quaderno.",
+      "trick": [
+        "un goes with il",
+        "il quaderno → un quaderno."
+      ]
+    },
+    {
+      "prompt": "___ gomma (a)",
+      "answer": "una",
+      "alts": [],
+      "traps": [
+        "un",
+        "un'"
+      ],
+      "why": "gomma ends in -a: una gomma.",
+      "trick": [
+        "una goes with la",
+        "la gomma → una gomma."
       ]
     }
   ],
@@ -750,7 +750,8 @@
     "lo zio, lo stadio and l'ora are already in Boh Italiano 1/2 and give the lo, gli and un' examples.",
     "The idiom Avere la testa tra le nuvole needs Assunta's approval.",
     "keepArticles: writing a word without its article is NOT accepted in this unit.",
-    "helpChart (Dec 7 2026): Gli articoli has its own La Tabella (3 cards). New Help-chart-only words: lo gnocco, lo psicologo, lo xilofono, lo yogurt."
+    "helpChart (Dec 7 2026): Gli articoli has its own La Tabella (3 cards). New Help-chart-only words: lo gnocco, lo psicologo, lo xilofono, lo yogurt.",
+    "La Prova fix (Dec 7 2026): Section B = lo, l', gli, le, uno, un' (forms reordered); D2 says (woman); è/e never accepted as the same (Italiano 2)."
   ],
   "helpChart": true
 }

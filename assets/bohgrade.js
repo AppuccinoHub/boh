@@ -65,6 +65,7 @@
     if (x === y) return 'ok';
     if (hasDigit(x) || hasDigit(y)) return false;                     // numbers and years must be exact
     if (!prepTested(q) && isPrep(x) && isPrep(y)) return 'ok';        // rule 1: prepositions don't count
+    if (W.BOH_STRICT_E && ((x === 'e' && y === 'è') || (x === 'è' && y === 'e'))) return false;   // boh-strict-e-v1: è (is) / e (and) are different words (levels that switch it on)
     if (sa(x) === sa(y)) return 'part';                               // accent
     if (vt && (isVerb(y, L) || isVerb(x, L))) return false;           // verb tests: the verb must be right
     var GA = W.GR_ART || [];
