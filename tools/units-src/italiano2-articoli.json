@@ -1,0 +1,754 @@
+{
+  "createdBy": "Created by Assunta Scotto, December 7, 2026. Original work.",
+  "level": "italiano2",
+  "key": "articoli",
+  "guideUnit": 0,
+  "proficiency": "Novice Mid",
+  "title": "Extra · Gli articoli",
+  "tab": "Gli articoli",
+  "tabSub": "EXTRA",
+  "eyebrow": "ITALIANO 2 · EXTRA",
+  "question": "How do I say 'the' and 'a' in Italian?",
+  "words": "(il libro, lo studente, l'aula, un'ora)",
+  "workingOn": "the, a and an: il, lo, la, l', un, uno, una",
+  "canDo": [
+    "I can name things in my classroom with the right word for 'the' and 'a'.",
+    "I can say more than one: i libri, le matite, gli studenti.",
+    "I can ask a classmate for something: Hai una matita?"
+  ],
+  "culture": "In Italy, students usually stay in the same classroom (l'aula) all day, and the teachers come to them. In many schools, students stand up to say hello when the teacher walks in.",
+  "keepArticles": true,
+  "vocab": [
+    {
+      "group": "In aula",
+      "words": [
+        [
+          "il libro",
+          "the book"
+        ],
+        [
+          "il quaderno",
+          "the notebook"
+        ],
+        [
+          "il foglio",
+          "the sheet of paper"
+        ],
+        [
+          "il banco",
+          "the desk"
+        ],
+        [
+          "la matita",
+          "the pencil"
+        ],
+        [
+          "la gomma",
+          "the eraser"
+        ],
+        [
+          "la lavagna",
+          "the board"
+        ],
+        [
+          "la porta",
+          "the door"
+        ],
+        [
+          "l'aula",
+          "the classroom"
+        ]
+      ]
+    },
+    {
+      "group": "Le persone",
+      "words": [
+        [
+          "il professore",
+          "the teacher (man)"
+        ],
+        [
+          "la professoressa",
+          "the teacher (woman)"
+        ],
+        [
+          "lo studente",
+          "the student (boy)"
+        ],
+        [
+          "la studentessa",
+          "the student (girl)"
+        ],
+        [
+          "lo zio",
+          "the uncle"
+        ]
+      ]
+    },
+    {
+      "group": "Altre parole",
+      "words": [
+        [
+          "lo stadio",
+          "the stadium"
+        ],
+        [
+          "l'ora",
+          "the hour"
+        ],
+        [
+          "l'italiano",
+          "Italian (the language)"
+        ],
+        [
+          "l'inglese",
+          "English (the language)"
+        ],
+        [
+          "la storia",
+          "history"
+        ],
+        [
+          "la matematica",
+          "math"
+        ]
+      ]
+    }
+  ],
+  "wordTricks": {
+    "lo studente": [
+      "Lo = troublemaker",
+      "S + consonant at the start (st-) takes lo: lo studente, gli studenti, uno studente."
+    ],
+    "lo zio": [
+      "Lo = troublemaker",
+      "Z at the start takes lo: lo zio, gli zii, uno zio."
+    ],
+    "lo stadio": [
+      "Lo = troublemaker",
+      "S + consonant at the start (st-) takes lo: lo stadio, gli stadi."
+    ],
+    "l'aula": [
+      "l' before a vowel",
+      "La drops its a before a vowel: l'aula. Two or more: le aule. One: un'aula."
+    ],
+    "l'ora": [
+      "l' before a vowel",
+      "La drops its a before a vowel: l'ora. Two or more: le ore. One: un'ora."
+    ],
+    "l'italiano": [
+      "l' before a vowel",
+      "Before a vowel, il and lo become l': l'italiano, l'inglese."
+    ],
+    "l'inglese": [
+      "l' before a vowel",
+      "Before a vowel, il and lo become l': l'inglese, l'italiano."
+    ]
+  },
+  "grammar": {
+    "head": "the: il, lo, la, l' · i, gli, le — a / an: un, uno, una, un'",
+    "verbs": [
+      "the (one)",
+      "the (2+)",
+      "a / an"
+    ],
+    "rows": [
+      [
+        "libro",
+        [
+          "",
+          "il"
+        ],
+        [
+          "",
+          "i"
+        ],
+        [
+          "",
+          "un"
+        ]
+      ],
+      [
+        "zio",
+        [
+          "",
+          "lo"
+        ],
+        [
+          "",
+          "gli"
+        ],
+        [
+          "",
+          "uno"
+        ]
+      ],
+      [
+        "casa",
+        [
+          "",
+          "la"
+        ],
+        [
+          "",
+          "le"
+        ],
+        [
+          "",
+          "una"
+        ]
+      ],
+      [
+        "ora",
+        [
+          "",
+          "l'"
+        ],
+        [
+          "",
+          "le"
+        ],
+        [
+          "",
+          "un'"
+        ]
+      ]
+    ],
+    "tricks": [
+      "-o takes il, -a takes la; learn -e words with their article (il professore).",
+      "Lo is for the troublemakers: s + consonant or z (lo studente, lo zio).",
+      "Before a vowel: l' (l'aula); una becomes un' (un'ora), but boys get un (un aereo).",
+      "Two or more: il → i, lo and boy l' → gli, la and girl l' → le (libro → libri, casa → case)."
+    ],
+    "chips": [
+      "Hai una matita?",
+      "Ho un libro e un quaderno.",
+      "Gli studenti parlano italiano."
+    ]
+  },
+  "sentences": [
+    [
+      "Ho un libro e un quaderno.",
+      "I have a book and a notebook."
+    ],
+    [
+      "La professoressa è in aula.",
+      "The teacher is in the classroom."
+    ],
+    [
+      "Lo studente studia la storia.",
+      "The student studies history."
+    ],
+    [
+      "Gli studenti parlano italiano.",
+      "The students speak Italian."
+    ],
+    [
+      "La lavagna è grande.",
+      "The board is big."
+    ],
+    [
+      "Hai una gomma?",
+      "Do you have an eraser?"
+    ],
+    [
+      "Il professore ascolta gli studenti.",
+      "The teacher listens to the students."
+    ],
+    [
+      "Le matite sono nuove.",
+      "The pencils are new."
+    ],
+    [
+      "Uno studente compra un quaderno.",
+      "A student buys a notebook."
+    ],
+    [
+      "La matematica è difficile.",
+      "Math is hard."
+    ],
+    [
+      "Lo zio di Aurora abita a Roma.",
+      "Aurora's uncle lives in Rome."
+    ],
+    [
+      "Studio un'ora ogni giorno.",
+      "I study one hour every day."
+    ]
+  ],
+  "forms": [
+    {
+      "prompt": "___ libro (the)",
+      "answer": "il",
+      "alts": [],
+      "traps": [
+        "lo",
+        "la"
+      ],
+      "why": "libro ends in -o: il libro.",
+      "trick": [
+        "-o = il",
+        "Most words that end in -o take il: il libro, il quaderno."
+      ]
+    },
+    {
+      "prompt": "___ matita (the)",
+      "answer": "la",
+      "alts": [],
+      "traps": [
+        "il",
+        "l'"
+      ],
+      "why": "matita ends in -a: la matita.",
+      "trick": [
+        "-a = la",
+        "Most words that end in -a take la: la matita, la gomma."
+      ]
+    },
+    {
+      "prompt": "___ studente (the)",
+      "answer": "lo",
+      "alts": [],
+      "traps": [
+        "il",
+        "la"
+      ],
+      "why": "studente starts with s + consonant: lo studente.",
+      "trick": [
+        "Lo = troublemaker",
+        "S + consonant or z at the start takes lo: lo studente, lo zio."
+      ]
+    },
+    {
+      "prompt": "___ aula (the)",
+      "answer": "l'",
+      "alts": [
+        "l’",
+        "l"
+      ],
+      "traps": [
+        "la",
+        "il"
+      ],
+      "why": "aula starts with a vowel: l'aula.",
+      "trick": [
+        "l' before a vowel",
+        "Before a vowel, la drops its a: l'aula, l'ora."
+      ]
+    },
+    {
+      "prompt": "___ zio (the)",
+      "answer": "lo",
+      "alts": [],
+      "traps": [
+        "il",
+        "l'"
+      ],
+      "why": "zio starts with z: lo zio.",
+      "trick": [
+        "Lo = troublemaker",
+        "Z at the start takes lo: lo zio, gli zii, uno zio."
+      ]
+    },
+    {
+      "prompt": "___ libri (the, two or more)",
+      "answer": "i",
+      "alts": [],
+      "traps": [
+        "gli",
+        "le"
+      ],
+      "why": "il libro → i libri.",
+      "trick": [
+        "il → i",
+        "One: il libro. Two or more: i libri."
+      ]
+    },
+    {
+      "prompt": "___ studenti (the, two or more)",
+      "answer": "gli",
+      "alts": [],
+      "traps": [
+        "i",
+        "le"
+      ],
+      "why": "lo studente → gli studenti.",
+      "trick": [
+        "lo → gli",
+        "Lo's plural is gli: lo studente → gli studenti."
+      ]
+    },
+    {
+      "prompt": "___ matite (the, two or more)",
+      "answer": "le",
+      "alts": [],
+      "traps": [
+        "i",
+        "la"
+      ],
+      "why": "la matita → le matite.",
+      "trick": [
+        "la → le",
+        "La's plural is le: la matita → le matite."
+      ]
+    },
+    {
+      "prompt": "___ quaderno (a)",
+      "answer": "un",
+      "alts": [],
+      "traps": [
+        "uno",
+        "una"
+      ],
+      "why": "quaderno is a boy word: un quaderno.",
+      "trick": [
+        "un goes with il",
+        "il quaderno → un quaderno."
+      ]
+    },
+    {
+      "prompt": "___ zio (a)",
+      "answer": "uno",
+      "alts": [],
+      "traps": [
+        "un",
+        "una"
+      ],
+      "why": "zio starts with z: uno zio.",
+      "trick": [
+        "uno goes with lo",
+        "The troublemakers take uno: uno zio, uno studente."
+      ]
+    },
+    {
+      "prompt": "___ gomma (a)",
+      "answer": "una",
+      "alts": [],
+      "traps": [
+        "un",
+        "un'"
+      ],
+      "why": "gomma ends in -a: una gomma.",
+      "trick": [
+        "una goes with la",
+        "la gomma → una gomma."
+      ]
+    },
+    {
+      "prompt": "___ ora (a)",
+      "answer": "un'",
+      "alts": [
+        "un’"
+      ],
+      "traps": [
+        "una",
+        "un"
+      ],
+      "why": "ora is a girl word with a vowel: un'ora.",
+      "trick": [
+        "un' = una that lost its a",
+        "Girl word + vowel: un'ora, un'aula. Boys never get the apostrophe."
+      ]
+    }
+  ],
+  "fill": [
+    {
+      "text": "Ho ___ matita.",
+      "answers": [
+        "una"
+      ],
+      "cue": "a",
+      "bank": [
+        "una",
+        "un",
+        "uno",
+        "un'"
+      ],
+      "hint": "matita ends in -a → u…",
+      "why": "la matita → una matita."
+    },
+    {
+      "text": "Parlo con ___ studenti.",
+      "answers": [
+        "gli"
+      ],
+      "cue": "the",
+      "bank": [
+        "gli",
+        "i",
+        "le",
+        "lo"
+      ],
+      "hint": "lo studente, two or more → g…",
+      "why": "lo studente → gli studenti."
+    },
+    {
+      "text": "Il professore ascolta ___ studente.",
+      "answers": [
+        "lo"
+      ],
+      "cue": "the",
+      "bank": [
+        "lo",
+        "il",
+        "la",
+        "l'"
+      ],
+      "hint": "s + consonant → l…",
+      "why": "studente starts with st-: lo studente."
+    },
+    {
+      "text": "Studio ___ ora ogni giorno.",
+      "answers": [
+        "un'"
+      ],
+      "cue": "one / an",
+      "bank": [
+        "un'",
+        "una",
+        "un",
+        "uno"
+      ],
+      "hint": "girl word + vowel → un…",
+      "why": "una loses its a before a vowel: un'ora."
+    },
+    {
+      "text": "Hai ___ quaderno?",
+      "answers": [
+        "un"
+      ],
+      "cue": "a",
+      "bank": [
+        "un",
+        "uno",
+        "una",
+        "un'"
+      ],
+      "hint": "il quaderno → u…",
+      "why": "il quaderno → un quaderno."
+    },
+    {
+      "text": "Compro ___ gomma.",
+      "answers": [
+        "una"
+      ],
+      "cue": "an",
+      "bank": [
+        "una",
+        "un",
+        "un'",
+        "uno"
+      ],
+      "hint": "gomma ends in -a → u…",
+      "why": "la gomma → una gomma."
+    },
+    {
+      "text": "La professoressa guarda ___ lavagna.",
+      "answers": [
+        "la"
+      ],
+      "cue": "the",
+      "bank": [
+        "la",
+        "il",
+        "le",
+        "l'"
+      ],
+      "hint": "lavagna ends in -a → l…",
+      "why": "lavagna ends in -a: la lavagna."
+    },
+    {
+      "text": "Guardo ___ libri.",
+      "answers": [
+        "i"
+      ],
+      "cue": "the",
+      "bank": [
+        "i",
+        "gli",
+        "le",
+        "il"
+      ],
+      "hint": "il libro, two or more → …",
+      "why": "il libro → i libri."
+    }
+  ],
+  "read": {
+    "title": "La mia aula",
+    "passage": [
+      [
+        "Questa è la mia aula.",
+        "This is my classroom."
+      ],
+      [
+        "C'è una lavagna grande e c'è una porta blu.",
+        "There is a big board and there is a blue door."
+      ],
+      [
+        "Ho un libro, un quaderno e una matita.",
+        "I have a book, a notebook and a pencil."
+      ],
+      [
+        "Lo studente accanto a me ha una gomma rosa.",
+        "The student next to me has a pink eraser."
+      ],
+      [
+        "La professoressa parla italiano con gli studenti.",
+        "The teacher speaks Italian with the students."
+      ]
+    ],
+    "gloss": {
+      "la mia aula": "my classroom",
+      "accanto a me": "next to me",
+      "rosa": "pink"
+    },
+    "questions": [
+      {
+        "q": "Com'è la lavagna?",
+        "answer": "grande",
+        "traps": [
+          "piccola",
+          "blu"
+        ],
+        "why": "C'è una lavagna grande."
+      },
+      {
+        "q": "Che cosa ha lo studente?",
+        "answer": "una gomma rosa",
+        "traps": [
+          "un libro rosa",
+          "una matita blu"
+        ],
+        "why": "Lo studente accanto a me ha una gomma rosa."
+      },
+      {
+        "q": "Con chi parla la professoressa?",
+        "answer": "con gli studenti",
+        "traps": [
+          "con lo zio",
+          "con il professore"
+        ],
+        "why": "La professoressa parla italiano con gli studenti."
+      }
+    ]
+  },
+  "listen": [
+    {
+      "q": "Hai un libro o un quaderno?",
+      "en": "Do you have a book or a notebook?",
+      "frames": [
+        "Ho un libro.",
+        "Ho un quaderno e una matita."
+      ]
+    },
+    {
+      "q": "Com'è la tua aula?",
+      "en": "What is your classroom like?",
+      "frames": [
+        "La mia aula è grande.",
+        "C'è una lavagna e una porta."
+      ]
+    },
+    {
+      "q": "Ti piace la storia o la matematica?",
+      "en": "Do you like history or math?",
+      "frames": [
+        "Mi piace la storia.",
+        "Mi piace la matematica."
+      ]
+    }
+  ],
+  "chat": {
+    "who": [
+      "Marcello",
+      "Aurora"
+    ],
+    "lines": [
+      [
+        0,
+        "Aurora, hai una matita? ✏️",
+        "Aurora, do you have a pencil?"
+      ],
+      [
+        1,
+        "Sì! Ho una matita e una gomma.",
+        "Yes! I have a pencil and an eraser."
+      ],
+      [
+        0,
+        "Grazie! E hai un quaderno?",
+        "Thanks! And do you have a notebook?"
+      ],
+      [
+        1,
+        "Ho due quaderni. Il quaderno rosso è per te!",
+        "I have two notebooks. The red notebook is for you!"
+      ],
+      [
+        0,
+        "Grazie mille! 😄",
+        "Thanks a lot!"
+      ],
+      [
+        1,
+        "Prego! Ma silenzio: la professoressa parla! 🤫",
+        "You're welcome! But quiet: the teacher is talking!"
+      ]
+    ],
+    "words": {
+      "per te": "for you",
+      "silenzio": "quiet",
+      "grazie mille": "thanks a lot"
+    }
+  },
+  "parla": {
+    "prompts": [
+      [
+        "Che cosa hai oggi?",
+        "Oggi ho un… e una…"
+      ],
+      [
+        "Com'è la tua aula?",
+        "La mia aula è… C'è una…"
+      ],
+      [
+        "Ti piace la matematica?",
+        "Sì, mi piace… / No, non mi piace…"
+      ]
+    ],
+    "checks": [
+      "Ho fatto le 3 domande.",
+      "Ho usato il, la, un, una.",
+      "Ho detto una cosa del mio compagno."
+    ]
+  },
+  "finish": "Now I know how to say the, a and an in Italian, and how to say more than one!",
+  "idiom": {
+    "it": "Avere la testa tra le nuvole",
+    "en": "to have your head in the clouds",
+    "ex": "Marcello, hai la testa tra le nuvole? La professoressa parla!",
+    "exEn": "Marcello, is your head in the clouds? The teacher is talking!",
+    "note": "Said when someone is daydreaming. Look at the articles: la testa, le nuvole."
+  },
+  "provaExtras": {
+    "pD1": {
+      "alts": [
+        "Ho un libro e un quaderno"
+      ]
+    },
+    "pD6": {
+      "alts": [
+        "Hai una gomma"
+      ]
+    }
+  },
+  "flags": [
+    "Side unit, not a guide unit: guideUnit is 0 and the title says Extra, like L'orientamento.",
+    "Kept out on purpose (Assunta, Nov 11 2026): amico, scuola, zaino, classe, penna.",
+    "No preposizioni articolate anywhere (no sul, al, nel).",
+    "New words Assunta approved Dec 7 2026: l'aula, la lavagna, la gomma, il banco.",
+    "lo zio, lo stadio and l'ora are already in Boh Italiano 1/2 and give the lo, gli and un' examples.",
+    "The idiom Avere la testa tra le nuvole needs Assunta's approval.",
+    "keepArticles: writing a word without its article is NOT accepted in this unit."
+  ]
+}

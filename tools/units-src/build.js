@@ -11,7 +11,7 @@ const SRC = __dirname;
 const LEVELS = ['italiano1', 'italiano2', 'italiano3', 'italiano4', 'ap'];
 const ORDER = {   /* where the new units go: after the units already in the game, in guide order */
   italiano1: ['scuola', 'famiglia', 'cibo', 'scuolaitalia'],
-  italiano2: ['feste', 'cibo', 'weekend', 'passato', 'andare', 'scuolavita'],
+  italiano2: ['feste', 'cibo', 'weekend', 'passato', 'andare', 'scuolavita', 'articoli'],
   italiano3: ['casa', 'futuro', 'vorrei', 'nazione', 'orientamento'],
   italiano4: ['globale', 'tecno', 'arte', 'dante'],
   ap: []
@@ -33,15 +33,19 @@ function buildUnit(u) {
   /* optional "wordTricks": { "italian word": [title, text] } gives a word its own memory trick in the tips box (Dec 2 2026, L'orientamento) */
   const wt = w => (u.wordTricks && u.wordTricks[w[0]]) || [w[0], w[0] + ' = ' + w[1] + '.'];
   const QB = [];
+  /* optional "keepArticles": true = a written word must keep its article (Dec 7 2026, Gli articoli) */
+  const bare = w => u.keepArticles ? [] : [noArt(w), strip(noArt(w))];
+  /* the game forgives a missing article unless the card's sub mentions "article" (grArtTested), so say it */
+  const subA = s => u.keepArticles ? s.replace(/\.$/, ', with the article.') : s;
   words.forEach((w, i) => {
     QB.push({ id: 'v' + (i + 1), cat: 'v', type: 'mc', prompt: w[0], sub: 'Che cosa vuol dire?', say: w[0], why: w[0] + ' = ' + w[1] + '.', trick: wt(w),
       options: [{ id: 'a', label: w[1], correct: true }].concat(rot(enW, i, 3).map((t, k) => ({ id: 'bcd'[k], label: t }))) });
-    QB.push({ id: 'fr' + (i + 1), cat: 'fr', type: 'selfcheck', prompt: w[1], sub: 'Write it in Italian.', answer: w[0], alts: uniq(alts(w[0]).concat([noArt(w[0]), strip(noArt(w[0]))])).filter(x => x !== w[0]), trick: wt(w) });
+    QB.push({ id: 'fr' + (i + 1), cat: 'fr', type: 'selfcheck', prompt: w[1], sub: subA('Write it in Italian.'), answer: w[0], alts: uniq(alts(w[0]).concat(bare(w[0]))).filter(x => x !== w[0]), trick: wt(w) });
   });
   u.forms.forEach((f, i) => {
     QB.push({ id: 'f' + (i + 1), cat: 'f', type: 'mc', prompt: f.prompt, sub: 'Which form?', why: f.why, trick: f.trick,
       options: [{ id: 'a', label: f.answer, correct: true }].concat(f.traps.slice(0, 3).map((t, k) => ({ id: 'bcd'[k], label: t }))) });
-    QB.push({ id: 'w' + (i + 1), cat: 'w', type: 'selfcheck', prompt: f.prompt, sub: 'Write the form.', answer: f.answer, alts: uniq((f.alts || []).concat(alts(f.answer))), trick: f.trick });
+    QB.push({ id: 'w' + (i + 1), cat: 'w', type: 'selfcheck', prompt: f.prompt, sub: subA('Write the form.'), answer: f.answer, alts: uniq((f.alts || []).concat(alts(f.answer))), trick: f.trick });
   });
   const enS = u.sentences.map(s => s[1]);
   u.sentences.forEach((s, i) => {
@@ -52,9 +56,9 @@ function buildUnit(u) {
   });
   /* La Prova: 8 words, 6 forms, 6 sentences, all written, graded */
   const step = Math.max(1, Math.floor(words.length / 8));
-  for (let i = 0, n = 0; i < words.length && n < 8; i += step, n++) QB.push({ id: 'pA' + (n + 1), cat: 'prova', sec: 'A', type: 'selfcheck', prompt: words[i][1], sub: 'Write it in Italian.', answer: words[i][0], alts: uniq(alts(words[i][0]).concat([noArt(words[i][0]), strip(noArt(words[i][0]))])).filter(x => x !== words[i][0]) });
-  u.forms.slice(0, 6).forEach((f, i) => QB.push({ id: 'pB' + (i + 1), cat: 'prova', sec: 'B', type: 'selfcheck', prompt: f.prompt, sub: 'Write the form.', answer: f.answer, alts: uniq((f.alts || []).concat(alts(f.answer))) }));
-  u.sentences.slice(0, 6).forEach((s, i) => QB.push(provaX(u, 'pD' + (i + 1), { id: 'pD' + (i + 1), cat: 'prova', sec: 'D', type: 'selfcheck', prompt: s[1], sub: 'Write the whole sentence in Italian.', answer: s[0], alts: alts(s[0]) })));
+  for (let i = 0, n = 0; i < words.length && n < 8; i += step, n++) QB.push({ id: 'pA' + (n + 1), cat: 'prova', sec: 'A', type: 'selfcheck', prompt: words[i][1], sub: subA('Write it in Italian.'), answer: words[i][0], alts: uniq(alts(words[i][0]).concat(bare(words[i][0]))).filter(x => x !== words[i][0]) });
+  u.forms.slice(0, 6).forEach((f, i) => QB.push({ id: 'pB' + (i + 1), cat: 'prova', sec: 'B', type: 'selfcheck', prompt: f.prompt, sub: subA('Write the form.'), answer: f.answer, alts: uniq((f.alts || []).concat(alts(f.answer))) }));
+  u.sentences.slice(0, 6).forEach((s, i) => QB.push(provaX(u, 'pD' + (i + 1), { id: 'pD' + (i + 1), cat: 'prova', sec: 'D', type: 'selfcheck', prompt: s[1], sub: subA('Write the whole sentence in Italian.'), answer: s[0], alts: alts(s[0]) })));
   const nProva = QB.filter(q => q.cat === 'prova').length;
   const nv = Math.min(12, words.length), nf = Math.min(10, u.forms.length), nl = Math.min(8, u.sentences.length);
   const MODES = {
