@@ -9,7 +9,7 @@
 <style>/* boh-sa-v1 */html{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}</style>
 <link rel="stylesheet" href="../assets/bohui.css?v=202610121200"><link rel="stylesheet" href="../assets/bohphone.css?v=202610272000">
 <link rel="stylesheet" href="../assets/bohfit.css?v=20261114b"><script src="../assets/english.js?v=202610081100"></script><script src="../assets/today.js?v=202610112330"></script><script src="../assets/bohui.js?v=202610281500"></script><script src="../assets/bohhomekit.js?v=202610281500"></script><script src="../assets/bohfinish.js?v=202610140100"></script><script src="../assets/bohpuns.js?v=202610121400"></script><script src="../assets/bohcelebrate.js?v=202610271200" defer></script><script src="../assets/bohpacco.js?v=202610131000" defer></script><script src="../assets/bohphone.js?v=202610272000"></script>
-<script src="../assets/bohdone.js?v=202610151000"></script><script src="../assets/prizerules.js?v=20261114"></script><script>window.BOH_WIN_ON = true;   /* boh-win-v1 switch: false = the old 85% rule and the knockout */</script><script src="../assets/bohwin.js?v=202611151200"></script></head><body>
+<script src="../assets/bohdone.js?v=202610151000"></script><script src="../assets/prizerules.js?v=20261114"></script><script>window.BOH_WIN_ON = true;   /* boh-win-v1 switch: false = the old 85% rule and the knockout */</script><script src="../assets/bohwin.js?v=202611151200"></script><script>window.BOH_TIERS_ON = true;   /* boh-tiers-v1 switch: false = no Can-Do Tiers */</script><script src="../assets/bohtiers.js?v=202612061500"></script></head><body>
 <a class="boh-home" href="../?levels=1" aria-label="Back to all levels">&larr; Livelli</a>
 <style>.boh-home{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);left:14px;z-index:40;display:inline-flex;align-items:center;gap:4px;padding:8px 14px;border-radius:999px;font:800 14px/1 "Manrope",system-ui,-apple-system,sans-serif;color:inherit;text-decoration:none;background:color-mix(in srgb,currentColor 9%,transparent);border:1.5px solid color-mix(in srgb,currentColor 22%,transparent);backdrop-filter:blur(6px)}.bb-box{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:16px;background:var(--error-bg);border:2px solid var(--error-border)}
 .bb-head{font-size:18px;font-weight:800;color:var(--error-text)}
@@ -1374,12 +1374,14 @@
 
         <div class="unit-tabs" role="group" aria-label="Unit&agrave;"><sc-for list="{{unitTabs}}" as="ut" hint-placeholder-count="4"><button onClick="{{ut.pick}}" aria-pressed="{{ut.on}}" class="{{ut.cls}}"><b>{{ut.label}}</b><span>{{ut.sub}}</span></button></sc-for></div>
 
-        <div class="home-boh" style="display:flex;align-items:flex-end;gap:14px;padding:14px 16px 10px;border-radius:20px;background:var(--card-bg);border:2px solid var(--card-border);">
+        <div class="home-boh {{tierCardCls}}" style="display:flex;align-items:flex-end;gap:14px;padding:14px 16px 10px;border-radius:20px;background:var(--card-bg);border:2px solid var(--card-border);">
           <div class="doll dS idle"><sc-for list="{{dollLayers}}" as="dl" hint-placeholder-count="1"><div class="{{dl.cls}}"></div></sc-for></div>
           <div style="display:flex;flex-direction:column;gap:6px;padding-bottom:8px;flex:1;min-width:0;">
             <span class="boh-eyebrow" style="font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--text-faint-2);">IL TUO BOH</span>
             <span class="boh-name display" style="font-size:28px;font-weight:800;line-height:1.05;word-break:break-word;">{{bohName}}</span>
             <span class="boh-status" style="font-size:13px;color:var(--text-muted);">{{bohStatus}}</span>
+            <sc-if value="{{tierHas}}" hint-placeholder-val="{{false}}"><span class="tier-pin" style="{{tierPinStyle}}">{{tierName}}</span><span class="tier-can">{{tierCan}}</span></sc-if>
+            <sc-if value="{{tierNextHas}}" hint-placeholder-val="{{false}}"><span class="tier-next">{{tierNext}}</span></sc-if>
             <span class="boh-tag" style="font-size:13px;font-weight:700;color:var(--text-muted);">Non sa niente. Per ora.</span>
             <button onClick="{{editBohHandler}}" style="all:unset;cursor:pointer;font-size:13px;font-weight:800;color:var(--accent-strong);">Edit my Boh</button>
           </div>
@@ -3048,7 +3050,7 @@ function btRefund(p) {
 for (var _i = 0; _i < ITEMS.length; _i++) if (ITEMS[_i].slot) SLOT[ITEMS[_i].id] = ITEMS[_i].slot;
 var PRICE_WORD = { 5: 'uno scudo', 10: 'un deca', 15: 'un deca e uno scudo', 20: 'due deca', 25: 'due deca e uno scudo', 30: 'tre deca', 35: 'tre deca e uno scudo', 40: 'quattro deca', 45: 'quattro deca e uno scudo', 50: 'cinque deca', 60: 'sei deca', 120: 'una piotta e due deca', 150: 'una piotta e mezza', 200: 'due piotte', 300: 'tre piotte' };
 var PERSIST_KEYS = ['cashi', 'lifetime', 'centoniOpened', 'sacchiOpened', 'inventory', 'badges', 'missedEver', 'lastPlay', 'diFila', 'ageTrap', 'formsHit', 'paid', 'paidDay', 'sound', 'reduceMotion', 'seenHelp', 'bohBase', 'bohName', 'bohSkin', 'bohHair', 'equipped', 'passed', 'frasiMastered', 'provaAttempt', 'provaFirst', 'provaBest', 'provaCard',
-  'bwFix', 'queue', 'qIndex', 'mode', 'roundActive', 'hearts', 'streak', 'bestStreak', 'correctSoFar', 'totalSoFar', 'catStats', 'missed', 'missedNow', 'sessionEarned', 'cardsPaid', 'eaRun', 'missRun', 'zooSession', 'skips', 'paccoMini', 'paccoGrande', 'vouchers', 'skippedRound', 'chainText', 'trips', 'scudi', 'scudoWeek', 'playDays', 'bentornato', 'fiammaMiles', 'tabDone', 'unit', 'units', 'provaTimes', 'lesson', 'profU', 'stuck', 'helpDone', 'mistakesFrom', 'carry', 'helped'];
+  'bwFix', 'queue', 'qIndex', 'mode', 'roundActive', 'hearts', 'streak', 'bestStreak', 'correctSoFar', 'totalSoFar', 'catStats', 'missed', 'missedNow', 'sessionEarned', 'cardsPaid', 'eaRun', 'missRun', 'zooSession', 'skips', 'paccoMini', 'paccoGrande', 'vouchers', 'skippedRound', 'chainText', 'trips', 'scudi', 'scudoWeek', 'playDays', 'bentornato', 'fiammaMiles', 'tabDone', 'unit', 'units', 'provaTimes', 'lesson', 'profU', 'stuck', 'helpDone', 'mistakesFrom', 'carry', 'helped', 'tiers'];
 var BT_SHARED_KEYS = PERSIST_KEYS.filter(function (k) { return ["badges", "missedEver", "ageTrap", "formsHit", "paid", "paidDay", "passed", "frasiMastered", "provaAttempt", "provaFirst", "provaBest", "provaCard", "provaLog", "provaStart", "queue", "qIndex", "mode", "roundActive", "hearts", "streak", "bestStreak", "correctSoFar", "totalSoFar", "catStats", "missed", "missedNow", "sessionEarned", "cardsPaid", "eaRun", "missRun", "zooSession", "skippedRound", "tabDone", "provaTimes", "lesson", "profU"].indexOf(k) === -1 && k !== 'unit' && k !== 'units'; });
 var BLOCKED_NAMES = ['fuck', 'shit', 'bitch', 'dick', 'cazzo', 'merda', 'stronz', 'puttan', 'vaffa', 'troia', 'porn', 'sex', 'nigg', 'fag', 'hitler', 'nazi', 'cunt', 'slut', 'whore', 'culo', 'figa'];
 var FACES = { m: { boh: 'k0', happy: 'k1', wink: 'k2', whoa: 'k3' }, f: { boh: 'k4', happy: 'k5', wink: 'k5', whoa: 'k6' }, h: { boh: 'h k4', happy: 'h k5', wink: 'h k5', whoa: 'h k6' } };
@@ -5850,6 +5852,7 @@ class Component extends DCLogic {
     }
 
     result.bwKick = 'SESSION COMPLETE'; if (window.BohWin) BohWin.view(result, s, self);   /* boh-win-v1 */
+    if (window.BohTiers) BohTiers.view(result, s, self);   /* boh-tiers-v1 */
     return result;
   }
 }
