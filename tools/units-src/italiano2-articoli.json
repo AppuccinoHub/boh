@@ -216,7 +216,7 @@
     ],
     "tricks": [
       "-o takes il, -a takes la; learn -e words with their article (il professore).",
-      "Lo is for the troublemakers: s + consonant or z (lo studente, lo zio).",
+      "Lo is for the troublemakers: s + consonant, z, gn, ps, x, y (lo studente, lo zio, lo gnocco).",
       "Before a vowel: l' (l'aula); una becomes un' (un'ora), but boys get un (un aereo).",
       "Two or more: il → i, lo and boy l' → gli, la and girl l' → le (libro → libri, casa → case)."
     ],
@@ -749,6 +749,8 @@
     "New words Assunta approved Dec 7 2026: l'aula, la lavagna, la gomma, il banco.",
     "lo zio, lo stadio and l'ora are already in Boh Italiano 1/2 and give the lo, gli and un' examples.",
     "The idiom Avere la testa tra le nuvole needs Assunta's approval.",
-    "keepArticles: writing a word without its article is NOT accepted in this unit."
-  ]
+    "keepArticles: writing a word without its article is NOT accepted in this unit.",
+    "helpChart (Dec 7 2026): Gli articoli has its own La Tabella (3 cards). New Help-chart-only words: lo gnocco, lo psicologo, lo xilofono, lo yogurt."
+  ],
+  "helpChart": true
 }

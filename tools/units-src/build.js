@@ -76,7 +76,7 @@ function buildUnit(u) {
     MODES, QB,
     CAT: { v: 'LE PAROLE', fr: 'SCRIVI LE PAROLE', f: 'LE FORME', w: 'SCRIVI LA FORMA', l: 'ASCOLTO', sh: 'PARLA' },
     order: ['v', 'fr', 'f', 'w', 'l', 'sh', 'mixed', 'prova'], catOrder: ['v', 'fr', 'f', 'w', 'l', 'sh'], ord: ['v', 'fr', 'f', 'w', 'l', 'sh', 'mixed'],
-    noTab: true, eyebrow: u.eyebrow, title: u.question, words: u.words, short: u.tabSub + ' · ' + u.tab.toUpperCase(), tab: u.tab, tabSub: u.tabSub, verbs: [],
+    noTab: !u.helpChart, eyebrow: u.eyebrow,   /* optional "helpChart": true = the unit has its own La Tabella cards (BT_TG) in the level page */ title: u.question, words: u.words, short: u.tabSub + ' · ' + u.tab.toUpperCase(), tab: u.tab, tabSub: u.tabSub, verbs: [],
     secn: { A: 'Le parole', B: 'Le forme', D: 'Le frasi' }, pops: [],
     fc: u.vocab.map((g, i) => ({ id: 'g' + (i + 1), title: g.group, cards: g.words })).concat([{ id: 'frasi', title: 'Le frasi', cards: u.sentences.slice(0, 8) }]),
     badges: { permission_trap: ['Le parole', 'Know every word.'], the_musts: ['Le forme', 'Get every form right.'], the_wants: ['Ascolta', 'Understand what you hear.'], the_cans: ['Le frasi', 'Write whole sentences.'], perfect_blank: ['Perfetto', '10 right in a row.'] }
