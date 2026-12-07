@@ -245,7 +245,8 @@
   }
 
   /* ---------------------------------------------------------------- overlay UI */
-  var CSS = '.bsn-fab{position:fixed;left:12px;bottom:calc(12px + var(--hostbar,0px));z-index:40;border:0;border-radius:999px;padding:10px 16px;font:700 15px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#fff;background:#1A5CDF;box-shadow:0 4px 14px rgba(0,0,0,.28);cursor:pointer;display:none;min-height:44px}' +
+  var CSS = '.bsn-fab.is-inline{position:static;margin:14px auto 4px}' +
+    '.bsn-fab{position:fixed;left:12px;bottom:calc(12px + var(--hostbar,0px));z-index:40;border:0;border-radius:999px;padding:10px 16px;font:700 15px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#fff;background:#1A5CDF;box-shadow:0 4px 14px rgba(0,0,0,.28);cursor:pointer;display:none;min-height:44px}' +
     '.bsn-fab:hover{filter:brightness(1.1)}.bsn-fab:focus-visible,.bsn-ov button:focus-visible{outline:3px solid #ffd166;outline-offset:2px}' +
     '.bsn-ov{position:fixed;inset:0;z-index:100000;background:#231815;color:#fbf3ec;display:flex;flex-direction:column;align-items:center;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:auto;-webkit-user-select:none;user-select:none;touch-action:pan-y}.bsn-ov canvas{touch-action:none}' +
     '.bsn-top{width:100%;max-width:560px;display:flex;align-items:center;gap:8px;padding:10px 14px 4px;box-sizing:border-box}.bsn-top h2{margin:0;font-size:19px;flex:1;white-space:nowrap}.bsn-bigback{width:100%;margin-bottom:4px}' +
@@ -373,7 +374,13 @@
     if (document.querySelector('.brt-ov, .bcards-ov, [role="dialog"]:not(.bsn-ov)')) return false;
     return true;
   }
-  function showFab() { if (!fab) return; fab.style.display = allowed() ? 'block' : 'none'; }
+  function showFab() {
+    if (!fab) return; var ok = allowed(); fab.style.display = ok ? 'block' : 'none';
+    /* boh-pausa-inline-v1 (Assunta, Dec 7 2026): the floating button covered the units tile. On the home it now sits just above the credit line. */
+    var foot = ok && document.querySelector('.home-credit');
+    if (foot && fab.nextSibling !== foot) { foot.parentNode.insertBefore(fab, foot); fab.classList.add('is-inline'); }
+    else if (!foot && fab.classList.contains('is-inline')) { fab.classList.remove('is-inline'); document.body.appendChild(fab); }
+  }
   function boot() {
     if (fab || !document.body) return;
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);

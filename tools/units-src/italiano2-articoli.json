@@ -4,10 +4,10 @@
   "key": "articoli",
   "guideUnit": 0,
   "proficiency": "Novice Mid",
-  "title": "Extra · Gli articoli",
+  "title": "Unità 6 · Gli articoli",
   "tab": "Gli articoli",
-  "tabSub": "EXTRA",
-  "eyebrow": "ITALIANO 2 · EXTRA",
+  "tabSub": "UNITÀ 6",
+  "eyebrow": "ITALIANO 2 · UNITÀ 6",
   "question": "How do I say 'the' and 'a' in Italian?",
   "words": "(il libro, lo studente, l'aula, un'ora)",
   "workingOn": "the, a and an: il, lo, la, l', un, uno, una",
@@ -743,7 +743,7 @@
     }
   },
   "flags": [
-    "Side unit, not a guide unit: guideUnit is 0 and the title says Extra, like L'orientamento.",
+    "Main unit since Dec 7 2026 (Assunta): shown as Unità 6 · Gli articoli, after Unità 5. guideUnit stays 0: its number in the district curriculum guide is not confirmed.",
     "Kept out on purpose (Assunta, Nov 11 2026): amico, scuola, zaino, classe, penna.",
     "No preposizioni articolate anywhere (no sul, al, nel).",
     "New words Assunta approved Dec 7 2026: l'aula, la lavagna, la gomma, il banco.",

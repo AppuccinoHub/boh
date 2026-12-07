@@ -125,6 +125,10 @@
     '.hk-units{display:flex;flex-direction:column;gap:8px}' +
     '.hk-unit{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-height:56px;padding:10px 14px;border-radius:14px;background:var(--card-bg,#fff);border:2px solid var(--card-border,#D9D0BF);color:var(--text,#0E2A5B)}' +
     '.hk-unit b{font:800 16px/1.25 Manrope,system-ui,sans-serif}.hk-unit small{font:800 11.5px/1.3 Manrope,system-ui,sans-serif;letter-spacing:.06em;color:var(--text-muted,#4A5878)}' +
+    'a.hk-unit{text-decoration:none}' +
+    '.hk-unit{position:relative}.hk-unit.has-done{padding-right:104px}' +
+    '.hk-done{position:absolute;right:14px;top:50%;transform:translateY(-50%);font:800 17px/1 Manrope,system-ui,sans-serif;color:#1E7A3A;white-space:nowrap}' +
+    '.hk-done i{font-style:normal;font-size:13px;letter-spacing:2px}' +
     '.hk-unit.on{border-color:var(--tap,#1A5CDF);box-shadow:inset 0 0 0 1px var(--tap,#1A5CDF)}';
 
   function st() { var s = D.createElement('style'); s.setAttribute('data-hk', '1'); s.textContent = CSS; (D.head || D.documentElement).appendChild(s); }
@@ -165,16 +169,44 @@
       '<button type="button" class="hk-tile" data-hk="tab"><span class="hk-tile-ic" aria-hidden="true">📋</span>' +
       '<span class="hk-tile-tx"><b>La Tabella</b><small>Help chart</small></span></button>' +
       '<button type="button" class="hk-tile hk-wide" data-hk="units"><span class="hk-tile-ic" aria-hidden="true">\uD83D\uDDFA\uFE0F</span>' +
-      '<span class="hk-tile-tx"><b>Le tue unit\u00e0</b><small>All units \u00b7 ripassa quando vuoi</small></span></button>';
+      '<span class="hk-tile-tx"><b>Your past units</b><small>Le tue unit\u00e0 \u00b7 ripassa quando vuoi</small></span></button>';   /* boh-past-units-v1 (Assunta, Dec 7 2026) */
+  }
+  /* boh-unit-dots-v1 (Assunta, Dec 7 2026): a unit counts as done when every stop of its lesson path is finished.
+     Times done = the fewest times any one stop was finished (the game's own per-stop counter, lesson.m). Units with no lesson path show nothing. */
+  function timesDone(label) {
+    try {
+      var U = W.BT_UNITS || {}, LS = W.BT_LESSONS || {}, k = null;
+      for (var u in U) if (U[u] && U[u].tab === label) { k = u; break; }
+      var D = k && LS[k]; if (!D || !D.stops || !D.stops.length) return 0;
+      var sv = jget(SAVE) || {}, L = sv.unit === k && sv.lesson ? sv.lesson : (sv.units && sv.units[k] && sv.units[k].lesson);
+      if (!L || L.v !== 1 || !L.done) return 0;
+      var n = D.stops.length, m = L.m || {}, t = 99;
+      for (var i = 0; i < n; i++) t = Math.min(t, L.done.indexOf(i) === -1 ? 0 : Math.max(1, m[i] || 1));
+      return t;
+    } catch (e) { return 0; }
+  }
+  function doneHTML(n) {
+    if (!n) return '';
+    var dots = new Array(Math.min(n, 5) + 1).join('\u25CF') + (n > 5 ? ' +' + (n - 5) : '');
+    return '<span class="hk-done" aria-label="Fatto ' + n + (n === 1 ? ' volta' : ' volte') + ' · done ' + n + (n === 1 ? ' time' : ' times') + '">\u2713 <i>' + dots + '</i></span>';
   }
   function unitsHTML() {
     var tabs = D.querySelectorAll('.unit-tabs > button'), out = '';
     for (var i = 0; i < tabs.length; i++) {
       var b = tabs[i].querySelector('b'), s = tabs[i].querySelector('span'), on = tabs[i].getAttribute('aria-pressed') === 'true';
-      out += '<button type="button" class="hk-unit' + (on ? ' on' : '') + '" data-hk="unit" data-i="' + i + '"><b>' + esc(b ? b.textContent : '') + '</b><small>' +
-        esc(s ? s.textContent : '') + (on ? ' · ADESSO' : '') + '</small></button>';
+      var nd = timesDone(b ? b.textContent : '');
+      out += '<button type="button" class="hk-unit' + (on ? ' on' : '') + (nd ? ' has-done' : '') + '" data-hk="unit" data-i="' + i + '"><b>' + esc(b ? b.textContent : '') + '</b><small>' +
+        esc(s ? s.textContent : '') + (on ? ' · ADESSO' : '') + '</small>' + doneHTML(nd) + '</button>';
     }
     return out;
+  }
+  function extrasHTML() {   /* boh-past-extras-v1: a level page may list extras (bonus pages, mini lessons) in window.BohPastExtras = [[href, title, sub], ...] */
+    var X = (W.BohPastExtras || []).filter(function (x) { return x[0].indexOf('#click:') !== 0 || D.querySelector(x[0].slice(7)); });
+    if (!X.length) return '';
+    return '<h3 class="hk-h3">Extra <small>Bonus e mini lezioni</small></h3><div class="hk-units">' + X.map(function (x) {
+      if (x[0].indexOf('#click:') === 0) return '<button type="button" class="hk-unit" data-hk="xclick" data-sel="' + esc(x[0].slice(7)) + '"><b>' + esc(x[1]) + '</b><small>' + esc(x[2] || '') + '</small></button>';
+      return '<a class="hk-unit" href="' + esc(x[0]) + '"><b>' + esc(x[1]) + '</b><small>' + esc(x[2] || '') + '</small></a>';
+    }).join('') + '</div>';
   }
   function giroHTML() {
     var g = D.querySelector('.bt-hud .hud-btn'); if (!g) return '';
@@ -187,7 +219,7 @@
       '<div class="hk-big"><span>🔥 ' + sk.weeks + '</span><small>' + (sk.weeks === 1 ? 'settimana di fila' : 'settimane di fila') + ' · weeks in a row (3 days a week keeps it going)</small></div>' +
       '<div class="hk">' + html(r, game) + '</div>' +
       giroHTML() +
-      '<h3 class="hk-h3">Le tue unità <small>All units</small></h3><div class="hk-units">' + unitsHTML() + '</div></div>';
+      '<h3 class="hk-h3">Your past units <small>Le tue unità</small></h3><div class="hk-units">' + unitsHTML() + '</div>' + extrasHTML() + '</div>';
   }
   function openSheet() {
     if (!sheet) {
@@ -205,6 +237,7 @@
     if (a === 'prog') openSheet();
     else if (a === 'close') closeSheet();
     else if (a === 'units') openUnits();
+    else if (a === 'xclick') { var xb = D.querySelector(t.getAttribute('data-sel')); closeSheet(); if (xb) xb.click(); }
     else if (a === 'open') { closeSheet(); if (g && g.openPacco) g.openPacco(); }
     else if (a === 'tab') { var tb = D.querySelector('.bt-hud .hud-tab'); if (tb) tb.click(); }
     else if (a === 'giro') { var gb = D.querySelector('.bt-hud .hud-btn'); closeSheet(); if (gb) gb.click(); }

@@ -126,11 +126,11 @@
     var order = W.BT_UNIT_ORDER || [], cur = W.BT_UNIT, units = {};
     for (var k in (s.units || {})) units[k] = s.units[k];
     units[cur] = { passed: s.passed || [], provaBest: s.provaBest };
-    var rev = reviewList(), play = order.filter(function (u) { return rev.indexOf(u) === -1; });
+    var hid = W.BT_UNIT_HIDDEN || [], rev = reviewList(), play = order.filter(function (u) { return rev.indexOf(u) === -1 && hid.indexOf(u) === -1; });   /* boh-hide-units-v1: hidden units are never the target */
     if (!play.length) play = order.slice();
     function done(u) { return ((units[u] || {}).passed || []).indexOf('prova') !== -1; }
     var best = 0; play.forEach(function (u) { var b = +((units[u] || {}).provaBest) || 0; if (b > best) best = b; });
-    if (play.indexOf(cur) !== -1 && !done(cur)) return { target: cur, mode: 'stay', best: best };
+    if ((play.indexOf(cur) !== -1 || hid.indexOf(cur) !== -1) && !done(cur)) return { target: cur, mode: 'stay', best: best };   /* a student already inside a hidden unit is not moved */
     var i = order.indexOf(cur);
     var after = order.slice(i + 1).filter(function (u) { return play.indexOf(u) !== -1 && !done(u); });
     var first = play.filter(function (u) { return !done(u); });
