@@ -10749,7 +10749,7 @@ class Component extends DCLogic {
       var qLen = (this.state.queue || []).length;
       var knockedOut = !!(out.outOfHearts !== undefined ? out.outOfHearts : this.state.outOfHearts);
       var finished = qLen > 0 && accT + (this.state.skippedRound || 0) >= qLen;
-      if (accT > 0 && accC / accT >= (window.BohWin ? BohWin.PASS : 0.85) && finished && !knockedOut &&
+      if (accT > 0 && accC / accT >= (window.BohWin ? BohWin.PASS : 0.70) && finished && !knockedOut &&
           this.state.mode && this.state.mode !== 'mistakes') {
         out.passed = addUnique(this.state.passed || [], this.state.mode);
         out.justPassed = (this.state.passed || []).indexOf(this.state.mode) === -1;
@@ -12415,7 +12415,7 @@ class Component extends DCLogic {
         var seen = {}, items = [];
         (s.missed || []).forEach(function (m) { if (items.length < 3 && !seen[m.prompt]) { seen[m.prompt] = 1; items.push({ p: String(m.prompt).replace(/\s*\([^)]*\)\s*$/, ''), a: m.answer }); } });
         result.hlItems = items;
-        var tot = s.totalSoFar || 0, need = Math.max(0, Math.ceil(tot * (window.BohWin ? BohWin.PASS : 0.85)) - (s.correctSoFar || 0));
+        var tot = s.totalSoFar || 0, need = Math.max(0, Math.ceil(tot * (window.BohWin ? BohWin.PASS : 0.70)) - (s.correctSoFar || 0));
         result.hlClose = n === 1;
         result.hlGapText = s.failReason === 'accuracy' ? 'You need ' + need + ' more right to pass.' : 'Finish the whole round to pass.';
         var tab = btHasTab(), worst = null;
