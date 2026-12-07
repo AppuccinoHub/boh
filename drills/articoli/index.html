@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<!-- BOH Drills · Gli articoli · 7 levels (boh-drill-v2). Created by Assunta Scotto, December 7, 2026. Original work. (c) 2026 Assunta Scotto. All rights reserved. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="author" content="Assunta Scotto">
+<meta name="copyright" content="(c) 2026 Assunta Scotto. All rights reserved.">
+<title>Boh · Drills · Gli articoli</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F7F4EE">
+<link rel="icon" href="../../assets/bc.svg">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<script>/* needs a Boh first */(function(){try{var p=JSON.parse(localStorage.getItem('boh_profile_v1')||'null');if(!(p&&p.bohBase&&p.bohName))location.replace('../../?next=italiano2');var t=localStorage.getItem('boh_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Manrope:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="../../assets/lezione.css?v=202610072330">
+<style>
+/* Drills only: the few pieces the shared lesson look does not have. Colors come from lezione.css. */
+.dr .lz-stage .lz-bub b{font-weight:800}
+.dr-map{grid-auto-flow:row}
+.dr-map .lz-part.lock{cursor:not-allowed}
+.dr-games{display:flex;flex-direction:column;gap:10px}
+.dr-game{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;min-height:64px;padding:12px 18px;border-radius:18px}
+.dr-game span{display:flex;flex-direction:column;line-height:1.15}
+.dr-game b{font-size:19px;font-weight:800}
+.dr-game small{font-size:13px;font-weight:700;opacity:.9}
+.dr-game em{font-style:normal;font-size:14px;font-weight:800;white-space:nowrap}
+.dr-game.is-locked{opacity:.6;cursor:not-allowed}
+.dr-hud{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:800;color:var(--mut)}
+.dr-clock{color:var(--prog);font-variant-numeric:tabular-nums}
+.dr-streak{color:var(--pop)}
+.dr-card{border-radius:18px;border:2px solid var(--line);background:var(--card);padding:22px 14px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.dr-card.is-easy{border-color:var(--ok-line)}
+.dr-kick{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:800}
+.dr-easy{color:var(--ok-text)}
+.dr-word{font-size:40px;font-weight:800;line-height:1.1;word-break:break-word}
+.dr-en{font-size:15px;color:var(--mut);font-weight:700}
+.dr-boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dr-boxes.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dr-boxes{font-size:28px}
+.dr-box{position:relative;min-height:72px}
+.dr-k{position:absolute;top:5px;left:9px;font-size:12px;font-weight:700;color:var(--mut)}
+.dr-box.ok .dr-k,.dr-box.pop .dr-k{color:inherit}
+.dr-type{display:flex;flex-direction:column;gap:8px}
+.dr-type label{font-size:15px;font-weight:800}
+.dr-row{flex-wrap:nowrap}
+.dr-row{font-size:24px}
+.dr-row .lz-in{flex:1;min-width:0}
+.dr-row .dr-go{font-size:18px}
+.dr-row .dr-go{flex:none;min-width:104px}
+.dr-acc{display:flex;gap:8px;flex-wrap:wrap}
+.dr-acc .dr-ac{flex:none;min-width:48px;min-height:48px;padding:6px 10px;font-size:20px}
+.dr-miss{display:block;font-size:16px;font-weight:700;line-height:1.4}
+.dr .lz-big{flex:none;padding-top:6px}
+@media (max-width:360px){.dr-word{font-size:34px}.dr-boxes{font-size:24px}.dr-box{min-height:64px}.dr-boxes.n3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+<div id="lz"></div>
+<noscript>Boh needs JavaScript turned on.</noscript>
+<script src="../../assets/bohvoice.js?v=202610201500"></script>
+<script src="../../assets/bohdrill.js?v=202612072000"></script>
+<script>
+/* Gli articoli · word bank. Created by Assunta Scotto, December 7, 2026. Original work. (c) 2026 Assunta Scotto.
+   Words: the unit's words, the "lo" examples on La Tabella, and words Italian 2 already knows. New words show English.
+   Kept out on purpose (Assunta, Nov 11 2026): amico, scuola, zaino, classe, penna.
+   Cut on Dec 7 2026 (new to Level 2): scoiattolo, specchio, stivale, albero, ospedale, orologio, isola, arancia.
+   c = article: il · lo · lm (l' for a boy word) · la · lf (l' for a girl word). pl = two or more ('' = not used in the plural levels).
+   en = English shown under the word. ni = left out of the un / una level (languages, subjects, food you do not count). */
+var N = [
+ ['libro','il','libri'],['quaderno','il','quaderni'],['foglio','il','fogli'],['banco','il','banchi'],['gatto','il','gatti'],['fratello','il','fratelli'],
+ ['nonno','il','nonni'],['treno','il','treni'],['panino','il','panini'],['gelato','il','gelati'],['telefono','il','telefoni'],['parco','il','parchi'],['ragazzo','il','ragazzi','boy'],
+ ['professore','il','professori'],['cane','il','cani'],['padre','il','padri'],['caffè','il',''],
+ ['studente','lo','studenti'],['zio','lo','zii'],['stadio','lo','stadi'],['sport','lo',''],['yogurt','lo',''],['zucchero','lo','','sugar',1],
+ ['gnocco','lo','gnocchi','dumpling'],['psicologo','lo','psicologi','psychologist'],['xilofono','lo','xilofoni','xylophone'],['spagnolo','lo','','Spanish (the language)',1],
+ ['italiano','lm','','',1],['inglese','lm','','',1],['aereo','lm','aerei'],['anno','lm','anni'],
+ ['matita','la','matite'],['gomma','la','gomme'],['lavagna','la','lavagne'],['porta','la','porte'],['casa','la','case'],['sorella','la','sorelle'],['nonna','la','nonne'],
+ ['pizza','la','pizze'],['pasta','la','','',1],['palestra','la','palestre'],['storia','la','','',1],['matematica','la','','',1],['ragazza','la','ragazze','girl'],
+ ['finestra','la','finestre','window'],['sedia','la','sedie','chair'],['mela','la','mele','apple'],
+ ['studentessa','la','studentesse'],['professoressa','la','professoresse'],['madre','la','madri'],
+ ['aula','lf','aule'],['ora','lf','ore'],['acqua','lf','','',1],['insalata','lf','insalate'],['estate','lf','estati']
+].map(function (r) { return { w: r[0], c: r[1], pl: r[2], en: r[3] || '', ni: !!r[4] }; });
+
+var ART = { il: 'il', lo: 'lo', lm: "l'", la: 'la', lf: "l'" };
+var PLA = { il: 'i', lo: 'gli', lm: 'gli', la: 'le', lf: 'le' };
+var IND = { il: 'un', lo: 'uno', lm: 'un', la: 'una', lf: "un'" };
+var BOY = { il: 1, lo: 1, lm: 1 };
+function clearEnd(n) { return (n.c === 'il' && /o$/.test(n.w)) || (n.c === 'la' && /a$/.test(n.w)); }
+function joinArt(a, w) { return /'$/.test(a) ? a + w : a + ' ' + w; }
+function acc(a) { return a === "l'" ? ["l'", 'l'] : [a]; }   /* l without the apostrophe is accepted; un for un' is not (un ora = a boy word) */
+var TIP = {
+  il: 'Boy word, starts with a consonant → il.', lo: 'Boy word that starts with s + consonant, z, gn, ps, x or y → lo.',
+  lm: 'Boy word that starts with a vowel → l\'.', la: 'Girl word, starts with a consonant → la.', lf: 'Girl word that starts with a vowel → l\'.'
+};
+var PTIP = { il: 'il → i.', lo: 'lo → gli.', lm: 'l\' (boy word) → gli.', la: 'la → le.', lf: 'l\' (girl word) → le.' };
+var ITIP = { il: 'Boy word → un.', lo: 'lo word → uno (uno studente, uno zio).', lm: 'Boy word with a vowel → un, no apostrophe (un anno).', la: 'Girl word → una.', lf: 'Girl word with a vowel → un\' (un\'ora).' };
+function ePlus(n, t) { return t + (/e$/.test(n.w) ? ' Words in -e: learn them with the article.' : ''); }
+
+/* card makers: one card = one noun, one question */
+function sing(n, boxes) { var a = ART[n.c]; return { key: 's:' + n.w, kick: 'the · one', show: n.w, en: n.en, answer: a, boxes: boxes, two: two(a, boxes), accept: acc(a), full: joinArt(a, n.w), tip: ePlus(n, TIP[n.c]) }; }
+function plur(n, boxes) { var a = PLA[n.c]; return { key: 'p:' + n.w, kick: 'the · two or more', show: n.pl, en: n.en, answer: a, boxes: boxes, two: two(a, boxes), accept: [a], full: a + ' ' + n.pl, tip: PTIP[n.c] + ' (' + joinArt(ART[n.c], n.w) + ' → ' + a + ' ' + n.pl + ')' }; }
+function indf(n, boxes) { var a = IND[n.c]; return { key: 'i:' + n.w, kick: 'a / an', show: n.w, en: n.en, answer: a, boxes: boxes, two: two(a, boxes), accept: acc(a), full: joinArt(a, n.w), tip: ITIP[n.c] }; }
+function two(a, boxes) { var o = boxes.filter(function (b) { return b !== a; }); var w = o[Math.floor(Math.random() * o.length)] || (a === 'il' ? 'la' : 'il'); return Math.random() < .5 ? [a, w] : [w, a]; }
+function pick(f) { return N.filter(f); }
+var S1 = ['il', 'la'], S2 = ['il', 'la', "l'"], S3 = ['il', 'lo', 'la', "l'"], P1 = ['i', 'le'], P2 = ['i', 'gli', 'le'], I1 = ['un', 'uno', 'una', "un'"];
+
+var LEVELS = [
+  { id: 'l1', name: 'il · la', rule: 'Boy words ending in <b>-o</b> take <b>il</b> (il libro).<br>Girl words ending in <b>-a</b> take <b>la</b> (la matita).',
+    cards: function () { return pick(clearEnd).map(function (n) { return sing(n, S1); }); } },
+  { id: 'l2', name: '+ l\'', rule: 'Starts with a vowel (a, e, i, o, u)? Use <b>l\'</b> for boys and girls: l\'aula, l\'anno.',
+    cards: function () { return pick(function (n) { return clearEnd(n) || n.c === 'lm' || n.c === 'lf'; }).map(function (n) { return sing(n, S2); }); } },
+  { id: 'l3', name: '+ lo', rule: 'The troublemakers: a boy word that starts with <b>s + consonant, z, gn, ps, x, y</b> takes <b>lo</b>: lo studente, lo zio. Words in -e: learn them with the article.',
+    cards: function () { return N.map(function (n) { return sing(n, S3); }); } },
+  { id: 'l4', name: 'i · le', rule: 'Two or more: <b>il → i</b> (i libri), <b>la → le</b> (le matite). Girl words with l\' also take <b>le</b>: le aule.',
+    cards: function () { return pick(function (n) { return n.pl && (n.c === 'il' || n.c === 'la' || n.c === 'lf'); }).map(function (n) { return plur(n, P1); }); } },
+  { id: 'l5', name: '+ gli', rule: '<b>lo → gli</b> (gli studenti) and boy words with <b>l\' → gli</b> (gli anni).',
+    cards: function () { return pick(function (n) { return n.pl; }).map(function (n) { return plur(n, P2); }); } },
+  { id: 'l6', name: 'un · uno · una · un\'', rule: '<b>un</b> libro · <b>uno</b> studente (lo words) · <b>una</b> matita · <b>un\'</b>ora (girls only).<br>Boys never get the apostrophe: un anno.',
+    cards: function () { return pick(function (n) { return !n.ni; }).map(function (n) { return indf(n, I1); }); } },
+  { id: 'l7', name: 'Tutto insieme', rule: 'Everything mixed: the, the (two or more), a / an. Watch the small words above each one.',
+    cards: function () {
+      return N.map(function (n) { return sing(n, S3); })
+        .concat(pick(function (n) { return n.pl; }).map(function (n) { return plur(n, P2); }))
+        .concat(pick(function (n) { return !n.ni; }).map(function (n) { return indf(n, I1); }));
+    } }
+];
+/* Win Ladder easy cards: the easiest step of the same kind (clear -o / -a words), two choices only */
+function easy(li) {
+  var e = pick(clearEnd);
+  if (li === 3 || li === 4) return e.filter(function (n) { return n.pl; }).map(function (n) { return plur(n, P1); });
+  if (li === 5) return e.map(function (n) { return indf(n, ['un', 'una']); });
+  return e.map(function (n) { return sing(n, S1); });
+}
+
+BohDrill.mount(document.getElementById('lz'), {
+  key: 'boh_drill_articoli_v2', inbox: 'boh_bc_inbox_2',
+  title: 'Drills · Gli articoli', backHref: '../../italiano2/', backLabel: 'Boh',
+  hello: 'One step at a time. Finish a level, open the next!',
+  cheers: ['Perfetto!', 'Sì!', 'Esatto!', 'Eccellente!', 'Oooo!'],
+  levels: LEVELS, easy: easy
+});
+</script>
+<link rel="stylesheet" href="../../assets/bohphone.css?v=202610181100"><script src="../../assets/bohphone.js?v=202610151030" defer></script>
+</body>
+</html>
