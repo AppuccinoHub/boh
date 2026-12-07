@@ -24,9 +24,15 @@ function uniq(a) { return a.filter((x, i) => x && a.indexOf(x) === i); }
 function noArt(w) { return w.replace(/^(il|lo|la|i|gli|le|l'|l’|un|uno|una|un')\s*/i, ''); }
 function rot(arr, i, n) { const out = []; for (let k = 1; out.length < n && k < arr.length; k++) out.push(arr[(i + k * 3) % arr.length]); return uniq(out).filter(x => x !== arr[i]).slice(0, n); }
 function provaX(u, id, base) { const x = (u.provaExtras || {})[id]; return x ? Object.assign({}, base, x, { alts: uniq(base.alts.concat(x.alts || [])) }) : base; }   /* optional per-sentence extras: more accepted answers, a word bank, a must-have word, notes */
-function alts(ans) { return uniq([strip(ans), ans.replace(/[.!?]$/, ''), strip(ans).replace(/[.!?]$/, '')]).filter(x => x !== ans); }
+/* boh-strict-e-v1 (Assunta, Nov 11 + Dec 7 2026): a missing accent is forgiven, EXCEPT the word è (is) written as e (and).
+   Levels listed here keep è in the accent-free answers; other levels are unchanged until she rolls it out. */
+const STRICT_E_LEVELS = ['italiano2'];
+let STRICT_E = false;
+function stripKeepE(s) { return strip(String(s).replace(/(^|[^A-Za-zÀ-ÿ])è(?=$|[^A-Za-zÀ-ÿ])/g, '$1\u0001').replace(/(^|[^A-Za-zÀ-ÿ])È(?=$|[^A-Za-zÀ-ÿ])/g, '$1\u0002')).replace(/\u0001/g, 'è').replace(/\u0002/g, 'È'); }
+function alts(ans) { const st = STRICT_E ? stripKeepE : strip; return uniq([st(ans), ans.replace(/[.!?]$/, ''), st(ans).replace(/[.!?]$/, '')]).filter(x => x !== ans); }
 
 function buildUnit(u) {
+  STRICT_E = STRICT_E_LEVELS.indexOf(u.level) !== -1;
   const lvn = u.level === 'ap' ? 5 : +u.level.slice(-1);
   const words = []; u.vocab.forEach(g => g.words.forEach(w => words.push(w)));
   const itW = words.map(w => w[0]), enW = words.map(w => w[1]);
@@ -45,7 +51,7 @@ function buildUnit(u) {
   u.forms.forEach((f, i) => {
     QB.push({ id: 'f' + (i + 1), cat: 'f', type: 'mc', prompt: f.prompt, sub: 'Which form?', why: f.why, trick: f.trick,
       options: [{ id: 'a', label: f.answer, correct: true }].concat(f.traps.slice(0, 3).map((t, k) => ({ id: 'bcd'[k], label: t }))) });
-    QB.push({ id: 'w' + (i + 1), cat: 'w', type: 'selfcheck', prompt: f.prompt, sub: subA('Write the form.'), answer: f.answer, alts: uniq((f.alts || []).concat(alts(f.answer))), trick: f.trick });
+    QB.push({ id: 'w' + (i + 1), cat: 'w', type: 'selfcheck', prompt: f.prompt, sub: u.keepArticles ? 'Write the article.' : 'Write the form.', answer: f.answer, alts: uniq((f.alts || []).concat(alts(f.answer))), trick: f.trick });
   });
   const enS = u.sentences.map(s => s[1]);
   u.sentences.forEach((s, i) => {
@@ -57,7 +63,7 @@ function buildUnit(u) {
   /* La Prova: 8 words, 6 forms, 6 sentences, all written, graded */
   const step = Math.max(1, Math.floor(words.length / 8));
   for (let i = 0, n = 0; i < words.length && n < 8; i += step, n++) QB.push({ id: 'pA' + (n + 1), cat: 'prova', sec: 'A', type: 'selfcheck', prompt: words[i][1], sub: subA('Write it in Italian.'), answer: words[i][0], alts: uniq(alts(words[i][0]).concat(bare(words[i][0]))).filter(x => x !== words[i][0]) });
-  u.forms.slice(0, 6).forEach((f, i) => QB.push({ id: 'pB' + (i + 1), cat: 'prova', sec: 'B', type: 'selfcheck', prompt: f.prompt, sub: subA('Write the form.'), answer: f.answer, alts: uniq((f.alts || []).concat(alts(f.answer))) }));
+  u.forms.slice(0, 6).forEach((f, i) => QB.push({ id: 'pB' + (i + 1), cat: 'prova', sec: 'B', type: 'selfcheck', prompt: f.prompt, sub: u.keepArticles ? 'Write the article.' : 'Write the form.', answer: f.answer, alts: uniq((f.alts || []).concat(alts(f.answer))) }));
   u.sentences.slice(0, 6).forEach((s, i) => QB.push(provaX(u, 'pD' + (i + 1), { id: 'pD' + (i + 1), cat: 'prova', sec: 'D', type: 'selfcheck', prompt: s[1], sub: subA('Write the whole sentence in Italian.'), answer: s[0], alts: alts(s[0]) })));
   const nProva = QB.filter(q => q.cat === 'prova').length;
   const nv = Math.min(12, words.length), nf = Math.min(10, u.forms.length), nl = Math.min(8, u.sentences.length);

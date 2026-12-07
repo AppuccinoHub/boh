@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="author" content="Assunta Scotto">
+<meta name="copyright" content="(c) 2026 Assunta Scotto. All rights reserved.">
+<title>Drills · Gli articoli · Italiano 2 · BOH</title>
+<!-- BOH Drills · Gli articoli (boh-drill-v1). Created by Assunta Scotto, December 7, 2026. Original work. (c) Assunta Scotto. All rights reserved. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--bg:#F6F3EE;--card:#FFFFFF;--fg:#17304A;--mute:#4F657A;--line:#D9D2C5;--blue:#1E63D6;--turq:#17B3A6;--turq-soft:#DDF6F3;--pink:#C81E78;--pink-soft:#FDE4F0;--gold-soft:#FFF1CC;--gold-ink:#7A5200;
+  --display:'Fredoka','Nunito',system-ui,sans-serif;--body:'Nunito',system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:18px;line-height:1.35;font-weight:700}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#app{max-width:720px;margin:0 auto;padding:max(12px,env(safe-area-inset-top,0px)) 16px 28px}
+.dr-top{display:flex;align-items:center;gap:10px;min-height:48px}
+.dr-back{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:999px;background:var(--card);border:2px solid var(--line);text-decoration:none;font-family:var(--display);font-weight:600;font-size:17px}
+.dr-sp{flex:1}
+.dr-stamp{font-size:14px;color:var(--mute)}
+.dr-main{display:flex;flex-direction:column;gap:14px;margin-top:10px}
+.dr-h1{font-family:var(--display);font-size:32px;margin:6px 0 0}
+.dr-sub,.dr-note{margin:0;color:var(--mute);font-size:16px}
+.dr-pick{display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px}
+.dr-pick b{font-family:var(--display);font-size:26px}
+.dr-pick span{color:var(--mute);font-size:16px}
+.dr-pick em{font-style:normal;font-size:15px;color:var(--mute)}
+.dr-pick em.dr-best{color:#0E7A70}
+.dr-hud{display:flex;justify-content:space-between;align-items:center;font-size:17px}
+.dr-clock{color:#0E7A70;font-variant-numeric:tabular-nums}
+.dr-streak{color:var(--pink)}
+.dr-bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.dr-bar i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.dr-card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:28px 16px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.dr-kick{font-size:15px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.dr-word{font-family:var(--display);font-size:44px;font-weight:700;line-height:1.1;word-break:break-word}
+.dr-en{font-size:16px;color:var(--mute)}
+.dr-boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dr-box{position:relative;min-height:84px;border-radius:18px;background:var(--blue);color:#fff;font-family:var(--display);font-size:34px;font-weight:700}
+.dr-box:nth-child(3){background:var(--pink)}
+.dr-box:nth-child(4){background:var(--fg)}
+.dr-box[disabled]{opacity:.55}
+.dr-box.is-right{opacity:1;box-shadow:0 0 0 5px var(--turq);background:#0E7A70}
+.dr-box.is-wrong{opacity:1;text-decoration:line-through}
+.dr-k{position:absolute;top:6px;left:10px;font-size:13px;opacity:.8;font-family:var(--body)}
+.dr-type{display:flex;flex-direction:column;gap:8px}
+.dr-type label{font-size:16px}
+.dr-row{display:flex;gap:10px}
+.dr-row input{flex:1;min-width:0;font-size:28px;font-weight:800;padding:12px 14px;border:3px solid var(--fg);border-radius:14px;background:#fff}
+.dr-go{min-width:104px;border-radius:14px;background:var(--blue);color:#fff;font-size:18px;font-weight:800}
+.dr-go[disabled],.dr-ac[disabled]{opacity:.5}
+.dr-acc{display:flex;gap:8px;flex-wrap:wrap}
+.dr-ac{min-width:48px;min-height:48px;border-radius:12px;background:#fff;border:2px solid var(--line);font-size:20px}
+.dr-fb{border-radius:16px;padding:14px;font-size:18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.dr-fb.ok{background:var(--turq-soft)}
+.dr-fb.no{background:var(--pink-soft)}
+.dr-next{margin-left:auto;min-height:48px;padding:0 18px;border-radius:12px;background:var(--fg);color:#fff;font-weight:800}
+.dr-two{display:flex;gap:12px}
+.dr-two div{flex:1;background:var(--card);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.dr-two span{font-size:14px;color:var(--mute)}
+.dr-two b{font-size:26px}
+.dr-new{font-style:normal;font-size:15px;color:#0E7A70}
+.dr-coins{background:var(--gold-soft);color:var(--gold-ink);border-radius:16px;padding:14px;font-size:20px;font-weight:800}
+.dr-miss{background:var(--card);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.dr-btn,.dr-btn2{min-height:56px;border-radius:16px;font-size:19px;font-weight:800}
+.dr-btn{background:var(--blue);color:#fff}
+.dr-btn2{border:2px solid var(--blue);color:var(--blue)}
+@media (max-width:380px){.dr-word{font-size:36px}.dr-box{font-size:28px;min-height:72px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="../../assets/bohvoice.js"></script>
+<script src="../../assets/bohdrill.js?v=202612071700"></script>
+<script>
+/* Gli articoli · noun bank (62). Created by Assunta Scotto, December 7, 2026.
+   c = which article: il · lo · lm (l' for boys) · la · lf (l' for girls). pl = plural (left out when it doesn't change or isn't used). en = English, shown for new words.
+   Kept out on purpose (Assunta, Nov 11 2026): amico, scuola, zaino, classe, penna. */
+var N = [
+ ['libro','il','libri'],['quaderno','il','quaderni'],['foglio','il','fogli'],['banco','il','banchi'],['professore','il','professori'],['gatto','il','gatti'],['cane','il','cani'],
+ ['fratello','il','fratelli'],['padre','il','padri'],['nonno','il','nonni'],['treno','il','treni'],['panino','il','panini'],['gelato','il','gelati'],['caffè','il',''],
+ ['telefono','il','telefoni'],['parco','il','parchi'],['ragazzo','il','ragazzi','boy'],
+ ['studente','lo','studenti'],['zio','lo','zii'],['stadio','lo','stadi'],['zucchero','lo',''],['sport','lo',''],['yogurt','lo',''],['gnocco','lo','gnocchi','dumpling'],
+ ['psicologo','lo','psicologi','psychologist'],['stivale','lo','stivali'],['spagnolo','lo','','Spanish (the language)'],['specchio','lo','specchi','mirror'],['scoiattolo','lo','scoiattoli','squirrel'],
+ ['italiano','lm',''],['inglese','lm',''],['aereo','lm','aerei'],['anno','lm','anni'],['albero','lm','alberi','tree'],['ospedale','lm','ospedali','hospital'],['orologio','lm','orologi','clock / watch'],
+ ['matita','la','matite'],['gomma','la','gomme'],['lavagna','la','lavagne'],['porta','la','porte'],['casa','la','case'],['madre','la','madri'],['sorella','la','sorelle'],['nonna','la','nonne'],
+ ['pizza','la','pizze'],['pasta','la',''],['palestra','la','palestre'],['storia','la',''],['matematica','la',''],['studentessa','la','studentesse'],['professoressa','la','professoresse'],
+ ['ragazza','la','ragazze','girl'],['finestra','la','finestre','window'],['sedia','la','sedie','chair'],['mela','la','mele','apple'],
+ ['aula','lf','aule'],['ora','lf','ore'],['acqua','lf',''],['insalata','lf','insalate'],['estate','lf','estati'],['isola','lf','isole','island'],['arancia','lf','arance','orange (the fruit)']
+].map(function (r) { return { w: r[0], c: r[1], pl: r[2], en: r[3] || '' }; });
+var ART = { il: 'il', lo: 'lo', lm: "l'", la: 'la', lf: "l'" }, PL = { il: 'i', lo: 'gli', lm: 'gli', la: 'le', lf: 'le' };
+var TIP = {
+  il: 'Boy word, starts with a consonant → il.', lo: 's + consonant, z, gn, ps, x, y → lo.', lm: 'Starts with a vowel → l\'.',
+  la: 'Girl word, starts with a consonant → la.', lf: 'Starts with a vowel → l\'.'
+};
+var PTIP = { il: 'il → i.', lo: 'lo → gli.', lm: "l' (boy) → gli.", la: 'la → le.', lf: "l' (girl) → le." };
+function full(art, w) { return art === "l'" ? "l'" + w : art + ' ' + w; }
+function acc(a) { return a === "l'" ? ["l'", 'l'] : [a]; }
+function easy(n) { return (n.c === 'il' && /o$/.test(n.w)) || (n.c === 'la' && /a$/.test(n.w)); }
+BohDrill.mount(document.getElementById('app'), {
+  key: 'boh_drill_articoli_v1', inbox: 'boh_bc_inbox_2',
+  title: 'Drills · Gli articoli', backHref: '../../italiano2/', backLabel: 'Boh',
+  cheers: ['Perfetto!', 'Bravo!', 'Sì!', 'Esatto!', 'Eccellente!'],
+  nouns: N,
+  modes: [
+    { id: 'sort', kind: 'sort', name: 'Sort it!', how: "Tap the right box: il · lo · la · l'", boxes: ['il', 'lo', 'la', "l'"],
+      card: function (n) { var a = ART[n.c]; return { key: 's:' + n.w, show: n.w, en: n.en, answer: a, accept: [a], full: full(a, n.w), tip: TIP[n.c] + (/e$/.test(n.w) ? ' Words in -e: learn them with the article.' : ''), easy: easy(n) }; } },
+    { id: 'type', kind: 'type', name: 'Type it!', how: "Type the article: il, lo, la, l', i, gli, le", label: 'Type the article',
+      card: function (n) {
+        if (n.pl && Math.random() < 0.4) { var p = PL[n.c]; return { key: 'p:' + n.w, kick: 'the · two or more', show: '___ ' + n.pl, en: n.en, answer: p, accept: [p], full: p + ' ' + n.pl, tip: PTIP[n.c], easy: false }; }
+        var a = ART[n.c]; return { key: 't:' + n.w, kick: 'the · one', show: '___ ' + n.w, en: n.en, answer: a, accept: acc(a), full: full(a, n.w), tip: TIP[n.c], easy: easy(n) };
+      } }
+  ]
+});
+</script>
+</body>
+</html>
