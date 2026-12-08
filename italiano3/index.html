@@ -2649,6 +2649,16 @@ var STORAGE_KEY = 'bohItaliano3_v2';
     localStorage.setItem(STORAGE_KEY, JSON.stringify(out));
   } catch (e) {}
 })();
+(function () {   // boh-drill-inbox-3 (Created by Assunta Scotto, December 8, 2026): Boh Cashi earned in Drills · Il futuro (drills/futuro) wait in an inbox until this page opens.
+  try {
+    var n = parseInt(localStorage.getItem('boh_bc_inbox_3') || '0') || 0;
+    if (n <= 0) return;
+    var d = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || {};
+    d.cashi = (d.cashi || 0) + n; d.lifetime = (d.lifetime || 0) + n;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(d));
+    localStorage.removeItem('boh_bc_inbox_3');
+  } catch (e) {}
+})();
 // build fingerprint
 var _b7 = 'Qm9oOiBWb2xlcmUgRG92ZXJlIFBvdGVyZS4gQ3JlYXRlZCBieSBBc3N1bnRhIFNjb3R0bywgMjAyNi4=';
 var _b7d = function () { try { return atob(_b7); } catch (e) { return ''; } };
@@ -14541,7 +14551,7 @@ window.__bohQepHome = function (s, r, self) {
 </script>
 <script src="../assets/recordit.js?v=202610201500"></script>
 <script>/* boh-past-extras-v1 (Created by Assunta Scotto, December 7, 2026): Italiano 3 extras, listed under "Extra" in Your past units. */
-window.BohPastExtras=[['../aiutami3/','Aiutami \u00b7 Fra dieci anni','Read Boh\'s letters about the future, earn Boh Cashi']];</script>
+window.BohPastExtras=[['../drills/futuro/','Drills \u00b7 Il futuro','10 levels \u00b7 regular verbs, then the irregulars \u00b7 earns Boh Cashi'],['../aiutami3/','Aiutami \u00b7 Fra dieci anni','Read Boh\'s letters about the future, earn Boh Cashi']];</script>
 <script src="../assets/snake.js?v=202612071500" defer></script>
 <script src="../assets/bohvoice.js?v=202610201500" defer></script>
 <script src="../assets/bohhome.js?v=202610062100" defer></script>

@@ -1,5 +1,8 @@
-/* BOH Drills with levels (boh-drill-v2): fast recall drills that teach one small step at a time.
-   Created by Assunta Scotto, December 7, 2026. Original work. (c) 2026 Assunta Scotto. All rights reserved.
+/* BOH Drills with levels (boh-drill-v3): fast recall drills that teach one small step at a time.
+   Created by Assunta Scotto, December 7, 2026; v3 December 8, 2026. Original work. (c) 2026 Assunta Scotto. All rights reserved.
+   v3 (Dec 8 2026, for Il futuro Drills): page-set wording (cfg.sub, cfg.typeHint), an optional Learn it! step per level
+   (lv.teach = [{ line, html, hear, pose }]), the accent rule (a missing accent is not wrong: right + a reminder; e / è stays strict),
+   and a drawn lock in place of the lock emoji. Pages without these settings work as before.
    Built once for every level and unit: a page gives the words and the levels, this file runs them.
 
    How it works (Assunta, Dec 7 2026):
@@ -40,6 +43,8 @@
       var S = W.speechSynthesis; if (!S) return; S.cancel(); var u = new W.SpeechSynthesisUtterance(t); u.lang = 'it-IT'; u.rate = 0.9; S.speak(u);
     } catch (e) {}
   }
+  var LOCK = '<svg class="dr-lock" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" style="vertical-align:-2px;margin-right:4px"><rect x="2.5" y="7" width="11" height="8" rx="2" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+  function bare(s) { return norm(s).normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }   /* the word with its accents taken off */
   function bravo() {
     try { var p = JSON.parse(W.localStorage.getItem('boh_profile_v1') || 'null'); if (p && p.bohBase) return p.bohBase === 'm' ? 'Bravissimo!' : 'Bravissima!'; } catch (e) {}
     return 'Bravissimo!';
@@ -82,16 +87,16 @@
     function menu() {
       stop(); R = null; sel = null;
       var nx = nextLevel(), allDone = passed(L.length - 1);
-      var h = top('Gli articoli · one step at a time', false) +
+      var h = top(cfg.sub || 'One step at a time', false) +
         stage(allDone ? 'jump-joy' : 'wave', allDone ? 'Tutti i livelli! Now beat your best times.' : esc(cfg.hello)) +
-        '<button type="button" class="lz-btn" data-a="level" data-i="' + nx + '">' + (allDone ? 'Play level 7 again' : 'Level ' + (nx + 1) + ' · ' + esc(L[nx].name)) + '</button>' +
+        '<button type="button" class="lz-btn" data-a="level" data-i="' + nx + '">' + (allDone ? 'Play level ' + L.length + ' again' : 'Level ' + (nx + 1) + ' · ' + esc(L[nx].name)) + '</button>' +
         '<ol class="lz-map dr-map" aria-label="All levels">';
       L.forEach(function (lv, i) {
         var ok = passed(i), on = open(i), cur = !allDone && i === nx, b = st.best[gid(i, 'sort')];
         var cls = 'lz-part' + (ok ? ' done' : '') + (cur ? ' cur' : '') + (on ? '' : ' lock');
-        var sub = !on ? '\uD83D\uDD12 Locked' : ok ? 'Done' + (b ? ' · ' + clock(b) : '') : cur ? 'Next' : 'Open';
+        var sub = !on ? 'Locked' : ok ? 'Done' + (b ? ' · ' + clock(b) : '') : cur ? 'Next' : 'Open';
         h += '<li><button type="button" class="' + cls + '" data-a="level" data-i="' + i + '"' + (on ? '' : ' aria-disabled="true"') + '>' +
-          '<span class="n">' + (ok ? '' : i + 1) + '</span><span class="t"><b>' + esc(lv.name) + '</b><span>' + esc(sub) + '</span></span></button></li>';
+          '<span class="n">' + (ok ? '' : i + 1) + '</span><span class="t"><b>' + esc(lv.name) + '</b><span>' + (on ? '' : LOCK) + esc(sub) + '</span></span></button></li>';
       });
       h += '</ol>' +
         (PROF ? '<p class="lz-note">Teacher preview: every level is open.</p>' : '');
@@ -107,10 +112,25 @@
       var h = top('Level ' + (i + 1) + ' of ' + L.length, true) +
         stage('present', '<span><b>' + esc(lv.name) + '</b><br>' + lv.rule + '</span>') +
         '<div class="dr-games">' +
-        '<button type="button" class="lz-btn dr-game" data-a="start" data-m="sort"><span><b>Sort it!</b><small>Tap the right box</small></span><em>' + (bs ? 'Best ' + clock(bs) : 'No best yet') + '</em></button>' +
-        '<button type="button" class="' + (to ? 'lz-ghost' : 'lz-ghost is-locked') + ' dr-game" data-a="start" data-m="type"' + (to ? '' : ' aria-disabled="true"') + '><span><b>Type it!</b><small>' + (to ? 'Type the article' : 'Opens after Sort it!') + '</small></span><em>' + (bt ? 'Best ' + clock(bt) : to ? 'No best yet' : '&#128274;') + '</em></button>' +
+        (lv.teach ? '<button type="button" class="lz-btn dr-game" data-a="learn"><span><b>Learn it!</b><small>' + lv.teach.length + (lv.teach.length === 1 ? ' quick card' : ' quick cards') + '</small></span><em>' + (st.done[gid(i, 'learn')] ? 'Seen' : 'Start here') + '</em></button>' : '') +
+        '<button type="button" class="' + (lv.teach ? 'lz-ghost' : 'lz-btn') + ' dr-game" data-a="start" data-m="sort"><span><b>Sort it!</b><small>Tap the right box</small></span><em>' + (bs ? 'Best ' + clock(bs) : 'No best yet') + '</em></button>' +
+        '<button type="button" class="' + (to ? 'lz-ghost' : 'lz-ghost is-locked') + ' dr-game" data-a="start" data-m="type"' + (to ? '' : ' aria-disabled="true"') + '><span><b>Type it!</b><small>' + (to ? esc(cfg.typeHint || 'Type the answer') : 'Opens after Sort it!') + '</small></span><em>' + (bt ? 'Best ' + clock(bt) : to ? 'No best yet' : LOCK) + '</em></button>' +
         '</div><p class="lz-note">' + (i + 1 < L.length ? 'Sort it! with 80% right on the first try opens level ' + (i + 2) + '.' : 'Last level: everything mixed. Beat your time.') + '</p>';
       draw(h);
+      var b = root.querySelector('.lz-btn'); if (b) b.focus();
+    }
+
+    /* ------------------------------------------------ Learn it! (v3): a few teach cards before the games */
+    function learn(i, k) {
+      if (!L[i] || !L[i].teach) return;
+      stop(); sel = i; R = null;
+      var lv = L[i], t = lv.teach[k], last = k === lv.teach.length - 1;
+      if (last) { st.done[gid(i, 'learn')] = 1; save(); }
+      draw(top('Level ' + (i + 1) + ' · Learn it! ' + (k + 1) + ' / ' + lv.teach.length, true) +
+        stage(t.pose || 'present', esc(t.line)) +
+        '<section class="dr-card dr-teach" lang="it">' + t.html + '</section>' +
+        (t.hear ? '<button type="button" class="lz-ghost dr-hear" data-a="thear" data-k="' + k + '">Hear it</button>' : '') +
+        '<button type="button" class="lz-btn" data-a="' + (last ? 'lgo' : 'lnext') + '" data-k="' + (k + 1) + '">' + (last ? 'Sort it! &rsaquo;' : 'Avanti &rsaquo;') + '</button>');
       var b = root.querySelector('.lz-btn'); if (b) b.focus();
     }
 
@@ -142,17 +162,18 @@
         '<div class="dr-word dsp" lang="it">' + esc(c.show) + '</div>' + (c.en ? '<div class="dr-en">' + esc(c.en) + '</div>' : '') + '</section>';
       if (useBoxes) {
         var bx = c.ladder ? c.two : c.boxes;
-        h += '<div class="dr-boxes n' + bx.length + '" role="group" aria-label="Pick the article">' + bx.map(function (b, k) {
+        h += '<div class="dr-boxes n' + bx.length + '" role="group" aria-label="Pick the right one">' + bx.map(function (b, k) {
           var cls = 'lz-opt dr-box';
           if (R.fb) cls += b === c.answer ? ' ok' : (norm(R.fb.pick) === norm(b) ? ' pop' : ' dim');
           return '<button type="button" class="' + cls + '" data-a="pick" data-v="' + esc(b) + '"' + (R.locked ? ' disabled' : '') + ' lang="it"><span class="dr-k" aria-hidden="true">' + (k + 1) + '</span>' + esc(b) + '</button>';
         }).join('') + '</div>';
       } else {
-        h += '<form class="dr-type" data-a="type" autocomplete="off"><label for="dr-in">' + esc(lv.label || 'Type the article') + '</label><div class="lz-row dr-row"><input id="dr-in" class="lz-in" lang="it" autocapitalize="off" autocorrect="off" spellcheck="false"' + (R.locked ? ' disabled' : '') + '>' +
+        h += '<form class="dr-type" data-a="type" autocomplete="off"><label for="dr-in">' + esc(lv.label || cfg.typeHint || 'Type the answer') + '</label><div class="lz-row dr-row"><input id="dr-in" class="lz-in" lang="it" autocapitalize="off" autocorrect="off" spellcheck="false"' + (R.locked ? ' disabled' : '') + '>' +
           '<button class="lz-btn dr-go"' + (R.locked ? ' disabled' : '') + '>Check</button></div><div class="dr-acc">' + ["'", 'à', 'è', 'ì', 'ò', 'ù'].map(function (x) { return '<button type="button" class="lz-ghost dr-ac" data-a="acc" data-v="' + x + '"' + (R.locked ? ' disabled' : '') + ' aria-label="Add ' + (x === "'" ? 'apostrophe' : x) + '">' + x + '</button>'; }).join('') + '</div></form>';
       }
       if (R.fb) {
         h += '<div class="lz-fb ' + (R.fb.ok ? 'ok' : 'pop') + '" role="status"><button type="button" class="a" data-a="hear" lang="it">' + (R.fb.ok ? esc(R.fb.head) + ' · ' : 'It’s: ') + esc(c.full) + '</button>' +
+          (R.fb.acc ? '<span class="m">Right! Watch the accent: ' + esc(c.answer) + '</span><button type="button" class="lz-next dr-next" data-a="next">Next &rsaquo;</button>' : '') +
           (R.fb.ok ? '' : '<span class="m">' + esc(c.tip) + '</span><button type="button" class="lz-next dr-next" data-a="next">Next &rsaquo;</button>') + '</div>';
       } else h += '<div class="lz-fb" aria-hidden="true"></div>';
       draw(h);
@@ -161,15 +182,16 @@
     }
     function answer(v) {
       if (!R || R.locked || !norm(v)) return;
-      var c = R.q[R.i], ok = c.accept.indexOf(norm(v)) !== -1;
+      var c = R.q[R.i], ok = c.accept.indexOf(norm(v)) !== -1, acc = false;
+      if (!ok && bare(v) !== 'e' && c.accept.some(function (a) { return bare(a) === bare(v); })) { ok = true; acc = true; }   /* accent rule (Nov 11 2026): a missing accent is not wrong; e / è stays strict */
       say(c.full);
       if (ok) {
         if (!c.again && !c.ladder) R.first++;
         R.streak++; R.missRun = 0;
         if (!c.ladder && st.miss[c.key]) { st.miss[c.key]--; if (st.miss[c.key] <= 0) delete st.miss[c.key]; }
-        R.fb = { ok: true, head: pickOne(cfg.cheers), pick: v };
+        R.fb = { ok: true, head: pickOne(cfg.cheers), pick: v, acc: acc };
         R.locked = true; play();
-        W.setTimeout(advance, 700);
+        if (!acc) W.setTimeout(advance, 700);
       } else {
         if (!c.ladder) {   /* an easy card never breaks the streak and is never counted */
           R.streak = 0; R.missRun++;
@@ -222,6 +244,10 @@
       else if (a === 'level') level(+b.getAttribute('data-i'));
       else if (a === 'go') { level(+b.getAttribute('data-i')); }
       else if (a === 'start') start(b.getAttribute('data-m'));
+      else if (a === 'learn') learn(sel, 0);
+      else if (a === 'lnext') learn(sel, +b.getAttribute('data-k'));
+      else if (a === 'lgo') start('sort');
+      else if (a === 'thear') { var tl = sel != null && L[sel].teach && L[sel].teach[+b.getAttribute('data-k')]; if (tl) say(tl.hear); }
       else if (a === 'again') start(R && R.mode || 'sort');
       else if (a === 'totype') start('type');
       else if (a === 'pick') answer(b.getAttribute('data-v'));
