@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="it">
 <head>
-<!-- Boh · Italiano 3 · Prova di pratica (full written practice, 75 points). Created by Assunta Scotto, 8 December 2026. © 2026 Assunta Scotto. All rights reserved. Original work of Assunta Scotto; copying or presenting it as someone else's work is not permitted. -->
+<!-- Boh · Italiano 3 · Prova di pratica (full written practice, 75 points). Created by Assunta Scotto, 8 December 2026. Updated by Assunta Scotto, 8 December 2026: unlimited listening, practice grade, Practice next list. © 2026 Assunta Scotto. All rights reserved. Original work of Assunta Scotto; copying or presenting it as someone else's work is not permitted. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="author" content="Assunta Scotto">
@@ -70,6 +70,8 @@ table{width:100%;border-collapse:collapse;font-size:16px}
 td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
 th{font-size:14px;color:var(--soft)}
 .ok{color:var(--teal);font-weight:800}.no{color:var(--pink);font-weight:800}.chk{color:var(--gold);font-weight:800}
+.grade{margin:10px 0 0;padding:12px 16px;border-radius:16px;background:var(--tealbg);border:2px solid var(--teal)}.grade b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:30px}.grade span{font-weight:700}
+.prac{margin-top:6px}.pitem{border:2px solid var(--line);border-radius:16px;padding:12px 16px;margin:10px 0;background:#fff}.pitem p{margin:6px 0 0}.bene{font-weight:700;color:var(--teal)}
 .mail{white-space:pre-wrap;background:#FBF9F5;border:2px solid var(--line);border-radius:14px;padding:14px;font-size:17px}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:22px;font-size:14px;color:var(--soft)}
 .wm{position:fixed;right:10px;bottom:6px;font-size:12px;color:#9aa3b5;pointer-events:none}
@@ -81,7 +83,7 @@ th{font-size:14px;color:var(--soft)}
 <div class="wm" aria-hidden="true">Created by Assunta Scotto</div>
 <noscript>Boh needs JavaScript turned on.</noscript>
 <script>
-/* Prova di pratica · Italiano 3 · Created by Assunta Scotto · 8 December 2026 · © 2026 Assunta Scotto · All rights reserved. */
+/* Prova di pratica · Italiano 3 · Created by Assunta Scotto · 8 December 2026 · updated 8 December 2026 · © 2026 Assunta Scotto · All rights reserved. */
 (function(){
 'use strict';
 var CREATOR='Assunta Scotto', KEY='boh_i3_prova_v1';
@@ -184,8 +186,7 @@ function step(){
  var head='<div class="top"><span class="kick">Parte '+(f.p+1)+' · '+esc(p.name)+'</span><span class="step">'+(S.k+1)+' / '+TOTAL+'</span></div><div class="bar"><i style="width:'+(S.k/TOTAL*100)+'%"></i></div>';
  var side='',body='';
  if(p.id==='A'){
-  var left=Math.max(0,2-(S.plays[it.d]||0));
-  side='<div class="play"><button class="pbtn" id="pl" aria-label="Play the dialogue" '+(left?'':'disabled')+'><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></button><div><b>'+esc(DLG[it.d])+'</b><div class="note" id="pn">You can listen 2 times · '+left+' left</div></div></div>';
+  side='<div class="play"><button class="pbtn" id="pl" aria-label="Play the dialogue"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></button><div><b>'+esc(DLG[it.d])+'</b><div class="note" id="pn">Listen as many times as you want.</div></div></div>';
   body='<p class="q">'+n+'. '+esc(it.q)+'</p><div class="opts">'+it.o.map(function(o,j){return '<button class="opt" data-k="'+j+'" aria-pressed="'+(S.ans[k]===j)+'">'+'abcd'[j]+'. '+esc(o)+'</button>';}).join('')+'</div>';
  }else if(p.id==='L'){
   side='<div class="passage"><b>'+esc(TTL[it.t])+'</b>'+TXT[it.t].map(function(x){return '<p>'+esc(x)+'</p>';}).join('')+'</div>';
@@ -199,9 +200,7 @@ function step(){
  if(p.id==='A'){
   var pl=document.getElementById('pl');
   pl.onclick=function(){
-   var c=S.plays[it.d]||0;if(c>=2)return;S.plays[it.d]=c+1;save();
    try{stopAudio();audio=new Audio(AUD[it.d]);var pr=audio.play();if(pr&&pr.catch)pr.catch(function(){});}catch(e){}
-   var l=Math.max(0,2-S.plays[it.d]);document.getElementById('pn').textContent='You can listen 2 times · '+l+' left';if(!l)pl.disabled=true;
   };
  }
  app.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){S.ans[k]=+b.dataset.k;save();app.querySelectorAll('.opt').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});};});
@@ -238,6 +237,29 @@ function result(){
  stopAudio();
  var parts=P.map(function(p,pi){var got=0,chk=0;p.items.forEach(function(it,ii){var m=mark(pi,ii);if(m==='ok')got++;if(m==='chk')chk++;});return {p:p,got:got*p.pts,max:p.items.length*p.pts,chk:chk};});
  var auto=parts.reduce(function(s,x){return s+x.got;},0),chk=parts.reduce(function(s,x){return s+x.chk;},0);
+ /* Practice grade (for the student only, not a real grade). Reading answers the page cannot confirm ("Prof checks") are left out of the percent, so they can never lower it. */
+ var pend=parts.reduce(function(s,x){return s+x.chk*x.p.pts;},0),base=60-pend,ratio=base>0?auto/base*100:100,pct=Math.floor(ratio+1e-9);
+ var letter=ratio>=90?'A':ratio>=80?'B':ratio>=70?'C':ratio>=60?'D':'F';
+ var cheer={A:'Fantastico!',B:'Molto bene!',C:'Buon lavoro!',D:'Ci sei quasi!',F:'Buon inizio!'}[letter];
+ var gradeHtml='<div class="grade"><b>'+pct+'% · '+letter+'</b><span>'+cheer+' This is practice, not your real grade. It is your own picture of where you are today.</span></div>'+
+  (pend?'<p class="note" style="margin:8px 0 0">Prof will read '+chk+' of your reading answer'+(chk===1?'':'s')+' ('+pend+' point'+(pend===1?'':'s')+'). So your percent counts the other '+base+' points, and your score can only go up.</p>':'')+
+  '<p class="note" style="margin:6px 0 0">Prof scores the email out of 15.</p>';
+ var TIP={
+  A:{tip:'Read the 4 choices before you press play. Then listen for the question word: dove, con chi, come, che cosa. Play it again as many times as you need.',go:'Study Guide · Parte 1 · Ascolta'},
+  L:{tip:'Find the key word from the question in the text (ogni sera, quanto, perché). The answer is usually right next to it. For a Perché? question, start with Perché…',go:'Study Guide · Parte 2 · Leggi'},
+  W:{tip:'Find one clue word in the meaning (stanza, treni, vacanza, città, piano) and ask: what place or thing is this? Then say the word out loud with il, la or l\'.',go:'Study Guide · Parte 3 · Le parole'},
+  G:{tip:'Look at the time words first. Ieri, la settimana scorsa, domenica scorsa, l\'anno scorso = it happened once: passato prossimo. Ogni, sempre, da piccolo, quando ero, mentre = a habit or background: imperfetto.',go:'Boh · Italiano 3 · Passato prossimo o imperfetto? and Study Guide · Parte 4'}
+ };
+ function missName(p,pi,ii){var it=p.items[ii],nm=(pi+1)+'.'+(ii+1);if(p.id==='W')return it.a;if(p.id==='G')return nm+' '+it.v;return nm+' '+it.q;}
+ var stats=parts.map(function(x,pi){var den=x.max-x.chk*x.p.pts,r=den>0?x.got/den*100:100,miss=[];
+  x.p.items.forEach(function(it,ii){var m=mark(pi,ii);if(m==='no'||m==='blank')miss.push(missName(x.p,pi,ii));});
+  return {x:x,r:r,miss:miss};});
+ var weak=stats.filter(function(s){return s.r<80;}).sort(function(a,b){return a.r-b.r;}),strong=stats.filter(function(s){return s.r>=80;});
+ var n0=sentences(S.email),d0=EMAIL_CHECKS.filter(function(c,i){return S.checks[i];}).length;
+ var prac='<div class="prac"><h2>Practice next</h2>'+
+  (weak.length?weak.map(function(s){var t=TIP[s.x.p.id];return '<div class="pitem"><b>'+esc(s.x.p.name)+' · '+Math.floor(s.r+1e-9)+'%</b><p>'+esc(t.tip)+'</p><p class="note"><b>Missed:</b> '+esc(s.miss.join(' · '))+'</p><p class="note"><b>Practice:</b> '+esc(t.go)+'</p></div>';}).join(''):'<p class="pitem">Keep going! Every part is 80% or more. Now give the email your best.</p>')+
+  strong.map(function(s){return '<p class="bene"><b>Bene!</b> '+esc(s.x.p.name)+' · '+Math.floor(s.r+1e-9)+'%'+(s.miss.length?'<span class="note"> · Look again at: '+esc(s.miss.join(' · '))+'</span>':'')+'</p>';}).join('')+
+  '<div class="pitem"><b>Email</b><p>Aim for 8–10 sentences and check all 4 parts: something you did (passato prossimo), how things were (imperfetto), your home with one detail, and one question for Matilde.</p><p class="note">You wrote '+n0+' sentence'+(n0===1?'':'s')+' and checked '+d0+' of 4 parts.</p></div></div>';
  var tiles=parts.map(function(x){return '<div class="tile"><b>'+x.got+' / '+x.max+'</b><span>'+esc(x.p.name)+(x.chk?' · '+x.chk+' to check':'')+'</span></div>';}).join('')+'<div class="tile"><b>__ / 15</b><span>Email · Prof scores</span></div>';
  var rows='';
  P.forEach(function(p,pi){p.items.forEach(function(it,ii){
@@ -250,7 +272,7 @@ function result(){
  app.innerHTML='<div class="kick">Prova di pratica · Italiano 3</div><div class="card res">'+
  '<div class="who"><span>'+esc(S.name)+'</span><span>'+esc(fmt(S.end||new Date().toISOString()))+'</span></div>'+
  '<p class="big" style="font-size:clamp(44px,8vw,68px);font-weight:800;margin:10px 0 0;line-height:1">'+auto+' / 60</p>'+
- '<p class="sub">Fatto! Parts 1–4 are scored here'+(chk?' (Prof checks '+chk+' reading answer'+(chk===1?'':'s')+')':'')+'. Prof scores the email out of 15.</p>'+
+ gradeHtml+prac+
  '<div class="tally">'+tiles+'</div>'+
  '<p style="font-weight:800;background:var(--pinkbg);border:2px solid var(--pink);border-radius:14px;padding:12px 14px">Take a screenshot of this screen. Then copy your email and paste it into the Google Classroom assignment.</p>'+
  '<h2>Your email · '+n+' sentence'+(n===1?'':'s')+' · '+done+' of 4 checklist parts</h2><div class="mail" id="mail">'+esc(S.email)+'</div>'+
