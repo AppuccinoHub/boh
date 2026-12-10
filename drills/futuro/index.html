@@ -73,7 +73,7 @@
 <div id="lz"></div>
 <noscript>Boh needs JavaScript turned on.</noscript>
 <script src="../../assets/bohvoice.js?v=202610201500"></script>
-<script src="../../assets/bohdrill.js?v=202612081200"></script>
+<script src="../../assets/bohdrill.js?v=202612081500"></script>
 <script>
 /* Il futuro · drill content. Created by Assunta Scotto, December 8, 2026. (c) 2026 Assunta Scotto.
    Regular verbs first, person by person; then spelling changes; then irregular stems in 4 groups.
@@ -164,10 +164,10 @@ function L1() {
     var are = /are$/.test(v.inf), base = v.inf.slice(0, -3);
     var wrong = are ? [base + 'ar-', base + '-'] : [base + (/ere$/.test(v.inf) ? 'ar-' : 'er-'), base + '-'];
     out.push({ key: 'st:' + v.inf, kick: 'the future stem', show: v.inf, en: v.en, answer: v.st + '-', boxes: mix([v.st + '-'].concat(wrong)), two: [v.st + '-', wrong[0]],
-      accept: [v.st + '-', v.st], full: v.inf + ' → ' + v.st + '-', tip: are ? 'Drop the -e. -are turns into -er-: ' + v.inf + ' → ' + v.st + '-.' : 'Drop the -e. -ere and -ire keep their vowel: ' + v.inf + ' → ' + v.st + '-.' });
+      accept: [v.st + '-', v.st], full: v.inf + ' → ' + v.st + '-', say: v.inf + ', ' + v.st + 'ò', tip: are ? 'Drop the -e. -are turns into -er-: ' + v.inf + ' → ' + v.st + '-.' : 'Drop the -e. -ere and -ire keep their vowel: ' + v.inf + ' → ' + v.st + '-.' });
     var p = i % 6, f = fut(v, p);
     out.push({ key: 'who:' + f, kick: 'who is it?', show: f, en: '', answer: WHO[p], boxes: WHO.slice(), two: two(WHO[p], WHO),
-      accept: [WHO[p], WHO[p].replace(' / ', '/'), p === 2 ? 'lui' : WHO[p], p === 2 ? 'lei' : WHO[p]], full: WHO[p] + ' ' + f, tip: 'Look at the end: -' + END[p] + ' = ' + WHO[p] + '. Sing it: ò · ai · à · emo · ete · anno!' });
+      accept: [WHO[p], WHO[p].replace(' / ', '/'), p === 2 ? 'lui' : WHO[p], p === 2 ? 'lei' : WHO[p]], full: WHO[p] + ' ' + f, say: (p === 2 ? 'lui o lei' : WHO[p]) + ' ' + f, tip: 'Look at the end: -' + END[p] + ' = ' + WHO[p] + '. Sing it: ò · ai · à · emo · ete · anno!' });
   });
   REG.slice(0, 8).forEach(function (v, i) {
     var p = i % 6, later = i % 2 === 0, w = later ? fut(v, p) : v.pres[p];

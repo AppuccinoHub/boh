@@ -1,8 +1,10 @@
 /* BOH Drills with levels (boh-drill-v3): fast recall drills that teach one small step at a time.
-   Created by Assunta Scotto, December 7, 2026; v3 December 8, 2026. Original work. (c) 2026 Assunta Scotto. All rights reserved.
+   Created by Assunta Scotto, December 7, 2026; v3 and v3.1 December 8, 2026. Original work. (c) 2026 Assunta Scotto. All rights reserved.
    v3 (Dec 8 2026, for Il futuro Drills): page-set wording (cfg.sub, cfg.typeHint), an optional Learn it! step per level
    (lv.teach = [{ line, html, hear, pose }]), the accent rule (a missing accent is not wrong: right + a reminder; e / è stays strict),
    and a drawn lock in place of the lock emoji. Pages without these settings work as before.
+   v3.1 (Dec 8 2026): a card may carry its own spoken text (c.say); the shown text (c.full) stays the same.
+   say() never speaks symbols: arrows and dashes are removed, a slash or a middle dot becomes a pause.
    Built once for every level and unit: a page gives the words and the levels, this file runs them.
 
    How it works (Assunta, Dec 7 2026):
@@ -37,7 +39,11 @@
   function clock(ms) { var s = Math.max(0, Math.round(ms / 1000)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
   function pickOne(a) { return a[Math.floor(Math.random() * a.length)]; }
   function bust(p) { return 'style="background-image:url(' + GUIDE + 'bust/' + p + '.webp)"'; }
+  function speakable(t) {   /* v3.1: nothing with an arrow or a dash is ever spoken (Assunta, Dec 8 2026) */
+    return String(t == null ? '' : t).replace(/[\u2190-\u21FF\u2012-\u2015\u2212-]/g, ' ').replace(/\s*[\/\u00B7]\s*/g, ', ').replace(/\s+([,.!?])/g, '$1').replace(/,(\s*,)+/g, ',').replace(/\s+/g, ' ').replace(/^[\s,]+|[\s,]+$/g, '');
+  }
   function say(t) {
+    t = speakable(t); if (!t) return;
     try {
       if (W.BohVoice && W.BohVoice.speak) { W.BohVoice.speak(t, { rate: 0.9 }); return; }
       var S = W.speechSynthesis; if (!S) return; S.cancel(); var u = new W.SpeechSynthesisUtterance(t); u.lang = 'it-IT'; u.rate = 0.9; S.speak(u);
@@ -184,7 +190,7 @@
       if (!R || R.locked || !norm(v)) return;
       var c = R.q[R.i], ok = c.accept.indexOf(norm(v)) !== -1, acc = false;
       if (!ok && bare(v) !== 'e' && c.accept.some(function (a) { return bare(a) === bare(v); })) { ok = true; acc = true; }   /* accent rule (Nov 11 2026): a missing accent is not wrong; e / è stays strict */
-      say(c.full);
+      say(c.say || c.full);
       if (ok) {
         if (!c.again && !c.ladder) R.first++;
         R.streak++; R.missRun = 0;
@@ -252,7 +258,7 @@
       else if (a === 'totype') start('type');
       else if (a === 'pick') answer(b.getAttribute('data-v'));
       else if (a === 'next') advance();
-      else if (a === 'hear') { if (R && R.q) say(R.q[R.i].full); }
+      else if (a === 'hear') { if (R && R.q) say(R.q[R.i].say || R.q[R.i].full); }
       else if (a === 'acc') { var i = root.querySelector('#dr-in'); if (i) { i.value += b.getAttribute('data-v'); i.focus(); } }
     });
     root.addEventListener('submit', function (e) { e.preventDefault(); if (R && R.fb && !R.fb.ok) { advance(); return; } var i = root.querySelector('#dr-in'); if (i) answer(i.value); });
