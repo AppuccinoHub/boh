@@ -1,8 +1,14 @@
 /* BOH Drills with levels (boh-drill-v3): fast recall drills that teach one small step at a time.
-   Created by Assunta Scotto, December 7, 2026; v3 December 8, 2026. Original work. (c) 2026 Assunta Scotto. All rights reserved.
+   Created by Assunta Scotto, December 7, 2026; v3 and v3.1 December 8, 2026. Original work. (c) 2026 Assunta Scotto. All rights reserved.
    v3 (Dec 8 2026, for Il futuro Drills): page-set wording (cfg.sub, cfg.typeHint), an optional Learn it! step per level
    (lv.teach = [{ line, html, hear, pose }]), the accent rule (a missing accent is not wrong: right + a reminder; e / è stays strict),
    and a drawn lock in place of the lock emoji. Pages without these settings work as before.
+   v3.1 (Dec 8 2026): a card may carry its own spoken text (c.say); the shown text (c.full) stays the same.
+   say() never speaks symbols: arrows and dashes are removed, a slash or a middle dot becomes a pause.
+   v3.2 (Dec 10 2026): La Tabella, a help chart on every drill screen (cfg.help = [{ title, pose, html, line }]).
+   It opens over the screen, the round clock pauses while it is open, and it closes back to the same card.
+   Also v3.2: small slips are never wrong (extra or missing spaces, a dash, a final period); a card seen again keeps its
+   question ("Again · who is it?"); a level's cards(mode) may give Type it! its own cards.
    Built once for every level and unit: a page gives the words and the levels, this file runs them.
 
    How it works (Assunta, Dec 7 2026):
@@ -33,11 +39,37 @@
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+  function tidy(s) { return norm(s).replace(/[\s\-\u2010-\u2015.,!?;:]+/g, ''); }   /* v3.2: spaces, dashes and end marks never count */
   function norm(s) { return String(s || '').toLowerCase().replace(/[’‘`´]/g, "'").replace(/\s+/g, ' ').trim(); }
   function clock(ms) { var s = Math.max(0, Math.round(ms / 1000)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
   function pickOne(a) { return a[Math.floor(Math.random() * a.length)]; }
+  var BOOK = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" style="flex:none"><path d="M3 4.5C5.5 3.5 8 3.6 10 5c2-1.4 4.5-1.5 7-.5v11c-2.5-1-5-.9-7 .5-2-1.4-4.5-1.5-7-.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 5v11" stroke="currentColor" stroke-width="1.8"/></svg>';
+  /* La Tabella look, defined once here for every drill page (v3.2) */
+  var TAB_CSS = '.dr-tab-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;border-radius:999px;border:2px solid var(--pop);background:var(--card);color:var(--pop);font:inherit;font-weight:800;font-size:15px;cursor:pointer;white-space:nowrap}' +
+    '.dr-tab-btn:hover{background:var(--pop-tint)}' +
+    '.dr-tab-wrap{position:fixed;inset:0;z-index:50;max-width:none;margin:0;font-family:inherit;background:rgba(10,18,31,.55);display:flex;align-items:flex-end;justify-content:center;padding:0}' +
+    '.dr-tab-wrap[hidden]{display:none}' +
+    '.dr-tab{background:var(--bg);color:var(--text);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:14px 16px 18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 -8px 30px rgba(0,0,0,.25)}.dr-tab>*{flex:none}' +
+    '@media (min-width:700px){.dr-tab-wrap{align-items:center}.dr-tab{border-radius:22px}}' +
+    '.dr-tab-top{display:flex;align-items:center;gap:10px}.dr-tab-top b{font-size:22px;flex:1}' +
+    '.dr-tab-paused{font-size:13px;font-weight:800;color:var(--mut)}' +
+    '.dr-tab-x{min-height:44px;padding:6px 16px;border-radius:999px;border:2px solid var(--line2);background:var(--card);color:var(--text);font:inherit;font-weight:800;cursor:pointer}' +
+    '.dr-tab-tabs{display:flex;gap:8px;overflow-x:auto}.dr-tab-tabs button{flex:none;min-height:44px;padding:6px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-weight:800;font-size:15px;cursor:pointer}' +
+    '.dr-tab-tabs button.on{border-color:var(--pop);background:var(--pop);color:var(--pop-text)}' +
+    '.dr-tab-pg{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}' +
+    '.dr-tab-head{display:flex;align-items:center;gap:10px}.dr-tab-head h2{margin:0;font-size:24px;line-height:1.15}' +
+    '.dr-tab-bust{flex:none;width:56px;height:56px;border-radius:50%;background-size:cover;background-position:center top;background-color:var(--pop-tint)}' +
+    '.dr-tab-t{width:100%;border-collapse:collapse;font-size:18px}.dr-tab-t th,.dr-tab-t td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}' +
+    '.dr-tab-t thead th{font-size:14px;color:var(--mut)}.dr-tab-t tbody th{color:var(--mut);font-size:16px;white-space:nowrap}.dr-tab-t b{color:var(--pop)}.dr-tab-t small{color:var(--mut)}' +
+    '.dr-tab-line{margin:0;font-size:16px;font-weight:700;line-height:1.45}.dr-tab-line b{color:var(--pop)}' +
+    '.dr-tab-nav{display:flex;gap:10px}.dr-tab-nav button{flex:1;min-height:52px}' +
+    '.lz-top .dr-tab-btn{margin-left:auto}@media (max-width:420px){.dr-tab-btn{padding:6px 11px;font-size:14px}.dr-tab-la{display:none}}';
   function bust(p) { return 'style="background-image:url(' + GUIDE + 'bust/' + p + '.webp)"'; }
+  function speakable(t) {   /* v3.1: nothing with an arrow or a dash is ever spoken (Assunta, Dec 8 2026) */
+    return String(t == null ? '' : t).replace(/[\u2190-\u21FF\u2012-\u2015\u2212-]/g, ' ').replace(/\s*[\/\u00B7]\s*/g, ', ').replace(/\s+([,.!?])/g, '$1').replace(/,(\s*,)+/g, ',').replace(/\s+/g, ' ').replace(/^[\s,]+|[\s,]+$/g, '');
+  }
   function say(t) {
+    t = speakable(t); if (!t) return;
     try {
       if (W.BohVoice && W.BohVoice.speak) { W.BohVoice.speak(t, { rate: 0.9 }); return; }
       var S = W.speechSynthesis; if (!S) return; S.cancel(); var u = new W.SpeechSynthesisUtterance(t); u.lang = 'it-IT'; u.rate = 0.9; S.speak(u);
@@ -51,6 +83,7 @@
   }
 
   function mount(root, cfg) {
+    if (cfg.help && !D.getElementById('dr-tab-css')) { var cs = D.createElement('style'); cs.id = 'dr-tab-css'; cs.textContent = TAB_CSS; D.head.appendChild(cs); }
     var KEY = cfg.key, PROF = /[?&]prof=1\b/.test(W.location.search || '');
     var st = load();
     function load() { var o = null; try { o = JSON.parse(W.localStorage.getItem(KEY) || 'null'); } catch (e) {} return o && typeof o === 'object' ? o : {}; }
@@ -76,6 +109,7 @@
       return '<div class="lz-top">' +
         (back ? '<button class="lz-back" data-a="menu" type="button">&larr; Levels</button>' : '<a class="lz-back" href="' + esc(cfg.backHref) + '">&larr; ' + esc(cfg.backLabel) + '</a>') +
         '<div class="lz-tt"><b class="dsp">' + esc(cfg.title) + '</b><span>' + esc(sub) + '</span></div>' +
+        (cfg.help && cfg.help.length ? '<button type="button" class="dr-tab-btn" data-a="help" aria-haspopup="dialog" aria-label="La Tabella">' + BOOK + '<span class="dr-tab-la">La </span>Tabella</button>' : '') +
         (st.earned ? '<span class="lz-wal" title="Boh Cashi earned in Drills. They go to your Boh when you open it.">+' + st.earned + ' BC</span>' : '') + '</div>';
     }
     function stage(pose, line) {
@@ -135,21 +169,57 @@
     }
 
     /* ------------------------------------------------ a round */
+    var R0mode = 'sort';
     function deck(i) {
-      var cards = shuffle(L[i].cards());
+      var cards = shuffle(L[i].cards(R0mode));
       cards.sort(function (a, b) { return (st.miss[b.key] || 0) - (st.miss[a.key] || 0); });   // missed before = first (random among ties)
       return shuffle(cards.slice(0, ROUND));
     }
     function start(mode) {
       if (sel == null) return;
       if (mode === 'type' && !typeOpen(sel)) { var g = root.querySelector('[data-m="type"] small'); if (g) g.textContent = 'Finish Sort it! first.'; return; }
-      var q = deck(sel);
+      R0mode = mode; var q = deck(sel);
       R = { li: sel, mode: mode, q: q, i: 0, main: q.length, first: 0, missRun: 0, ladders: 0, missed: [], t0: Date.now(), streak: 0, fb: null, locked: false };
       play();
       timer = W.setInterval(tick, 500);
     }
     function stop() { if (timer) { W.clearInterval(timer); timer = null; } }
-    function tick() { var c = root.querySelector('.dr-clock'); if (c && R) c.textContent = clock(Date.now() - R.t0); }
+    function tick() { if (helpAt) return; var c = root.querySelector('.dr-clock'); if (c && R) c.textContent = clock(Date.now() - R.t0); }
+
+    /* ------------------------------------------------ La Tabella (v3.2): the help chart, open from every screen */
+    var helpEl = null, helpAt = 0, helpK = 0, helpFrom = null;
+    function helpOpen(k) {
+      if (!cfg.help || !cfg.help.length) return;
+      if (!helpEl) {
+        helpEl = D.createElement('div'); helpEl.className = 'dr-tab-wrap'; D.body.appendChild(helpEl);
+        helpEl.addEventListener('click', function (e) {
+          var b = e.target.closest && e.target.closest('[data-h]'); if (e.target === helpEl) { helpClose(); return; } if (!b) return;
+          var h = b.getAttribute('data-h');
+          if (h === 'close') helpClose(); else if (h === 'prev') helpOpen(helpK - 1); else if (h === 'next') helpOpen(helpK + 1); else if (h === 'go') helpOpen(+b.getAttribute('data-k'));
+        });
+      }
+      if (!helpAt) { helpAt = Date.now(); helpFrom = D.activeElement; }
+      helpK = Math.max(0, Math.min(cfg.help.length - 1, k || 0));
+      var pg = cfg.help[helpK], n = cfg.help.length;
+      helpEl.innerHTML = '<div class="dr-tab" role="dialog" aria-modal="true" aria-labelledby="dr-tab-h">' +
+        '<div class="dr-tab-top"><b class="dsp">La Tabella</b>' + (R && R.q ? '<span class="dr-tab-paused">Clock paused</span>' : '') +
+        '<button type="button" class="dr-tab-x" data-h="close" aria-label="Close La Tabella">Close</button></div>' +
+        (n > 1 ? '<div class="dr-tab-tabs" role="tablist">' + cfg.help.map(function (x, i) { return '<button type="button" role="tab" aria-selected="' + (i === helpK) + '" class="' + (i === helpK ? 'on' : '') + '" data-h="go" data-k="' + i + '">' + esc(x.title) + '</button>'; }).join('') + '</div>' : '') +
+        '<div class="dr-tab-pg" lang="it"><div class="dr-tab-head"><div class="dr-tab-bust" role="img" aria-label="Prof. Lo So" ' + bust(pg.pose || 'present') + '></div><h2 id="dr-tab-h" class="dsp">' + esc(pg.title) + '</h2></div>' +
+        pg.html + (pg.line ? '<p class="dr-tab-line">' + pg.line + '</p>' : '') + '</div>' +
+        '<div class="dr-tab-nav"><button type="button" class="lz-ghost" data-h="prev"' + (helpK ? '' : ' disabled') + '>&larr; Back</button>' +
+        (helpK < n - 1 ? '<button type="button" class="lz-btn" data-h="next">Next &rarr;</button>' : '<button type="button" class="lz-btn" data-h="close">Back to practice</button>') + '</div></div>';
+      helpEl.hidden = false;
+      var f = helpEl.querySelector('.dr-tab-x'); if (f) f.focus();
+    }
+    function helpClose() {
+      if (!helpEl || !helpAt) return;
+      if (R && R.t0) R.t0 += Date.now() - helpAt;   /* the clock does not count the time spent in La Tabella */
+      helpAt = 0; helpEl.hidden = true; helpEl.innerHTML = '';
+      tick();
+      var b = root.querySelector('#dr-in:not([disabled])') || (helpFrom && D.body.contains(helpFrom) ? helpFrom : root.querySelector('.dr-tab-btn'));
+      if (b) b.focus();
+    }
     function done() { var n = 0; for (var k = 0; k < R.i; k++) if (!R.q[k].ladder && !R.q[k].again) n++; return n; }
     function play() {
       var c = R.q[R.i], lv = L[R.li], n = done(), dots = '';
@@ -158,7 +228,7 @@
       var h = top('Level ' + (R.li + 1) + ' · ' + (R.mode === 'sort' ? 'Sort it!' : 'Type it!'), true) +
         '<div class="lz-dots" aria-hidden="true">' + dots + '</div>' +
         '<div class="dr-hud"><span>' + Math.min(n + 1, R.main) + ' / ' + R.main + '</span><span class="dr-clock" aria-label="Time">' + clock(Date.now() - R.t0) + '</span><span class="dr-streak">' + R.streak + ' di fila</span></div>' +
-        '<section class="dr-card' + (c.ladder ? ' is-easy' : '') + '">' + (c.ladder ? '<small class="dr-kick dr-easy">Easy one · just for fun</small>' : c.again ? '<small class="dr-kick">Again</small>' : c.kick ? '<small class="dr-kick">' + esc(c.kick) + '</small>' : '') +
+        '<section class="dr-card' + (c.ladder ? ' is-easy' : '') + '">' + (c.ladder ? '<small class="dr-kick dr-easy">Easy one · just for fun</small>' : c.again ? '<small class="dr-kick">Again' + (c.kick ? ' · ' + esc(c.kick) : '') + '</small>' : c.kick ? '<small class="dr-kick">' + esc(c.kick) + '</small>' : '') +
         '<div class="dr-word dsp" lang="it">' + esc(c.show) + '</div>' + (c.en ? '<div class="dr-en">' + esc(c.en) + '</div>' : '') + '</section>';
       if (useBoxes) {
         var bx = c.ladder ? c.two : c.boxes;
@@ -182,16 +252,16 @@
     }
     function answer(v) {
       if (!R || R.locked || !norm(v)) return;
-      var c = R.q[R.i], ok = c.accept.indexOf(norm(v)) !== -1, acc = false;
-      if (!ok && bare(v) !== 'e' && c.accept.some(function (a) { return bare(a) === bare(v); })) { ok = true; acc = true; }   /* accent rule (Nov 11 2026): a missing accent is not wrong; e / è stays strict */
-      say(c.full);
+      var c = R.q[R.i], ok = c.accept.indexOf(norm(v)) !== -1 || c.accept.some(function (a) { return tidy(a) && tidy(a) === tidy(v); }), acc = false;
+      if (!ok && bare(v) !== 'e' && c.accept.some(function (a) { return tidy(bare(a)) === tidy(bare(v)); })) { ok = true; acc = true; }   /* accent rule (Nov 11 2026): a missing accent is not wrong; e / è stays strict */
+      say(c.say || c.full);
       if (ok) {
         if (!c.again && !c.ladder) R.first++;
         R.streak++; R.missRun = 0;
         if (!c.ladder && st.miss[c.key]) { st.miss[c.key]--; if (st.miss[c.key] <= 0) delete st.miss[c.key]; }
         R.fb = { ok: true, head: pickOne(cfg.cheers), pick: v, acc: acc };
         R.locked = true; play();
-        if (!acc) W.setTimeout(advance, 700);
+        if (!acc) W.setTimeout(function later() { if (helpAt) { W.setTimeout(later, 300); return; } advance(); }, 700);   /* waits while La Tabella is open */
       } else {
         if (!c.ladder) {   /* an easy card never breaks the streak and is never counted */
           R.streak = 0; R.missRun++;
@@ -252,11 +322,13 @@
       else if (a === 'totype') start('type');
       else if (a === 'pick') answer(b.getAttribute('data-v'));
       else if (a === 'next') advance();
-      else if (a === 'hear') { if (R && R.q) say(R.q[R.i].full); }
+      else if (a === 'help') helpOpen(0);
+      else if (a === 'hear') { if (R && R.q) say(R.q[R.i].say || R.q[R.i].full); }
       else if (a === 'acc') { var i = root.querySelector('#dr-in'); if (i) { i.value += b.getAttribute('data-v'); i.focus(); } }
     });
     root.addEventListener('submit', function (e) { e.preventDefault(); if (R && R.fb && !R.fb.ok) { advance(); return; } var i = root.querySelector('#dr-in'); if (i) answer(i.value); });
     D.addEventListener('keydown', function (e) {
+      if (helpAt) { if (e.key === 'Escape') { e.preventDefault(); helpClose(); } return; }   /* La Tabella is open: keys belong to it */
       if (!R || !R.q) return;
       if (R.fb && !R.fb.ok && e.key === 'Enter' && D.activeElement && !/dr-next/.test(D.activeElement.className)) { e.preventDefault(); advance(); return; }
       var c = R.q[R.i]; if (!c || R.locked || D.activeElement && D.activeElement.id === 'dr-in') return;

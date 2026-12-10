@@ -73,7 +73,7 @@
 <div id="lz"></div>
 <noscript>Boh needs JavaScript turned on.</noscript>
 <script src="../../assets/bohvoice.js?v=202610201500"></script>
-<script src="../../assets/bohdrill.js?v=202612081200"></script>
+<script src="../../assets/bohdrill.js?v=202612101700"></script>
 <script>
 /* Il futuro · drill content. Created by Assunta Scotto, December 8, 2026. (c) 2026 Assunta Scotto.
    Regular verbs first, person by person; then spelling changes; then irregular stems in 4 groups.
@@ -158,18 +158,19 @@ function stem(v, p, why) { return card(v, p, mix([fut(v, p), v.trap + END[p], v.
 function each(list, ps, f) { var out = []; list.forEach(function (v) { ps.forEach(function (p) { out.push(f(v, p)); }); }); return out; }
 
 /* Level 1: spot it. Three kinds of cards: the stem, who is it, now or later */
-function L1() {
+function L1(mode) {
   var out = [];
   REG.forEach(function (v, i) {
     var are = /are$/.test(v.inf), base = v.inf.slice(0, -3);
     var wrong = are ? [base + 'ar-', base + '-'] : [base + (/ere$/.test(v.inf) ? 'ar-' : 'er-'), base + '-'];
     out.push({ key: 'st:' + v.inf, kick: 'the future stem', show: v.inf, en: v.en, answer: v.st + '-', boxes: mix([v.st + '-'].concat(wrong)), two: [v.st + '-', wrong[0]],
-      accept: [v.st + '-', v.st], full: v.inf + ' → ' + v.st + '-', tip: are ? 'Drop the -e. -are turns into -er-: ' + v.inf + ' → ' + v.st + '-.' : 'Drop the -e. -ere and -ire keep their vowel: ' + v.inf + ' → ' + v.st + '-.' });
+      accept: [v.st + '-', v.st], full: v.inf + ' → ' + v.st + '-', say: v.inf + ', ' + v.st + 'ò', tip: are ? 'Drop the -e. -are turns into -er-: ' + v.inf + ' → ' + v.st + '-.' : 'Drop the -e. -ere and -ire keep their vowel: ' + v.inf + ' → ' + v.st + '-.' });
+    if (mode === 'type') return;   /* Type it! on level 1 = the future stem only (Dec 10 2026) */
     var p = i % 6, f = fut(v, p);
     out.push({ key: 'who:' + f, kick: 'who is it?', show: f, en: '', answer: WHO[p], boxes: WHO.slice(), two: two(WHO[p], WHO),
-      accept: [WHO[p], WHO[p].replace(' / ', '/'), p === 2 ? 'lui' : WHO[p], p === 2 ? 'lei' : WHO[p]], full: WHO[p] + ' ' + f, tip: 'Look at the end: -' + END[p] + ' = ' + WHO[p] + '. Sing it: ò · ai · à · emo · ete · anno!' });
+      accept: [WHO[p], WHO[p].replace(' / ', '/'), p === 2 ? 'lui' : WHO[p], p === 2 ? 'lei' : WHO[p]], full: WHO[p] + ' ' + f, say: (p === 2 ? 'lui o lei' : WHO[p]) + ' ' + f, tip: 'Look at the end: -' + END[p] + ' = ' + WHO[p] + '. Sing it: ò · ai · à · emo · ete · anno!' });
   });
-  REG.slice(0, 8).forEach(function (v, i) {
+  if (mode !== 'type') REG.slice(0, 8).forEach(function (v, i) {
     var p = i % 6, later = i % 2 === 0, w = later ? fut(v, p) : v.pres[p];
     out.push({ key: 'nl:' + w, kick: 'now or later?', show: w, en: '', answer: later ? 'later' : 'now', boxes: ['now', 'later'], two: ['now', 'later'],
       accept: [later ? 'later' : 'now', later ? 'futuro' : 'presente'], full: w, tip: later ? 'The -er- (or -ir-) plus a future ending = later.' : 'No -er- + ending: this is the present, right now.' });
@@ -178,7 +179,7 @@ function L1() {
 }
 var sing = function (s) { return '<span class="ft-sing">Sing it: ' + s + '</span>'; };
 var LEVELS = [
-  { id: 'f1', name: 'Spot it', label: 'Type the stem, who, or now / later',
+  { id: 'f1', name: 'Spot it', label: 'Type the future stem (the part before the ending)',
     rule: 'Drop the -e. <b>-are → -er-</b><br>parlare → <b>parler</b>ò' + sing('ò · ai · à · emo · ete · anno!'),
     cards: L1 },
   { id: 'f2', name: 'io · tu', label: 'Type the verb in the future',
@@ -234,6 +235,32 @@ var TEACH = {
   f10: [{ line: 'The boss of the future.', html: tab(BOSS[0], [0, 1, 2, 3, 4, 5]), hear: 'sarò, sarai, sarà, saremo, sarete, saranno', pose: 'master' }]
 };
 LEVELS.forEach(function (lv) { lv.teach = TEACH[lv.id]; });
+
+/* La Tabella · help chart (Dec 10 2026): opens from every screen; the clock pauses while it is open. Created by Assunta Scotto. */
+function helpEnd() {
+  var V3 = [REG[0], REG[13]];   /* -are and -ire side by side; -ere works like -ire (prendere → prender-) */
+  return '<table class="dr-tab-t"><thead><tr><th></th>' + V3.map(function (v) { return '<th>' + v.inf + '</th>'; }).join('') + '</tr></thead><tbody>' +
+    WHO.map(function (w, p) { return '<tr><th>' + w + '</th>' + V3.map(function (v) { return '<td>' + v.st + '<b>' + END[p] + '</b></td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+}
+function helpRows(head, list) {
+  return '<tr><th colspan="3" style="color:var(--text);padding-top:12px">' + head + '</th></tr>' +
+    list.map(function (v) { return '<tr><td>' + v.inf + '</td><td><b>' + v.st + '-</b></td><td>' + v.st + 'ò</td></tr>'; }).join('');
+}
+var HELP = [
+  { title: 'The endings', pose: 'present', html: helpEnd(),
+    line: 'Drop the -e. <b>-are → -er-</b>. -ere and -ire keep their vowel: prendere → prender-. Same 6 endings for every verb: <b>ò · ai · à · emo · ete · anno</b>.' },
+  { title: 'andr- avr-', pose: 'finger-up',
+    html: '<table class="dr-tab-t"><thead><tr><th>verb</th><th>stem</th><th>io</th></tr></thead><tbody>' + helpRows('The vowel drops', DROP) + '</tbody></table>',
+    line: 'Only the stem is irregular. The endings never change.' },
+  { title: 'berr- dar- sar-', pose: 'point-side',
+    html: '<table class="dr-tab-t"><thead><tr><th>verb</th><th>stem</th><th>io</th></tr></thead><tbody>' +
+      helpRows('Double R', DOUBLE) + helpRows('They keep the A', KEEPA) + helpRows('The boss', BOSS) + '</tbody></table>',
+    line: 'Same endings: sar<b>ò</b>, sar<b>ai</b>, sar<b>à</b>, sar<b>emo</b>, sar<b>ete</b>, sar<b>anno</b>.' },
+  { title: 'Spelling', pose: 'think',
+    html: '<table class="dr-tab-t"><thead><tr><th>verb</th><th>stem</th><th>io</th></tr></thead><tbody>' +
+      helpRows('-ciare / -giare: the i goes', SPELL.slice(0, 3)) + helpRows('-care / -gare: add an h', SPELL.slice(3)) + '</tbody></table>',
+    line: 'The sound stays the same: mang<b>e</b>rò, gioc<b>h</b>erò.' }
+];
 /* Win Ladder easy cards: io / tu of regular verbs, two choices, future or present */
 function easy(li) { return each(REG, [0, 1], function (v, p) { var c = reg(v, p, 1 - p); c.two = mix([fut(v, p), v.pres[p]]); c.en = c.kick + ' · ' + v.en; return c; }); }
 BohDrill.mount(document.getElementById('lz'), {
@@ -242,7 +269,7 @@ BohDrill.mount(document.getElementById('lz'), {
   backHref: '../../italiano3/', backLabel: 'Boh',
   hello: 'Che cosa farai? Finish a level, open the next!',
   cheers: ['Perfetto!', 'Sì!', 'Esatto!', 'Eccellente!', 'Oooo!'],
-  levels: LEVELS, easy: easy
+  levels: LEVELS, easy: easy, help: HELP
 });
 </script>
 <link rel="stylesheet" href="../../assets/bohphone.css?v=202610181100"><script src="../../assets/bohphone.js?v=202610151030" defer></script>

@@ -61,7 +61,7 @@
 <div id="lz"></div>
 <noscript>Boh needs JavaScript turned on.</noscript>
 <script src="../../assets/bohvoice.js?v=202610201500"></script>
-<script src="../../assets/bohdrill.js?v=202612081200"></script>
+<script src="../../assets/bohdrill.js?v=202612101700"></script>
 <script>
 /* Gli articoli · word bank. Created by Assunta Scotto, December 7, 2026. Original work. (c) 2026 Assunta Scotto.
    Words: the unit's words, the "lo" examples on La Tabella, and words Italian 2 already knows. New words show English.
@@ -134,12 +134,21 @@ function easy(li) {
   return e.map(function (n) { return sing(n, S1); });
 }
 
+/* La Tabella · help chart (Dec 10 2026): the same 3 cards as the Gli articoli La Tabella in Italiano 2 (boh-tabella-articoli-v1). Created by Assunta Scotto. */
+var HELP = [
+  { title: "Boys · il · l' · lo", pose: 'finger-up', html: "<table class=\"dr-tab-t\"><thead><tr><th></th><th>When</th><th>Examples</th></tr></thead><tbody><tr><th>il</th><td>starts with a consonant</td><td>il libro<br>il quaderno<br>il banco</td></tr><tr><th>l'</th><td>starts with a vowel</td><td>l'italiano<br>l'inglese</td></tr><tr><th>lo</th><td>the troublemakers: <b>s + consonant, z, gn, ps, x, y</b></td><td>lo studente<br>lo zio<br>lo gnocco <small>(dumpling)</small><br>lo psicologo <small>(psychologist)</small><br>lo xilofono <small>(xylophone)</small><br>lo yogurt</td></tr></tbody></table>",
+    line: 'Most boy words end in <b>-o</b>. Words in <b>-e</b> (professore, studente): learn them with the article.' },
+  { title: "Girls · la · l'", pose: 'open-hands', html: "<table class=\"dr-tab-t\"><thead><tr><th></th><th>When</th><th>Examples</th></tr></thead><tbody><tr><th>la</th><td>starts with a consonant</td><td>la matita<br>la gomma<br>la casa</td></tr><tr><th>l'</th><td>starts with a vowel</td><td>l'aula<br>l'ora</td></tr></tbody></table>",
+    line: 'Most girl words end in <b>-a</b>. No troublemakers for girls: s + consonant still takes <b>la</b> (la storia).' },
+  { title: 'More than one · a / an', pose: 'beckon', html: "<table class=\"dr-tab-t\"><thead><tr><th>one</th><th>two +</th><th>a / an</th></tr></thead><tbody><tr><td><b>il</b> libro</td><td><b>i</b> libri</td><td><b>un</b> libro</td></tr><tr><td><b>lo</b> zio</td><td><b>gli</b> zii</td><td><b>uno</b> zio</td></tr><tr><td><b>l'</b>italiano</td><td><b>gli</b> italiani</td><td><b>un</b> italiano</td></tr><tr><td><b>la</b> matita</td><td><b>le</b> matite</td><td><b>una</b> matita</td></tr><tr><td><b>l'</b>ora</td><td><b>le</b> ore</td><td><b>un'</b>ora</td></tr></tbody></table>",
+    line: "<b>un'</b> is una that lost its a: girls only. Boys never get the apostrophe: <b>un</b> italiano." }
+];
 BohDrill.mount(document.getElementById('lz'), {
   key: 'boh_drill_articoli_v2', inbox: 'boh_bc_inbox_2',
   title: 'Drills · Gli articoli', sub: 'Gli articoli · one step at a time', typeHint: 'Type the article', backHref: '../../italiano2/', backLabel: 'Boh',
   hello: 'One step at a time. Finish a level, open the next!',
   cheers: ['Perfetto!', 'Sì!', 'Esatto!', 'Eccellente!', 'Oooo!'],
-  levels: LEVELS, easy: easy
+  levels: LEVELS, easy: easy, help: HELP
 });
 </script>
 <link rel="stylesheet" href="../../assets/bohphone.css?v=202610181100"><script src="../../assets/bohphone.js?v=202610151030" defer></script>
