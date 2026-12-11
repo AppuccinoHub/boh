@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<!-- BOH · Italiano 2 · Unità 6 Bonus · Adesso lo so! (the articles song): listen, dictation, fill in the song (boh-drill-v3.4). Created by Assunta Scotto, December 11, 2026. Original work: song, lyrics and unit. (c) 2026 Assunta Scotto. All rights reserved. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="author" content="Assunta Scotto">
+<meta name="copyright" content="(c) 2026 Assunta Scotto. All rights reserved.">
+<title>Boh · Adesso lo so!</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F7F4EE">
+<link rel="icon" href="../../assets/bc.svg">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<script>/* needs a Boh first */(function(){try{var p=JSON.parse(localStorage.getItem('boh_profile_v1')||'null');if(!(p&&p.bohBase&&p.bohName))location.replace('../../?next=italiano2');var t=localStorage.getItem('boh_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Manrope:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="../../assets/lezione.css?v=202610072330">
+<style>
+/* Same drill-only pieces as drills/articoli (copied, Dec 7 2026), plus the Learn it! cards (dr-teach, ft-*). */
+.dr .lz-stage .lz-bub b{font-weight:800}
+.dr-map{grid-auto-flow:row}
+.dr-map .lz-part.lock{cursor:not-allowed}
+.dr-games{display:flex;flex-direction:column;gap:10px}
+.dr-game{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;min-height:64px;padding:12px 18px;border-radius:18px}
+.dr-game span{display:flex;flex-direction:column;line-height:1.15}
+.dr-game b{font-size:19px;font-weight:800}
+.dr-game small{font-size:13px;font-weight:700;opacity:.9}
+.dr-game em{font-style:normal;font-size:14px;font-weight:800;white-space:nowrap}
+.dr-game.is-locked{opacity:.6;cursor:not-allowed}
+.dr-hud{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:800;color:var(--mut)}
+.dr-clock{color:var(--prog);font-variant-numeric:tabular-nums}
+.dr-streak{color:var(--pop)}
+.dr-card{border-radius:18px;border:2px solid var(--line);background:var(--card);padding:22px 14px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.dr-card.is-easy{border-color:var(--ok-line)}
+.dr-kick{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:800}
+.dr-easy{color:var(--ok-text)}
+.dr-word{font-size:40px;font-weight:800;line-height:1.1;word-break:break-word}
+.dr-en{font-size:15px;color:var(--mut);font-weight:700}
+.dr-boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dr-boxes.n3{grid-template-columns:1fr}
+.dr-boxes.n3 .dr-box{min-height:60px}
+.dr-boxes{font-size:24px}
+.dr-box{position:relative;min-height:72px}
+.dr-k{position:absolute;top:5px;left:9px;font-size:12px;font-weight:700;color:var(--mut)}
+.dr-box.ok .dr-k,.dr-box.pop .dr-k{color:inherit}
+.dr-type{display:flex;flex-direction:column;gap:8px}
+.dr-type label{font-size:15px;font-weight:800}
+.dr-row{flex-wrap:nowrap}
+.dr-row{font-size:24px}
+.dr-row .lz-in{flex:1;min-width:0}
+.dr-row .dr-go{font-size:18px}
+.dr-row .dr-go{flex:none;min-width:104px}
+.dr-acc{display:flex;gap:8px;flex-wrap:wrap}
+.dr-acc .dr-ac{flex:none;min-width:48px;min-height:48px;padding:6px 10px;font-size:20px}
+.dr-miss{display:block;font-size:16px;font-weight:700;line-height:1.4}
+.dr .lz-big{flex:none;padding-top:6px}
+/* the sing-along line inside Prof. Lo So bubble (copied from the drill pages) */
+.ft-sing{display:block;margin-top:6px;font-weight:800;color:var(--pop)}
+.dr-teach{gap:10px;padding:18px 14px}
+.ft-big{font-size:30px;font-weight:800;line-height:1.25}
+.ft-big b,.ft-tab b,.ft-chant b{color:var(--pop)}
+.ft-big s{opacity:.45}
+.ft-tab{border-collapse:collapse;font-size:22px;font-weight:700;width:100%;max-width:340px}
+.ft-tab td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left}
+.ft-tab td:first-child{color:var(--mut);font-size:17px;width:38%}
+.ft-chant{font-size:32px;font-weight:800;line-height:1.35}
+.ft-note{font-size:16px;font-weight:700;color:var(--mut)}
+.dr-hear{min-height:52px}
+@media (max-width:360px){.dr-word{font-size:34px}.dr-boxes{font-size:20px}.dr-box{min-height:64px}.dr-boxes.n3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Adesso lo so!: the song lines on the Learn it! cards light up while they are sung */
+.ly-sec{margin:0 0 4px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:800}
+.ly{margin:0;font-size:22px;font-weight:800;line-height:1.35}
+.ly b{color:var(--pop)}
+@media (prefers-reduced-motion:reduce){[data-at]{transition:none!important;transform:none!important}}
+</style>
+</head>
+<body>
+<div id="lz"></div>
+<noscript>Boh needs JavaScript turned on.</noscript>
+<script src="../../assets/bohvoice.js?v=202610201500"></script>
+<script src="../../assets/bohdrill.js?v=202612111800"></script>
+<script>
+/* Italiano 2 · Unità 6 · Bonus · Adesso lo so! (the articles song). Created by Assunta Scotto, December 11, 2026.
+   Original work: song, lyrics and unit (c) 2026 Assunta Scotto. All rights reserved. Song made by Assunta Scotto on a paid Suno plan.
+   Order (Assunta, Dec 11 2026): listen, then dictation, then fill in the song. Built on the shared drill engine (assets/bohdrill.js v3.4):
+   every card plays its own line of the song; no new voice recordings are needed.
+   Words: only the song's words. zaino and amico are allowed in this bonus tile only (Assunta, Dec 11 2026);
+   they stay out of the Gli articoli drills and La Prova. */
+
+/* The song's lines, in the order of the written lyrics (same list as the "Time the song" teacher page). */
+var LINES = [
+  'How do you say THE?', 'In italiano?', 'Uno, due, tre…', 'Andiamo!',
+  "Il, lo, la, l'apostrofo,", 'I, gli, le, adesso lo so!', "Il, lo, la, l'apostrofo,", 'I, gli, le, oh oh oh!', 'Il-lo-la-la-la,', 'I-gli-le-le-le,', 'Seven ways to say THE,', 'Canta insieme a me!',
+  'IL libro, IL gelato,', 'LA pizza, LA ragazza,', 'LO zaino, LO studente,', "L'amico, nella mente!", 'Zeta, LO!', 'S plus consonant, LO!', 'Starts with a vowel?', "L'apostrofo!",
+  "Il, lo, la, l'apostrofo,", 'I, gli, le, adesso lo so!', "Il, lo, la, l'apostrofo,", 'I, gli, le, oh oh oh!',
+  'IL libro, I libri,', 'LO zaino, GLI zaini,', 'LA pizza, LE pizze,', 'Dai, dai, dai!', "L'amico, GLI amici,", "L'amica, LE amiche,", 'From one to many,', 'Everybody with me!',
+  'IL diventa I!', 'LO diventa GLI!', 'LA diventa LE!', 'Uno, due, tre!', 'IL diventa I!', 'LO diventa GLI!', 'LA diventa LE!', 'Balla insieme a me!',
+  'Il-lo-la-la-la,', 'I-gli-le-le-le,', 'Seven ways to say THE,', 'Canta insieme a me!', 'Il-lo-la-la-la,', 'I-gli-le-le-le,', 'Prima dicevo BOH…', 'ADESSO LO SO!',
+  'Il, lo, la!', 'I, gli, le!', 'Adesso lo so!', 'Canta con me!'
+];
+/* When each line starts, in hundredths of a second: Assunta's taps from the "Time the song" page (- = not sung). */
+var TIMES = 'ALS1:386,604,829,994,1074,1347,1692,2166,2414,2702,2843,2923,3051,3237,3389,3572,3758,3855,4066,4200,4388,4735,5122,5435,5750,5929,6077,6265,6426,6617,6748,6876,7095,7231,7401,7561,7748,7942,8071,8225,8812,8932,9115,9297,9428,9609,9770,9921,10150,10475,10945,11179';   /* tapped by Assunta, December 11, 2026 */
+var SONG_END = 116.4;
+var T = (function () {
+  var p = TIMES.replace(/^ALS1:/, '').split(','), out = [];
+  for (var k = 0; k < LINES.length; k++) { var v = p[k]; out.push(v == null || v === '' || v === '-' ? null : parseInt(v, 10) / 100); }
+  return out;
+})();
+var TIMED = T.some(function (x) { return x != null; });
+/* one line: from its start to the next sung line's start */
+function span(k) {
+  if (T[k] == null) return null;
+  var end = SONG_END;
+  for (var j = k + 1; j < T.length; j++) if (T[j] != null) { end = T[j]; break; }
+  return [Math.max(0, T[k] - 0.1), Math.min(SONG_END, end + 0.2)];
+}
+/* the first of these lines that was sung (the chorus lines come back) */
+function line() { for (var i = 0; i < arguments.length; i++) { var s = span(arguments[i]); if (s) return s; } return null; }
+/* a whole part of the song */
+function part(a, b) { var s = null, e = null; for (var k = a; k <= b; k++) { var x = span(k); if (x) { if (s == null) s = x[0]; e = x[1]; } } return s == null ? null : [s, e]; }
+/* Learn it! karaoke: the lines of one part light up while they are sung */
+function sing(a, b, title) {
+  var h = '<p class="ly-sec">' + title + '</p>';
+  for (var k = a; k <= b; k++) { var x = span(k); h += '<p class="ly"' + (x ? ' data-at="' + x[0] + '" data-to="' + (x[1] - 0.2) + '"' : '') + '>' + LINES[k].replace(/\b(IL|LO|LA|GLI|LE)\b|\bI(?= [a-z])|L'(?=[a-z])/g, '<b>$&</b>') + '</p>'; }
+  return h;
+}
+function mix(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+var ONE = ['il', 'lo', 'la', "l'"], MANY = ['i', 'gli', 'le'];
+
+/* Levels 1 and 2 · Listen: hear the line, catch the article */
+function catchIt(noun, en, art, k, boxes) {
+  return { key: 'c:' + noun, kick: 'Listen', show: '___ ' + noun, en: en, ask: 'the article you hear.', answer: art, boxes: mix(boxes), two: mix([art, boxes.filter(function (b) { return b !== art; })[0]]),
+    accept: [art], full: (art === "l'" ? "l'" : art + ' ') + noun, clip: line(k), tip: TIP[art] };
+}
+var TIP = {
+  il: 'il: most boy words. il libro, il gelato.', lo: 'lo: z or s + consonant. lo zaino, lo studente.', la: 'la: most girl words. la pizza, la ragazza.',
+  "l'": "l': a vowel comes next. l'amico, l'amica.", i: 'il becomes i. il libro, i libri.', gli: 'lo and boy l\' become gli. gli zaini, gli amici.', le: 'la and girl l\' become le. le pizze, le amiche.'
+};
+var ONES = [['libro', 'book', 'il', 12], ['gelato', 'ice cream', 'il', 12], ['pizza', 'pizza', 'la', 13], ['ragazza', 'girl', 'la', 13], ['zaino', 'backpack', 'lo', 14], ['studente', 'student', 'lo', 14], ['amico', 'friend (boy)', "l'", 15], ['amica', 'friend (girl)', "l'", 29]];
+var MANYS = [['libri', 'books', 'i', 24], ['zaini', 'backpacks', 'gli', 25], ['pizze', 'pizzas', 'le', 26], ['amici', 'friends (boys)', 'gli', 28], ['amiche', 'friends (girls)', 'le', 29]];
+function L1() { return ONES.map(function (x) { return catchIt(x[0], x[1], x[2], x[3], ONE); }); }
+function L2() {
+  var out = MANYS.map(function (x) { return catchIt(x[0], x[1], x[2], x[3], MANY); });
+  [['il', 'i', 32], ['lo', 'gli', 33], ['la', 'le', 34]].forEach(function (x) {
+    out.push({ key: 'd:' + x[0], kick: 'Listen', show: x[0] + ' diventa ___', en: x[0] + ' becomes...', ask: 'the article you hear.', answer: x[1], boxes: mix(MANY), two: mix([x[1], MANY.filter(function (b) { return b !== x[1]; })[0]]),
+      accept: [x[1]], full: x[0] + ' diventa ' + x[1], clip: line(x[2]), tip: TIP[x[1]] });
+  });
+  return out;
+}
+/* Levels 3 and 4 · Dettato: hear the line, tap it (Sort it!) or write it (Type it!) */
+function dict(text, wrong, k, tip) {
+  return { key: 'w:' + text, kick: 'Dettato', show: '', ask: 'what you hear.', answer: text, boxes: mix([text].concat(wrong)), two: mix([text, wrong[0]]),
+    accept: [text], full: text, clip: line(k), tip: tip };
+}
+function L3() {
+  return [
+    dict('il libro, il gelato', ['il libro, la gelato', 'lo libro, il gelato'], 12, TIP.il),
+    dict('la pizza, la ragazza', ['la pizza, lo ragazza', 'il pizza, la ragazza'], 13, TIP.la),
+    dict('lo zaino, lo studente', ['il zaino, lo studente', 'lo zaino, il studente'], 14, TIP.lo),
+    dict("l'amico", ['lo amico', 'il amico'], 15, TIP["l'"]),
+    dict('zeta, lo', ['zeta, la', 'zeta, il'], 16, 'z → lo: lo zaino.'),
+    dict("il, lo, la, l'apostrofo", ["il, la, lo, l'apostrofo", "il, lo, le, l'apostrofo"], 4, 'The order of the song: il, lo, la, then l\'.'),
+    dict('i, gli, le, adesso lo so', ['i, gli, la, adesso lo so', 'i, le, gli, adesso lo so'], 5, 'Many: i, gli, le.')
+  ];
+}
+function L4() {
+  return [
+    dict('il libro, i libri', ['il libro, il libri', 'il libro, gli libri'], 24, TIP.i),
+    dict('lo zaino, gli zaini', ['lo zaino, i zaini', 'lo zaino, le zaini'], 25, TIP.gli),
+    dict('la pizza, le pizze', ['la pizza, la pizze', 'la pizza, i pizze'], 26, TIP.le),
+    dict("l'amico, gli amici", ["l'amico, i amici", "l'amico, le amici"], 28, TIP.gli),
+    dict("l'amica, le amiche", ["l'amica, gli amiche", "l'amica, la amiche"], 29, TIP.le),
+    dict('il diventa i', ['il diventa gli', 'il diventa le'], 32, TIP.i),
+    dict('lo diventa gli', ['lo diventa i', 'lo diventa le'], 33, TIP.gli),
+    dict('la diventa le', ['la diventa la', 'la diventa i'], 34, TIP.le),
+    dict('adesso lo so', ['adesso la so', 'adesso li so'], 47, 'Adesso lo so! = Now I know!')
+  ];
+}
+/* Level 5 · Completa la canzone: one blank in a line of the song, after hearing it */
+function gap(show, art, k, full) {
+  var boxes = ONE.indexOf(art) !== -1 ? ONE : MANY;
+  return { key: 'g:' + show, kick: 'Fill in the song', show: show, ask: 'the missing article.', answer: art, boxes: mix(boxes), two: mix([art, boxes.filter(function (b) { return b !== art; })[0]]),
+    accept: [art], full: full, clip: line(k), tip: TIP[art] };
+}
+function L5() {
+  return [
+    gap('___ libro, il gelato', 'il', 12, 'il libro, il gelato'), gap('il libro, ___ gelato', 'il', 12, 'il libro, il gelato'),
+    gap('___ pizza, la ragazza', 'la', 13, 'la pizza, la ragazza'), gap('la pizza, ___ ragazza', 'la', 13, 'la pizza, la ragazza'),
+    gap('___ zaino, lo studente', 'lo', 14, 'lo zaino, lo studente'), gap('lo zaino, ___ studente', 'lo', 14, 'lo zaino, lo studente'),
+    gap('___ amico, nella mente!', "l'", 15, "l'amico, nella mente!"), gap('Zeta, ___!', 'lo', 16, 'Zeta, lo!'),
+    gap('il libro, ___ libri', 'i', 24, 'il libro, i libri'), gap('lo zaino, ___ zaini', 'gli', 25, 'lo zaino, gli zaini'),
+    gap('la pizza, ___ pizze', 'le', 26, 'la pizza, le pizze'), gap('___ amico, gli amici', "l'", 28, "l'amico, gli amici"),
+    gap("l'amico, ___ amici", 'gli', 28, "l'amico, gli amici"), gap('___ amica, le amiche', "l'", 29, "l'amica, le amiche"),
+    gap("l'amica, ___ amiche", 'le', 29, "l'amica, le amiche"), gap('il diventa ___!', 'i', 32, 'il diventa i!'),
+    gap('lo diventa ___!', 'gli', 33, 'lo diventa gli!'), gap('la diventa ___!', 'le', 34, 'la diventa le!')
+  ];
+}
+function song(a, b, title, line1) { return { line: line1, pose: 'mic', html: sing(a, b, title), clip: part(a, b), hear: '' }; }
+var LEVELS = [
+  { id: 's1', name: 'Listen · one', label: 'Type the article you hear', rule: 'Listen. Which article do you hear: <b>il · lo · la · l\'</b>?', cards: L1,
+    teach: [song(4, 11, 'Il ritornello', 'Listen first. Sing along if you want!'), song(12, 19, 'Verse 1', 'One thing: il, lo, la, l\'.')] },
+  { id: 's2', name: 'Listen · many', label: 'Type the article you hear', rule: 'Many: <b>i · gli · le</b>.', cards: L2,
+    teach: [song(24, 31, 'Verse 2', 'From one to many!'), song(32, 39, 'Dance break', 'il → i · lo → gli · la → le')] },
+  { id: 's3', name: 'Dettato · one', label: 'Write what you hear', rule: 'Listen. Tap <b>Play it</b> as many times as you want. <b>Slower</b> helps.', cards: L3,
+    teach: [{ line: 'Dettato = dictation. Listen, then write.', pose: 'think', html: '<div class="ft-big">Play it · Slower · Play it again</div><p class="ft-note">Capitals and commas never count. Use the \' button for l\'.</p>', hear: '' }] },
+  { id: 's4', name: 'Dettato · many', label: 'Write what you hear', rule: 'Listen for <b>i · gli · le</b>.', cards: L4 },
+  { id: 's5', name: 'Fill in the song', label: 'Type the missing article', rule: 'Listen to the line, then fill in the missing <b>the</b>.', cards: L5,
+    teach: [song(40, 51, 'Final chorus', 'Prima dicevo Boh... adesso lo so!')] }
+];
+LEVELS.forEach(function (lv) { if (lv.teach) lv.teach = lv.teach.filter(function (t) { return !('clip' in t) || t.clip; }); if (lv.teach && !lv.teach.length) delete lv.teach; });
+
+/* La Tabella · help chart */
+var HELP = [
+  { title: 'One thing', pose: 'present',
+    html: '<table class="dr-tab-t"><thead><tr><th></th><th>when</th><th>in the song</th></tr></thead><tbody>' +
+      '<tr><th>il</th><td>most boy words</td><td><b>il</b> libro, <b>il</b> gelato</td></tr>' +
+      '<tr><th>lo</th><td>z or s + consonant</td><td><b>lo</b> zaino, <b>lo</b> studente</td></tr>' +
+      '<tr><th>la</th><td>most girl words</td><td><b>la</b> pizza, <b>la</b> ragazza</td></tr>' +
+      "<tr><th>l'</th><td>a vowel comes next</td><td><b>l'</b>amico, <b>l'</b>amica</td></tr></tbody></table>",
+    line: 'Zeta, <b>lo</b>! S plus consonant, <b>lo</b>! Starts with a vowel? <b>L\'apostrofo</b>!' },
+  { title: 'One to many', pose: 'think',
+    html: '<table class="dr-tab-t"><thead><tr><th>one</th><th>many</th></tr></thead><tbody>' +
+      '<tr><td>il libro</td><td><b>i</b> libri</td></tr><tr><td>lo zaino</td><td><b>gli</b> zaini</td></tr><tr><td>la pizza</td><td><b>le</b> pizze</td></tr>' +
+      "<tr><td>l'amico</td><td><b>gli</b> amici</td></tr><tr><td>l'amica</td><td><b>le</b> amiche</td></tr></tbody></table>",
+    line: '<b>il</b> becomes <b>i</b> · <b>lo</b> becomes <b>gli</b> · <b>la</b> becomes <b>le</b>' }
+];
+/* Win Ladder easy cards: two choices, from the first two levels */
+function easy(li) { return li === 1 || li === 3 ? L2() : L1(); }
+if (!TIMED && window.console) console.warn('Adesso lo so!: the song is not timed yet (TIMES is empty).');
+BohDrill.mount(document.getElementById('lz'), {
+  key: 'boh_song_adessoloso_v1', inbox: 'boh_bc_inbox_2',
+  title: 'Adesso lo so!', sub: 'The articles song · listen, write, fill in', typeHint: 'Type the answer',
+  backHref: '../../italiano2/', backLabel: 'Boh',
+  hello: 'Canta con me! Listen first, then write, then fill in the song.',
+  cheers: ['Perfetto!', 'Sì!', 'Esatto!', 'Eccellente!', 'Oooo!'],
+  song: { src: 'adesso-lo-so.mp3' },
+  levels: LEVELS, easy: easy, help: HELP
+});
+</script>
+<link rel="stylesheet" href="../../assets/bohphone.css?v=202610181100"><script src="../../assets/bohphone.js?v=202610151030" defer></script>
+</body>
+</html>

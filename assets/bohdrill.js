@@ -11,6 +11,10 @@
    question ("Again · who is it?"); a level's cards(mode) may give Type it! its own cards.
    v3.3 (Dec 11 2026, for Italiano 2 -are Drills): a card may carry c.ask, one plain direction shown under the card
    ("Tap the noi form of parlare." / "Type the noi form of parlare."). Cards without it look as before.
+   v3.4 (Dec 11 2026, for the song unit Adesso lo so!): a page may give a song (cfg.song = { src }). A card may carry
+   c.clip = [start, end] in seconds: the card shows Play it + Slower, the clip plays once when the card opens, and the clip
+   (not the voice) plays again after the answer. A Learn it! card may carry t.clip too; its lines marked data-at / data-to
+   light up while they are sung. Cards and pages without a clip work exactly as before (the voice speaks c.say or c.full).
    Built once for every level and unit: a page gives the words and the levels, this file runs them.
 
    How it works (Assunta, Dec 7 2026):
@@ -67,6 +71,9 @@
     '.dr-ask{margin:0;font-size:18px;font-weight:700;line-height:1.35;text-align:center}.dr-ask b{color:var(--pop);font-weight:800}' +
     '.dr-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}' +
     '.dr-tab-nav{display:flex;gap:10px}.dr-tab-nav button{flex:1;min-height:52px}' +
+    '.dr-clip{display:flex;gap:10px;width:100%;justify-content:center;flex-wrap:wrap}.dr-clip button{min-height:56px;min-width:132px;font-size:18px}' +
+    '.dr-slow[aria-pressed=true]{background:var(--pop);color:var(--pop-text);border-color:var(--pop)}' +
+    '[data-at]{transition:color .15s,transform .15s;transform-origin:center}[data-at].is-sing{color:var(--pop);transform:scale(1.06)}' +
     '.lz-top .dr-tab-btn{margin-left:auto}@media (max-width:420px){.dr-tab-btn{padding:6px 11px;font-size:14px}.dr-tab-la{display:none}}';
   function bust(p) { return 'style="background-image:url(' + GUIDE + 'bust/' + p + '.webp)"'; }
   function speakable(t) {   /* v3.1: nothing with an arrow or a dash is ever spoken (Assunta, Dec 8 2026) */
@@ -100,6 +107,36 @@
       st.earned += n; return n;
     }
     var L = cfg.levels, R = null, timer = null, sel = null;
+    /* v3.4: the song, one audio for the whole page; a clip plays [start, end] of it */
+    var SONG = null, songEnd = null, songRate = 1, songT = null;
+    if (cfg.song && cfg.song.src) { try { SONG = new W.Audio(cfg.song.src); SONG.preload = 'auto'; } catch (e) { SONG = null; } }
+    function clipOK(x) { return !!(SONG && x && x.length === 2 && x[1] > x[0]); }
+    function songTick() {
+      if (!SONG) return;
+      var t = SONG.currentTime, on = !SONG.paused;
+      if (songEnd != null && t >= songEnd) { SONG.pause(); songEnd = null; on = false; }
+      var els = root.querySelectorAll('[data-at]');
+      for (var k = 0; k < els.length; k++) { var a = +els[k].getAttribute('data-at'), b = +els[k].getAttribute('data-to'); els[k].classList.toggle('is-sing', on && t >= a && t < b); }
+      if (!on && songEnd == null && songT) { W.clearInterval(songT); songT = null; }
+    }
+    function clip(x) {
+      if (!clipOK(x)) return false;
+      try {
+        if (W.speechSynthesis) W.speechSynthesis.cancel();
+        SONG.pause(); SONG.playbackRate = songRate; songEnd = x[1];
+        if (SONG.readyState >= 1) SONG.currentTime = x[0];
+        else {   /* not loaded yet: start silent (keeps the tap's permission to play), jump to the line, then unmute */
+          SONG.muted = true;
+          SONG.addEventListener('loadedmetadata', function jump() { SONG.removeEventListener('loadedmetadata', jump); SONG.currentTime = x[0];
+            SONG.addEventListener('seeked', function on() { SONG.removeEventListener('seeked', on); SONG.muted = false; }); });
+        }
+        var pr = SONG.play(); if (pr && pr.catch) pr.catch(function () { songEnd = null; SONG.muted = false; });
+        if (!songT) songT = W.setInterval(songTick, 80);
+      } catch (e) { return false; }
+      return true;
+    }
+    function hush() { if (SONG) { try { SONG.pause(); } catch (e) {} songEnd = null; songTick(); } }
+    function voice(o, text) { if (o && clip(o.clip)) return; say(text); }
 
     /* ------------------------------------------------ progress */
     function gid(li, mode) { return L[li].id + ':' + mode; }
@@ -167,7 +204,7 @@
       draw(top('Level ' + (i + 1) + ' · Learn it! ' + (k + 1) + ' / ' + lv.teach.length, true) +
         stage(t.pose || 'present', esc(t.line)) +
         '<section class="dr-card dr-teach" lang="it">' + t.html + '</section>' +
-        (t.hear ? '<button type="button" class="lz-ghost dr-hear" data-a="thear" data-k="' + k + '">Hear it</button>' : '') +
+        (t.hear || t.clip ? '<button type="button" class="lz-ghost dr-hear" data-a="thear" data-k="' + k + '">' + (clipOK(t.clip) ? 'Play the song' : 'Hear it') + '</button>' : '') +
         '<button type="button" class="lz-btn" data-a="' + (last ? 'lgo' : 'lnext') + '" data-k="' + (k + 1) + '">' + (last ? 'Sort it! &rsaquo;' : 'Avanti &rsaquo;') + '</button>');
       var b = root.querySelector('.lz-btn'); if (b) b.focus();
     }
@@ -187,7 +224,7 @@
       play();
       timer = W.setInterval(tick, 500);
     }
-    function stop() { if (timer) { W.clearInterval(timer); timer = null; } }
+    function stop() { if (timer) { W.clearInterval(timer); timer = null; } hush(); }
     function tick() { if (helpAt) return; var c = root.querySelector('.dr-clock'); if (c && R) c.textContent = clock(Date.now() - R.t0); }
 
     /* ------------------------------------------------ La Tabella (v3.2): the help chart, open from every screen */
@@ -233,7 +270,8 @@
         '<div class="lz-dots" aria-hidden="true">' + dots + '</div>' +
         '<div class="dr-hud"><span>' + Math.min(n + 1, R.main) + ' / ' + R.main + '</span><span class="dr-clock" aria-label="Time">' + clock(Date.now() - R.t0) + '</span><span class="dr-streak">' + R.streak + ' di fila</span></div>' +
         '<section class="dr-card' + (c.ladder ? ' is-easy' : '') + '">' + (c.ladder ? '<small class="dr-kick dr-easy">Easy one · just for fun</small>' : c.again ? '<small class="dr-kick">Again' + (c.kick ? ' · ' + esc(c.kick) : '') + '</small>' : c.kick ? '<small class="dr-kick">' + esc(c.kick) + '</small>' : '') +
-        '<div class="dr-word dsp" lang="it">' + esc(c.show) + '</div>' + (c.en ? '<div class="dr-en">' + esc(c.en) + '</div>' : '') + '</section>' +
+        (c.show ? '<div class="dr-word dsp" lang="it">' + esc(c.show) + '</div>' : '') +
+        (clipOK(c.clip) ? '<div class="dr-clip"><button type="button" class="lz-btn dr-play" data-a="clip">Play it</button><button type="button" class="lz-ghost dr-slow" data-a="slow" aria-pressed="' + (songRate < 1) + '">Slower</button></div>' : '') + (c.en ? '<div class="dr-en">' + esc(c.en) + '</div>' : '') + '</section>' +
         (c.ask ? '<p class="dr-ask">' + (useBoxes ? 'Tap ' : 'Type ') + c.ask + '</p>' : '');   /* v3.3: page-written direction (may hold <b>) */
       if (useBoxes) {
         var bx = c.ladder ? c.two : c.boxes;
@@ -254,12 +292,13 @@
       draw(h);
       var nx = root.querySelector('.dr-next'), inp = root.querySelector('#dr-in');
       if (nx) nx.focus(); else if (inp && !R.locked) inp.focus();
+      if (!R.fb && R.heard !== R.i && clipOK(c.clip)) { R.heard = R.i; clip(c.clip); }   /* v3.4: the clip plays once when the card opens */
     }
     function answer(v) {
       if (!R || R.locked || !norm(v)) return;
       var c = R.q[R.i], ok = c.accept.indexOf(norm(v)) !== -1 || c.accept.some(function (a) { return tidy(a) && tidy(a) === tidy(v); }), acc = false;
       if (!ok && bare(v) !== 'e' && c.accept.some(function (a) { return tidy(bare(a)) === tidy(bare(v)); })) { ok = true; acc = true; }   /* accent rule (Nov 11 2026): a missing accent is not wrong; e / è stays strict */
-      say(c.say || c.full);
+      voice(c, c.say || c.full);
       if (ok) {
         if (!c.again && !c.ladder) R.first++;
         R.streak++; R.missRun = 0;
@@ -322,13 +361,15 @@
       else if (a === 'learn') learn(sel, 0);
       else if (a === 'lnext') learn(sel, +b.getAttribute('data-k'));
       else if (a === 'lgo') start('sort');
-      else if (a === 'thear') { var tl = sel != null && L[sel].teach && L[sel].teach[+b.getAttribute('data-k')]; if (tl) say(tl.hear); }
+      else if (a === 'thear') { var tl = sel != null && L[sel].teach && L[sel].teach[+b.getAttribute('data-k')]; if (tl) voice(tl, tl.hear); }
       else if (a === 'again') start(R && R.mode || 'sort');
       else if (a === 'totype') start('type');
       else if (a === 'pick') answer(b.getAttribute('data-v'));
       else if (a === 'next') advance();
       else if (a === 'help') helpOpen(0);
-      else if (a === 'hear') { if (R && R.q) say(R.q[R.i].say || R.q[R.i].full); }
+      else if (a === 'hear') { if (R && R.q) voice(R.q[R.i], R.q[R.i].say || R.q[R.i].full); }
+      else if (a === 'clip') { if (R && R.q) clip(R.q[R.i].clip); }
+      else if (a === 'slow') { songRate = songRate < 1 ? 1 : 0.75; b.setAttribute('aria-pressed', String(songRate < 1)); if (R && R.q) clip(R.q[R.i].clip); }
       else if (a === 'acc') { var i = root.querySelector('#dr-in'); if (i) { i.value += b.getAttribute('data-v'); i.focus(); } }
     });
     root.addEventListener('submit', function (e) { e.preventDefault(); if (R && R.fb && !R.fb.ok) { advance(); return; } var i = root.querySelector('#dr-in'); if (i) answer(i.value); });
