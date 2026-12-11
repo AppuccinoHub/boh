@@ -15,6 +15,7 @@
    c.clip = [start, end] in seconds: the card shows Play it + Slower, the clip plays once when the card opens, and the clip
    (not the voice) plays again after the answer. A Learn it! card may carry t.clip too; its lines marked data-at / data-to
    light up while they are sung. Cards and pages without a clip work exactly as before (the voice speaks c.say or c.full).
+   v3.6 (Dec 11 2026): fit-to-screen for the Promethean board and Chromebooks (see fitter below). Phones unchanged.
    v3.5 (Dec 11 2026, Assunta: "auto go" + work to post on Google Classroom, "so they don't cheat"):
    - Auto-advance: Sort it! ends -> 3 s score -> Type it! starts; Type it! ends -> the next level starts
      (Learn it! first when the level has it and it was not seen). Under 80% in Sort it!: Type it!, then Sort it! again.
@@ -88,6 +89,7 @@
     '.dr-work-t{margin:0;white-space:pre-wrap;word-break:break-word;font:600 15px/1.5 Manrope,system-ui,sans-serif;user-select:text;-webkit-user-select:text}' +
     '.dr-work-btn{width:100%}.dr-copied:empty{display:none}.dr-auto small{font-weight:700;opacity:.85;margin-left:6px}' +
     '.dr-name{display:flex;flex-direction:column;gap:10px}.dr-name label{font-weight:800}.dr-name-err{margin:0;color:var(--pop);font-weight:800}.dr-name-err:empty{display:none}' +
+    'html.dr-fit,html.dr-fit body{overflow-x:hidden}' +
     '.lz-top .dr-tab-btn{margin-left:auto}@media (max-width:420px){.dr-tab-btn{padding:6px 11px;font-size:14px}.dr-tab-la{display:none}}';
   function bust(p) { return 'style="background-image:url(' + GUIDE + 'bust/' + p + '.webp)"'; }
   function speakable(t) {   /* v3.1: nothing with an arrow or a dash is ever spoken (Assunta, Dec 8 2026) */
@@ -126,7 +128,55 @@
     return 'Bravissimo!';
   }
 
+  /* v3.6 (Dec 11 2026, Assunta: "on the board I have to zoom out to see everything; it must fill the screen so the kids
+     in the back can see it"): fit-to-screen for classroom screens (Promethean board, Chromebook, laptop).
+     On a landscape screen at least 800 px wide and 500 px tall, each screen is enlarged until it fills the screen's height (no fixed top
+     size, so a 4K board fills too), or shrunk just enough so nothing falls below the bottom (cards down to 0.7x; menus stop at 0.85x and may scroll a little). Phones and upright screens are never changed.
+     Inside one screen it only ever shrinks (an answer appearing never makes the page jump bigger). */
+  function fitter(root) {
+    var z = 1, on = false, raf = 0, grow = true, MINZ = 0.85;   /* never smaller than 0.85x: a long menu may scroll a little */
+    function apply() {
+      raf = 0;
+      var w = W.innerWidth, h = W.innerHeight, tab = D.querySelector('.dr-tab');
+      if (!(w >= 800 && h >= 500 && w > h * 1.15)) {   /* phones (also held sideways) and upright screens: unchanged */
+        if (on) { root.style.zoom = ''; root.style.minHeight = ''; if (root.firstElementChild) root.firstElementChild.style.minHeight = ''; D.documentElement.classList.remove('dr-fit'); if (tab) tab.style.zoom = ''; on = false; z = 1; }
+        grow = false; return;
+      }
+      var box = root.firstElementChild || root;
+      MINZ = root.querySelector('.lz-map') ? 0.85 : 0.7;   /* menus: never below 0.85x (may scroll); cards and lessons: down to 0.7x so their buttons show */   /* the page box (.lz) is stretched to the screen: measure its content */
+      root.style.zoom = '1'; root.style.minHeight = '0'; box.style.minHeight = '0';
+      var ch = box.getBoundingClientRect().top + (W.scrollY || 0) + box.scrollHeight + 8;   /* space above the box counts too */
+      if (root.querySelector('.dr-card') && !root.querySelector('.lz-fb')) ch += 130;   /* room for the answer box */
+      var nz = Math.min(h * 0.97 / Math.max(ch, 1), w * 0.96 / 560, 6);
+      nz = Math.max(MINZ, Math.round(nz * 100) / 100);
+      if (on && !grow && nz > z) nz = z;
+      z = nz; on = true; grow = false;
+      root.style.zoom = String(z); D.documentElement.classList.add('dr-fit');
+      for (var k = 0; k < 3; k++) {   /* parts sized by the screen (like Prof. Lo So) grow twice: check the real bottom and shrink to fit */
+        var bot = box.getBoundingClientRect().bottom + (W.scrollY || 0), room = h * 0.98;
+        if (root.querySelector('.dr-card') && !root.querySelector('.lz-fb')) room -= 130 * z;
+        if (bot <= room || z <= MINZ) break;
+        z = Math.max(MINZ, Math.floor(z * room / bot * 100) / 100); root.style.zoom = String(z);
+      }
+      if (tab) {   /* La Tabella: as big as the page, but never taller than the screen */
+        tab.style.zoom = '1'; var th = Math.min(tab.scrollHeight, h * 0.92);
+        tab.style.zoom = th > 0 ? String(Math.max(0.7, Math.min(z, 3, Math.round(h * 0.94 / th * 100) / 100))) : '';
+      }
+    }
+    function soon(newScreen) { if (newScreen) grow = true; if (!raf) raf = W.requestAnimationFrame(apply); }
+    try {
+      new W.MutationObserver(function (rs) { var ns = false; for (var i = 0; i < rs.length; i++) if (rs[i].target === root) ns = true; soon(ns); })
+        .observe(D.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['hidden', 'class'] });
+    } catch (e) {}
+    D.addEventListener('load', function (e) { if (e.target && e.target.tagName === 'IMG') soon(false); }, true);   /* a picture finished loading: measure again */
+    if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { soon(true); });
+    W.addEventListener('resize', function () { soon(true); });
+    W.addEventListener('orientationchange', function () { soon(true); });
+    soon(true);
+  }
+
   function mount(root, cfg) {
+    fitter(root);
     if (!D.getElementById('dr-tab-css')) { var cs = D.createElement('style'); cs.id = 'dr-tab-css'; cs.textContent = TAB_CSS; D.head.appendChild(cs); }
     var KEY = cfg.key, PROF = /[?&]prof=1\b/.test(W.location.search || '');
     var st = load();
