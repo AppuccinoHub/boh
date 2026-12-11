@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<!-- BOH · Drills · Teacher check for "My work" reports (boh-drill-check-v1). Created by Assunta Scotto, December 11, 2026. Original work. (c) 2026 Assunta Scotto. All rights reserved. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="author" content="Assunta Scotto">
+<meta name="copyright" content="(c) 2026 Assunta Scotto. All rights reserved.">
+<title>Boh · Check a Drills report</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/bc.svg">
+<script>try{var t=localStorage.getItem('boh_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Manrope:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="../../assets/lezione.css?v=202610072330">
+<style>
+.ck textarea{width:100%;min-height:220px;font:600 15px/1.5 Manrope,system-ui,sans-serif;padding:12px;border-radius:14px;border:2px solid var(--line2);background:var(--card);color:var(--text);resize:vertical}
+.ck-out{border-radius:16px;padding:14px;font-size:18px;font-weight:800;display:flex;flex-direction:column;gap:6px}
+.ck-out:empty{display:none}
+.ck-out.ok{background:var(--ok-tint,#E3F5EA);color:var(--ok-text,#1E7A3A)}
+.ck-out.no{background:var(--pop-tint);color:var(--pop)}
+.ck-out small{font-size:15px;font-weight:700;color:var(--text)}
+</style>
+</head>
+<body>
+<div id="lz"><div class="lz ck">
+  <div class="lz-top"><a class="lz-back" href="../../italiano2/">&larr; Boh</a><div class="lz-tt"><b class="dsp">Check a Drills report</b><span>For the teacher</span></div></div>
+  <p class="lz-note">Paste one student's "My work" report from Google Classroom, from the first line to the Check code line.</p>
+  <label for="ck-in" class="lz-note"><b>The report</b></label>
+  <textarea id="ck-in" spellcheck="false" placeholder="BOH Drills · Gli articoli&#10;Name: ...&#10;...&#10;Check code: XXXX-XXXX"></textarea>
+  <button type="button" class="lz-btn" id="ck-go">Check it</button>
+  <div class="ck-out" id="ck-out" role="status"></div>
+  <p class="lz-foot">Created by Assunta Scotto · &copy; 2026</p>
+</div></div>
+<script src="../../assets/bohdrill.js?v=202612112100"></script>
+<script>
+/* Created by Assunta Scotto, December 11, 2026. Same check code as the game (BohDrill.code). Spaces, line breaks and capitals never count. */
+(function () {
+  var inp = document.getElementById('ck-in'), out = document.getElementById('ck-out');
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function check() {
+    var lines = inp.value.replace(/\r/g, '').split('\n'), start = -1, end = -1;
+    for (var i = 0; i < lines.length; i++) {
+      var s = lines[i].trim();
+      if (start < 0 && /^(NOT VALID · TEACHER PREVIEW · )?BOH /.test(s)) start = i;
+      if (start >= 0 && /^Check code:/i.test(s)) { end = i; break; }
+    }
+    if (start < 0 || end < 0) { show('no', 'Not a Drills report', 'Paste from the first line (BOH Drills ...) to the Check code line.'); return; }
+    var body = lines.slice(start, end).map(function (s) { return s.trim(); }).join('\n');
+    var given = lines[end].replace(/^\s*Check code:\s*/i, '').trim().toUpperCase();
+    var right = BohDrill.code(body), notes = [];
+    if (/NOT VALID|TEACHER PREVIEW/.test(body)) notes.push('Played in teacher preview: not valid work.');
+    if (/⚠ changed/.test(body)) notes.push('A round was changed on the device after it was played.');
+    var fast = (body.match(/⚠ very fast/g) || []).length; if (fast) notes.push(fast + (fast === 1 ? ' round was' : ' rounds were') + ' faster than a person can read the cards.');
+    var dm = body.match(/Date:\s*(\d{4}-\d{2}-\d{2})/); if (dm) notes.push('Played on ' + dm[1] + '.');
+    if (given === right && notes.length <= 1) show('ok', 'Valid ✓', notes.join(' '));
+    else if (given === right) show('no', 'Code is valid, but look closer', notes.join(' '));
+    else show('no', 'Edited ✗', 'The report was changed after the game wrote it (or it was not pasted whole).');
+  }
+  function show(cls, head, sub) { out.className = 'ck-out ' + cls; out.innerHTML = esc(head) + (sub ? '<small>' + esc(sub) + '</small>' : ''); }
+  document.getElementById('ck-go').addEventListener('click', check);
+})();
+</script>
+</body>
+</html>

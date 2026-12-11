@@ -15,6 +15,17 @@
    c.clip = [start, end] in seconds: the card shows Play it + Slower, the clip plays once when the card opens, and the clip
    (not the voice) plays again after the answer. A Learn it! card may carry t.clip too; its lines marked data-at / data-to
    light up while they are sung. Cards and pages without a clip work exactly as before (the voice speaks c.say or c.full).
+   v3.5 (Dec 11 2026, Assunta: "auto go" + work to post on Google Classroom, "so they don't cheat"):
+   - Auto-advance: Sort it! ends -> 3 s score -> Type it! starts; Type it! ends -> the next level starts
+     (Learn it! first when the level has it and it was not seen). Under 80% in Sort it!: Type it!, then Sort it! again.
+     "Go now" skips the wait; "All levels" stops it. After the last level: My work opens by itself.
+   - My work: the student's real name (typed once, then locked; only teacher preview can change it), the drill, the date,
+     the levels passed, and every round played TODAY with its clock time, score, first-try % and time.
+     Copy my work (for Google Classroom) and Save picture. The report is written by the game; it cannot be typed into.
+   - Anti-cheat (a browser-only game cannot be cheat-proof; this makes cheating hard and visible):
+     a check code made from the whole report (BohDrill.code; teacher checker page drills/check/ says Valid or Edited);
+     every saved round carries its own seal, a round changed in storage shows "changed"; rounds faster than a person
+     can read are flagged "very fast"; teacher-preview rounds say TEACHER PREVIEW and the report says NOT VALID.
    Built once for every level and unit: a page gives the words and the levels, this file runs them.
 
    How it works (Assunta, Dec 7 2026):
@@ -74,6 +85,9 @@
     '.dr-clip{display:flex;gap:10px;width:100%;justify-content:center;flex-wrap:wrap}.dr-clip button{min-height:56px;min-width:132px;font-size:18px}' +
     '.dr-slow[aria-pressed=true]{background:var(--pop);color:var(--pop-text);border-color:var(--pop)}' +
     '[data-at]{transition:color .15s,transform .15s;transform-origin:center}[data-at].is-sing{color:var(--pop);transform:scale(1.06)}' +
+    '.dr-work-t{margin:0;white-space:pre-wrap;word-break:break-word;font:600 15px/1.5 Manrope,system-ui,sans-serif;user-select:text;-webkit-user-select:text}' +
+    '.dr-work-btn{width:100%}.dr-copied:empty{display:none}.dr-auto small{font-weight:700;opacity:.85;margin-left:6px}' +
+    '.dr-name{display:flex;flex-direction:column;gap:10px}.dr-name label{font-weight:800}.dr-name-err{margin:0;color:var(--pop);font-weight:800}.dr-name-err:empty{display:none}' +
     '.lz-top .dr-tab-btn{margin-left:auto}@media (max-width:420px){.dr-tab-btn{padding:6px 11px;font-size:14px}.dr-tab-la{display:none}}';
   function bust(p) { return 'style="background-image:url(' + GUIDE + 'bust/' + p + '.webp)"'; }
   function speakable(t) {   /* v3.1: nothing with an arrow or a dash is ever spoken (Assunta, Dec 8 2026) */
@@ -87,6 +101,25 @@
     } catch (e) {}
   }
   var LOCK = '<svg class="dr-lock" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" style="vertical-align:-2px;margin-right:4px"><rect x="2.5" y="7" width="11" height="8" rx="2" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+  /* v3.5 check code: the same function the teacher checker page uses (BohDrill.code). Spaces and case never count. */
+  var SALT = 'boh-drill-check-v1 (c) 2026 Assunta Scotto';
+  function hash(s) {
+    var h1 = 0xdeadbeef ^ 0x2026, h2 = 0x41c6ce57 ^ 0x1207, i, ch;
+    for (i = 0; i < s.length; i++) { ch = s.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return 4294967296 * (2097151 & h2) + (h1 >>> 0);
+  }
+  function code(body) {
+    var n = hash(SALT + '|' + String(body || '').toLowerCase().replace(/[\s\u00a0]+/g, '')), a = '23456789ABCDEFGHJKMNPQRSTUVWXYZ', o = '';
+    for (var i = 0; i < 8; i++) { o += a.charAt(n % 31); n = Math.floor(n / 31); }
+    return o.slice(0, 4) + '-' + o.slice(4);
+  }
+  function seal(e) { return code([e.d, e.t, e.lv, e.m, e.ok, e.of, e.ms, e.pv ? 1 : 0, e.k].join('|')).replace('-', ''); }
+  function today() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function hm() { var d = new Date(); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+  var NAME_KEY = 'boh_drill_name_v1';   /* one real name for every Drills page */
+  function getName() { try { return (W.localStorage.getItem(NAME_KEY) || '').trim(); } catch (e) { return ''; } }
   function bare(s) { return norm(s).normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }   /* the word with its accents taken off */
   function bravo() {
     try { var p = JSON.parse(W.localStorage.getItem('boh_profile_v1') || 'null'); if (p && p.bohBase) return p.bohBase === 'm' ? 'Bravissimo!' : 'Bravissima!'; } catch (e) {}
@@ -99,6 +132,7 @@
     var st = load();
     function load() { var o = null; try { o = JSON.parse(W.localStorage.getItem(KEY) || 'null'); } catch (e) {} return o && typeof o === 'object' ? o : {}; }
     function save() { try { W.localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+    if (!Array.isArray(st.log)) st.log = [];   /* v3.5: every finished round, sealed */
     ['best', 'done', 'pass', 'miss'].forEach(function (k) { if (!st[k] || typeof st[k] !== 'object') st[k] = {}; });
     if (!(st.earned >= 0)) st.earned = 0;
     function pay(n) {
@@ -106,7 +140,7 @@
       try { var c = parseInt(W.localStorage.getItem(cfg.inbox) || '0', 10) || 0; W.localStorage.setItem(cfg.inbox, String(c + n)); } catch (e) { return 0; }
       st.earned += n; return n;
     }
-    var L = cfg.levels, R = null, timer = null, sel = null;
+    var L = cfg.levels, R = null, timer = null, sel = null, autoT = null;
     /* v3.4: the song, one audio for the whole page; a clip plays [start, end] of it */
     var SONG = null, songEnd = null, songRate = 1, songT = null;
     if (cfg.song && cfg.song.src) { try { SONG = new W.Audio(cfg.song.src); SONG.preload = 'auto'; } catch (e) { SONG = null; } }
@@ -161,6 +195,7 @@
     /* ------------------------------------------------ the list of levels */
     function menu() {
       stop(); R = null; sel = null;
+      if (!getName()) { nameGate(); return; }
       var nx = nextLevel(), allDone = passed(L.length - 1);
       var h = top(cfg.sub || 'One step at a time', false) +
         stage(allDone ? 'jump-joy' : 'wave', allDone ? 'Tutti i livelli! Now beat your best times.' : esc(cfg.hello)) +
@@ -174,7 +209,8 @@
           '<span class="n">' + (ok ? '' : i + 1) + '</span><span class="t"><b>' + esc(lv.name) + '</b><span>' + (on ? '' : LOCK) + esc(sub) + '</span></span></button></li>';
       });
       h += '</ol>' +
-        (PROF ? '<p class="lz-note">Teacher preview: every level is open.</p>' : '');
+        '<button type="button" class="lz-ghost dr-work-btn" data-a="work">My work · for Google Classroom</button>' +
+        (PROF ? '<p class="lz-note">Teacher preview: every level is open. Rounds played here say TEACHER PREVIEW. <button type="button" class="lz-ghost" data-a="rename">Change the student name</button></p>' : '');
       draw(h);
       var b = root.querySelector('.lz-btn'); if (b) b.focus();
     }
@@ -224,7 +260,7 @@
       play();
       timer = W.setInterval(tick, 500);
     }
-    function stop() { if (timer) { W.clearInterval(timer); timer = null; } hush(); }
+    function stop() { if (timer) { W.clearInterval(timer); timer = null; } if (autoT) { W.clearInterval(autoT); autoT = null; } hush(); }
     function tick() { if (helpAt) return; var c = root.querySelector('.dr-clock'); if (c && R) c.textContent = clock(Date.now() - R.t0); }
 
     /* ------------------------------------------------ La Tabella (v3.2): the help chart, open from every screen */
@@ -331,8 +367,11 @@
       if (!st.done[id]) coins = BC_FIRST; else if (newBest && prev) coins = BC_BEST;
       st.done[id] = (st.done[id] || 0) + 1; if (newBest) st.best[id] = ms;
       if (R.mode === 'sort' && counts && !st.pass[L[li].id]) { st.pass[L[li].id] = 1; unlocked = li + 1 < L.length; }
+      var e = { d: today(), t: hm(), lv: li + 1, m: R.mode, ok: R.first, of: R.main, ms: ms, pv: PROF ? 1 : 0, k: cfg.key };
+      e.h = seal(e); st.log.push(e); if (st.log.length > 300) st.log = st.log.slice(-300);
       coins = pay(coins); save();
       var perfect = R.first === R.main, nextOpen = li + 1 < L.length && open(li + 1);
+      var nx = nextStep(li, R.mode, counts);
       var h = top('Level ' + (li + 1) + ' · ' + (R.mode === 'sort' ? 'Sort it!' : 'Type it!'), true) +
         '<div class="lz-big"><div class="lz-bust" role="img" aria-label="Prof. Lo So" ' + bust(counts ? pickOne(CHEER) : 'fist-forza') + '></div>' +
         '<h2 class="dsp">' + (perfect ? bravo() : counts ? 'Fatto!' : 'Quasi!') + ' ' + R.first + ' / ' + R.main + '</h2>' +
@@ -342,12 +381,98 @@
         (unlocked ? '<div class="lz-shot"><b>Level ' + (li + 2) + ' is open: ' + esc(L[li + 1].name) + '</b></div>' : '') +
         (R.missed.length ? '<div class="lz-card"><b>Practice these again</b><span class="dr-miss" lang="it">' + R.missed.map(esc).join(' · ') + '</span></div>' : '') +
         '<div class="lz-row lz-col">' +
-        (counts && nextOpen && R.mode === 'sort' ? '<button type="button" class="lz-btn" data-a="go" data-i="' + (li + 1) + '">Level ' + (li + 2) + ' &rsaquo;</button><button type="button" class="lz-ghost" data-a="again">Play again</button>'
-          : '<button type="button" class="lz-btn" data-a="again">Play again</button>' + (R.mode === 'sort' && typeOpen(li) ? '<button type="button" class="lz-ghost" data-a="totype">Type it!</button>' : '')) +
+        '<button type="button" class="lz-btn dr-auto" data-a="autogo">' + esc(nx.label) + ' &rsaquo; <small class="dr-auto-n">in 3</small></button>' +
         '<button type="button" class="lz-ghost" data-a="menu">All levels</button></div>';
       var mode = R.mode; R = { done: true, mode: mode };
       draw(h);
       var b = root.querySelector('.lz-btn'); if (b) b.focus();
+      autoGo(nx);
+    }
+    /* v3.5: what comes after a round (Assunta, Dec 11 2026) */
+    function nextStep(li, mode, counts) {
+      if (mode === 'sort') return { label: 'Type it!', go: function () { sel = li; start('type'); } };
+      if (!passed(li)) return { label: 'Sort it! again', go: function () { sel = li; start('sort'); } };
+      if (li + 1 < L.length) {
+        var nl = L[li + 1];
+        if (nl.teach && !st.done[gid(li + 1, 'learn')]) return { label: 'Level ' + (li + 2) + ' · Learn it!', go: function () { learn(li + 1, 0); } };
+        return { label: 'Level ' + (li + 2) + ' · Sort it!', go: function () { sel = li + 1; start('sort'); } };
+      }
+      return { label: 'My work', go: function () { work(true); } };
+    }
+    function autoGo(nx) {
+      var left = 3;
+      autoT = W.setInterval(function () {
+        if (helpAt) return;   /* waits while La Tabella is open */
+        left--; var n = root.querySelector('.dr-auto-n'); if (n) n.textContent = left > 0 ? 'in ' + left : '';
+        if (left <= 0) { W.clearInterval(autoT); autoT = null; nx.go(); }
+      }, 1000);
+      root._drNext = nx;
+    }
+
+    /* ------------------------------------------------ v3.5: the student's real name, typed once */
+    function nameGate() {
+      draw(top(cfg.sub || 'One step at a time', false) +
+        stage('present', '<span>First, your <b>real first and last name</b>.</span>') +
+        '<form class="dr-name" data-a="name" autocomplete="off"><label for="dr-name-in">Your real name</label>' +
+        '<input id="dr-name-in" class="lz-in" maxlength="40" autocapitalize="words" spellcheck="false" placeholder="First and last name">' +
+        '<p class="lz-note">You can\'t change it later. Only your teacher can.</p><p class="dr-name-err" role="alert"></p>' +
+        '<button class="lz-btn">This is my name</button></form>');
+      var i = root.querySelector('#dr-name-in'); if (i) i.focus();
+    }
+    function saveName(v) {
+      v = String(v || '').replace(/\s+/g, ' ').trim();
+      var err = root.querySelector('.dr-name-err');
+      if (!/^[A-Za-zÀ-ÿ'’\-]{2,}( [A-Za-zÀ-ÿ'’\-]+)+$/.test(v)) { if (err) err.textContent = 'Type your first and last name (letters only).'; return; }
+      try { W.localStorage.setItem(NAME_KEY, v); } catch (e) {}
+      menu();
+    }
+
+    /* ------------------------------------------------ v3.5: My work (for Google Classroom) */
+    function report() {
+      var d = today(), name = getName(), rows = st.log.filter(function (e) { return e.d === d && (!e.k || e.k === cfg.key); });
+      var passedN = 0; for (var i = 0; i < L.length; i++) if (passed(i)) passedN++;
+      var pv = PROF || rows.some(function (e) { return e.pv; });
+      var lines = [(pv ? 'NOT VALID · TEACHER PREVIEW · ' : '') + 'BOH ' + cfg.title, 'Name: ' + name, 'Date: ' + d,
+        'Levels passed: ' + passedN + ' of ' + L.length, 'Rounds today: ' + rows.length];
+      rows.forEach(function (e) {
+        var fast = e.ms < e.of * (e.m === 'sort' ? 1000 : 1500)   /* includes the 0.7 s pause after each right answer */, bad = e.h !== seal(e);
+        lines.push(e.t + ' · Level ' + e.lv + ' · ' + (e.m === 'sort' ? 'Sort it!' : 'Type it!') + ' · ' + e.ok + '/' + e.of + ' · ' + Math.round(100 * e.ok / e.of) + '% · ' + clock(e.ms) +
+          (fast ? ' · ⚠ very fast' : '') + (bad ? ' · ⚠ changed' : '') + (e.pv ? ' · TEACHER PREVIEW' : ''));
+      });
+      var body = lines.join('\n');
+      return { rows: rows, lines: lines, text: body + '\nCheck code: ' + code(body), code: code(body), pv: pv };
+    }
+    function work(auto) {
+      stop(); R = null;
+      var r = report();
+      draw(top('My work', true) +
+        stage(auto ? pickOne(CHEER) : 'present', auto ? '<span>Tutti i livelli! Post this in <b>Google Classroom</b>.</span>' : '<span>Post this in <b>Google Classroom</b>.</span>') +
+        '<section class="lz-card dr-work" aria-label="My work"><pre class="dr-work-t" lang="it">' + esc(r.text) + '</pre></section>' +
+        (r.rows.length ? '' : '<p class="lz-note">No rounds yet today. Play a level, then come back.</p>') +
+        '<div class="lz-row lz-col"><button type="button" class="lz-btn" data-a="copy">Copy my work</button>' +
+        '<button type="button" class="lz-ghost" data-a="pic">Save picture</button>' +
+        '<p class="dr-copied lz-note" role="status"></p>' +
+        '<button type="button" class="lz-ghost" data-a="menu">All levels</button></div>' +
+        '<p class="lz-note">Paste it in Google Classroom. Your teacher checks the code: a changed report fails.</p>');
+      var b = root.querySelector('.lz-btn'); if (b) b.focus();
+    }
+    function copyWork() {
+      var txt = report().text, msg = root.querySelector('.dr-copied');
+      function ok() { if (msg) msg.textContent = 'Copied! Now paste it in Google Classroom.'; }
+      function old() {
+        var ta = D.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0'; D.body.appendChild(ta); ta.select();
+        try { D.execCommand('copy'); ok(); } catch (e) { if (msg) msg.textContent = 'Press and hold the text above, then Copy.'; } D.body.removeChild(ta);
+      }
+      try { if (W.navigator.clipboard && W.isSecureContext) W.navigator.clipboard.writeText(txt).then(ok, old); else old(); } catch (e) { old(); }
+    }
+    function picture() {
+      var r = report(), lines = r.text.split('\n'), cv = D.createElement('canvas'), sc = 2, w = 720, lh = 30, hgt = 60 + lines.length * lh + 40;
+      cv.width = w * sc; cv.height = hgt * sc; var x = cv.getContext('2d'); x.scale(sc, sc);
+      x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, w, hgt); x.fillStyle = '#1E63D6'; x.fillRect(0, 0, w, 8);
+      lines.forEach(function (s, i) { x.fillStyle = i === 0 ? '#0E2A5B' : /⚠|NOT VALID/.test(s) ? '#B00052' : '#17304A'; x.font = (i === 0 || /^Check code/.test(s) ? '800 ' : '600 ') + (i === 0 ? 22 : 18) + 'px Manrope, system-ui, sans-serif'; x.fillText(s, 28, 52 + i * lh); });
+      x.fillStyle = '#5A6B7D'; x.font = '600 14px Manrope, system-ui, sans-serif'; x.fillText('Created by Assunta Scotto · (c) 2026 · BOH', 28, hgt - 18);
+      var a = D.createElement('a'); a.download = 'my-work-' + (getName().replace(/[^A-Za-z]+/g, '-') || 'boh') + '-' + today() + '.png'; a.href = cv.toDataURL('image/png'); D.body.appendChild(a); a.click(); D.body.removeChild(a);
+      var msg = root.querySelector('.dr-copied'); if (msg) msg.textContent = 'Picture saved. The pasted text is what your teacher checks.';
     }
 
     /* ------------------------------------------------ taps and keys */
@@ -355,6 +480,11 @@
       var b = e.target.closest && e.target.closest('[data-a]'); if (!b || b.tagName === 'FORM') return;
       var a = b.getAttribute('data-a');
       if (a === 'menu') menu();
+      else if (a === 'autogo') { if (autoT) { W.clearInterval(autoT); autoT = null; } if (root._drNext) root._drNext.go(); }
+      else if (a === 'work') work(false);
+      else if (a === 'copy') copyWork();
+      else if (a === 'pic') picture();
+      else if (a === 'rename') { if (PROF) { try { W.localStorage.removeItem(NAME_KEY); } catch (x) {} nameGate(); } }
       else if (a === 'level') level(+b.getAttribute('data-i'));
       else if (a === 'go') { level(+b.getAttribute('data-i')); }
       else if (a === 'start') start(b.getAttribute('data-m'));
@@ -372,7 +502,7 @@
       else if (a === 'slow') { songRate = songRate < 1 ? 1 : 0.75; b.setAttribute('aria-pressed', String(songRate < 1)); if (R && R.q) clip(R.q[R.i].clip); }
       else if (a === 'acc') { var i = root.querySelector('#dr-in'); if (i) { i.value += b.getAttribute('data-v'); i.focus(); } }
     });
-    root.addEventListener('submit', function (e) { e.preventDefault(); if (R && R.fb && !R.fb.ok) { advance(); return; } var i = root.querySelector('#dr-in'); if (i) answer(i.value); });
+    root.addEventListener('submit', function (e) { e.preventDefault(); if (e.target && e.target.getAttribute('data-a') === 'name') { var ni = root.querySelector('#dr-name-in'); saveName(ni && ni.value); return; } if (R && R.fb && !R.fb.ok) { advance(); return; } var i = root.querySelector('#dr-in'); if (i) answer(i.value); });
     D.addEventListener('keydown', function (e) {
       if (helpAt) { if (e.key === 'Escape') { e.preventDefault(); helpClose(); } return; }   /* La Tabella is open: keys belong to it */
       if (!R || !R.q) return;
@@ -383,5 +513,5 @@
     });
     menu();
   }
-  W.BohDrill = { mount: mount };
+  W.BohDrill = { mount: mount, code: code };
 })(window);
