@@ -16,6 +16,9 @@
    (not the voice) plays again after the answer. A Learn it! card may carry t.clip too; its lines marked data-at / data-to
    light up while they are sung. Cards and pages without a clip work exactly as before (the voice speaks c.say or c.full).
    v3.6 (Dec 11 2026): fit-to-screen for the Promethean board and Chromebooks (see fitter below). Phones unchanged.
+   v3.7 (Dec 11 2026, Assunta: the level list "looks zoomed out" and is cut off on her laptop): menus are never shrunk;
+   on landscape screens (laptop, Chromebook, board) the level list is two columns (Prof. Lo So + Next button | levels + My work)
+   so it fits at full size; a zoomed screen always fills the window and scrolls instead of being cut off.
    v3.5 (Dec 11 2026, Assunta: "auto go" + work to post on Google Classroom, "so they don't cheat"):
    - Auto-advance: Sort it! ends -> 3 s score -> Type it! starts; Type it! ends -> the next level starts
      (Learn it! first when the level has it and it was not seen). Under 80% in Sort it!: Type it!, then Sort it! again.
@@ -90,6 +93,11 @@
     '.dr-work-btn{width:100%}.dr-copied:empty{display:none}.dr-auto small{font-weight:700;opacity:.85;margin-left:6px}' +
     '.dr-name{display:flex;flex-direction:column;gap:10px}.dr-name label{font-weight:800}.dr-name-err{margin:0;color:var(--pop);font-weight:800}.dr-name-err:empty{display:none}' +
     'html.dr-fit,html.dr-fit body{overflow-x:hidden}' +
+    '.dr-menu,.dr-menu-l,.dr-menu-r{display:flex;flex-direction:column;gap:10px}' +
+    '@media (min-width:800px) and (min-aspect-ratio:23/20){.lz.dr-wide{max-width:960px}' +
+    '.dr-menu{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:12px 26px;align-items:center}' +
+    '.dr-menu-l .lz-stage{flex-direction:column;align-items:center;text-align:center}.dr-menu-l .lz-bust{width:170px;height:186px}' +
+    '.dr-menu-l .lz-bub:before{display:none}.dr-menu-r .lz-map{grid-auto-flow:row}}' +
     '.lz-top .dr-tab-btn{margin-left:auto}@media (max-width:420px){.dr-tab-btn{padding:6px 11px;font-size:14px}.dr-tab-la{display:none}}';
   function bust(p) { return 'style="background-image:url(' + GUIDE + 'bust/' + p + '.webp)"'; }
   function speakable(t) {   /* v3.1: nothing with an arrow or a dash is ever spoken (Assunta, Dec 8 2026) */
@@ -139,15 +147,15 @@
       raf = 0;
       var w = W.innerWidth, h = W.innerHeight, tab = D.querySelector('.dr-tab');
       if (!(w >= 800 && h >= 500 && w > h * 1.15)) {   /* phones (also held sideways) and upright screens: unchanged */
-        if (on) { root.style.zoom = ''; root.style.minHeight = ''; if (root.firstElementChild) root.firstElementChild.style.minHeight = ''; D.documentElement.classList.remove('dr-fit'); if (tab) tab.style.zoom = ''; on = false; z = 1; }
+        if (on) { root.style.zoom = ''; root.style.height = ''; root.style.minHeight = ''; if (root.firstElementChild) root.firstElementChild.style.minHeight = ''; D.documentElement.classList.remove('dr-fit'); if (tab) tab.style.zoom = ''; on = false; z = 1; }
         grow = false; return;
       }
       var box = root.firstElementChild || root;
-      MINZ = root.querySelector('.lz-map') ? 0.85 : 0.7;   /* menus: never below 0.85x (may scroll); cards and lessons: down to 0.7x so their buttons show */   /* the page box (.lz) is stretched to the screen: measure its content */
-      root.style.zoom = '1'; root.style.minHeight = '0'; box.style.minHeight = '0';
+      MINZ = root.querySelector('.lz-map') ? 1 : 0.7;   /* v3.7: a menu is never shrunk (it is two columns on these screens and scrolls if it must) */   /* menus: never below 0.85x (may scroll); cards and lessons: down to 0.7x so their buttons show */   /* the page box (.lz) is stretched to the screen: measure its content */
+      root.style.zoom = '1'; root.style.height = ''; root.style.minHeight = '0'; box.style.minHeight = '0';
       var ch = box.getBoundingClientRect().top + (W.scrollY || 0) + box.scrollHeight + 8;   /* space above the box counts too */
       if (root.querySelector('.dr-card') && !root.querySelector('.lz-fb')) ch += 130;   /* room for the answer box */
-      var nz = Math.min(h * 0.97 / Math.max(ch, 1), w * 0.96 / 560, 6);
+      var nz = Math.min(h * 0.97 / Math.max(ch, 1), w * 0.96 / Math.max(box.getBoundingClientRect().width, 320), 6);
       nz = Math.max(MINZ, Math.round(nz * 100) / 100);
       if (on && !grow && nz > z) nz = z;
       z = nz; on = true; grow = false;
@@ -158,6 +166,7 @@
         if (bot <= room || z <= MINZ) break;
         z = Math.max(MINZ, Math.floor(z * room / bot * 100) / 100); root.style.zoom = String(z);
       }
+      root.style.height = Math.ceil(h / z) + 'px';   /* v3.7: the zoomed page still fills the window exactly, so it scrolls instead of being cut off */
       if (tab) {   /* La Tabella: as big as the page, but never taller than the screen */
         tab.style.zoom = '1'; var th = Math.min(tab.scrollHeight, h * 0.92);
         tab.style.zoom = th > 0 ? String(Math.max(0.7, Math.min(z, 3, Math.round(h * 0.94 / th * 100) / 100))) : '';
@@ -247,10 +256,10 @@
       stop(); R = null; sel = null;
       if (!getName()) { nameGate(); return; }
       var nx = nextLevel(), allDone = passed(L.length - 1);
-      var h = top(cfg.sub || 'One step at a time', false) +
+      var h = top(cfg.sub || 'One step at a time', false) + '<div class="dr-menu"><div class="dr-menu-l">' +
         stage(allDone ? 'jump-joy' : 'wave', allDone ? 'Tutti i livelli! Now beat your best times.' : esc(cfg.hello)) +
         '<button type="button" class="lz-btn" data-a="level" data-i="' + nx + '">' + (allDone ? 'Play level ' + L.length + ' again' : 'Level ' + (nx + 1) + ' · ' + esc(L[nx].name)) + '</button>' +
-        '<ol class="lz-map dr-map" aria-label="All levels">';
+        '</div><div class="dr-menu-r"><ol class="lz-map dr-map" aria-label="All levels">';
       L.forEach(function (lv, i) {
         var ok = passed(i), on = open(i), cur = !allDone && i === nx, b = st.best[gid(i, 'sort')];
         var cls = 'lz-part' + (ok ? ' done' : '') + (cur ? ' cur' : '') + (on ? '' : ' lock');
@@ -260,8 +269,9 @@
       });
       h += '</ol>' +
         '<button type="button" class="lz-ghost dr-work-btn" data-a="work">My work · for Google Classroom</button>' +
-        (PROF ? '<p class="lz-note">Teacher preview: every level is open. Rounds played here say TEACHER PREVIEW. <button type="button" class="lz-ghost" data-a="rename">Change the student name</button></p>' : '');
-      draw(h);
+        (PROF ? '<p class="lz-note">Teacher preview: every level is open. Rounds played here say TEACHER PREVIEW. <button type="button" class="lz-ghost" data-a="rename">Change the student name</button></p>' : '') +
+        '</div></div>';
+      draw(h); if (root.firstElementChild) root.firstElementChild.classList.add('dr-wide');
       var b = root.querySelector('.lz-btn'); if (b) b.focus();
     }
 
