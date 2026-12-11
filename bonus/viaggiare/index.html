@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Assunta Scotto">
+<meta name="description" content="Boh. Created by Assunta Scotto, 2026. Viaggiare in Italia — bonus for Boh. Italiano Seniors.">
+<title>Viaggiare in Italia · Boh. Italiano Seniors</title>
+<meta name="claude:search" content="A bonus lesson page for an Italian-learning game, about travelling in Italy. Students browse a 36-tile illustrated word wall of travel words and idioms, read short lessons on formal versus informal register, the polite conditional and the subjunctive for advice, then answer ten multiple-choice questions that pay in-game coins once each. Green, white and red tricolore design with a serif headline, tabs and cards.">
+
+<!-- Boh. Created by Assunta Scotto, 2026. All rights reserved. Bonus: Viaggiare in Italia (Italiano 4H / AP), 11.12.2026 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,600..900;1,600..900&family=DM+Sans:wght@400;600;700&family=Fredoka:wght@500..700&display=swap">
+<style>
+  :root {
+    --verde: #007A3D; --verde-dk: #00602F; --flag-g: #009246;
+    --rosso: #C8102E; --rosso-dk: #A30D25; --flag-r: #CE2B37;
+    --bianco: #FBFAF7; --pietra: #F1EDE4; --ink: #16181A; --soft: #3B3F44; --line: #E6E1D6;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bianco); color: var(--ink);
+    font-family: 'DM Sans', Arial, sans-serif; font-size: 18px; line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .flag { display: flex; height: 10px; position: sticky; top: 0; z-index: 5; }
+  .flag i { flex: 1; } .flag i:nth-child(1) { background: var(--flag-g); }
+  .flag i:nth-child(2) { background: #F4F1E8; } .flag i:nth-child(3) { background: var(--flag-r); }
+  header {
+    background: var(--verde); color: var(--bianco);
+    padding: 28px 20px 32px;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+  header .wrap { padding: 0; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+  .back {
+    color: var(--bianco); text-decoration: none; font-weight: 700; font-size: 16px;
+    border: 2px solid rgba(251,250,247,.6); border-radius: 999px; padding: 8px 16px;
+  }
+  .back:focus-visible, button:focus-visible { outline: 3px solid #FFD23F; outline-offset: 3px; }
+  .bal {
+    background: var(--bianco); color: var(--ink); border-radius: 999px; padding: 8px 16px;
+    font-weight: 700; font-size: 16px; white-space: nowrap;
+  }
+  .bal b { color: var(--verde-dk); }
+  .pill {
+    display: inline-block; background: var(--bianco); color: var(--verde-dk);
+    font-weight: 700; font-size: 13px; letter-spacing: .14em; text-transform: uppercase;
+    border-radius: 999px; padding: 6px 14px; margin-bottom: 12px;
+  }
+  h1 {
+    font-family: 'Bodoni Moda', Georgia, serif; font-weight: 800;
+    font-size: clamp(40px, 9vw, 72px); line-height: 1; margin: 0 0 12px;
+  }
+  header p { margin: 0; font-size: 19px; color: var(--bianco); max-width: 620px; }
+  .progress { margin-top: 20px; background: rgba(251,250,247,.25); border-radius: 999px; height: 12px; overflow: hidden; }
+  .progress span { display: block; height: 100%; width: 0; background: var(--bianco); transition: width .4s ease; }
+  .ptext { margin-top: 8px; font-size: 15px; font-weight: 600; }
+
+  nav.tabs {
+    display: flex; gap: 8px; overflow-x: auto; padding: 16px 20px; max-width: 860px; margin: 0 auto;
+    scrollbar-width: none;
+  }
+  nav.tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: none; border: 2px solid var(--line); background: #fff; color: var(--ink);
+    font: 700 15px 'DM Sans', Arial, sans-serif; border-radius: 999px; padding: 10px 16px; cursor: pointer;
+  }
+  .tab[aria-selected="true"] { background: var(--rosso); border-color: var(--rosso); color: var(--bianco); }
+
+  section.panel { display: none; padding-bottom: 40px; }
+  section.panel.on { display: block; animation: rise .35s ease both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+  h2 { font-family: 'Bodoni Moda', Georgia, serif; font-weight: 800; font-size: 34px; line-height: 1.1; margin: 8px 0 6px; }
+  .sub { color: var(--soft); margin: 0 0 18px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+  .card {
+    background: #fff; border-radius: 16px; padding: 18px 20px; box-shadow: 0 4px 14px rgba(22,24,26,.08);
+    border-top: 6px solid var(--flag-g);
+  }
+  .card:nth-child(3n+2) { border-top-color: var(--flag-r); }
+  .card:nth-child(3n) { border-top-color: var(--ink); }
+  .card h3 { margin: 0 0 4px; font-size: 19px; color: var(--rosso-dk); }
+  .card p { margin: 0; color: var(--soft); font-size: 16px; }
+  .card .ex { margin-top: 8px; color: var(--ink); font-style: italic; font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 14px rgba(22,24,26,.08); }
+  th { background: var(--rosso); color: var(--bianco); text-align: left; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; padding: 10px 14px; }
+  td { padding: 12px 14px; border-bottom: 1px solid var(--line); font-size: 16px; vertical-align: top; }
+  td:first-child { font-weight: 700; color: var(--verde-dk); width: 42%; }
+  .tip { margin-top: 16px; background: var(--pietra); border-left: 6px solid var(--rosso); border-radius: 12px; padding: 14px 16px; font-weight: 600; }
+
+  .q {
+    background: #fff; border-radius: 16px; padding: 18px; margin-bottom: 14px;
+    box-shadow: 0 4px 14px rgba(22,24,26,.08); border-left: 8px solid var(--line);
+  }
+  .q.done { border-left-color: var(--flag-g); }
+  .qhead { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .qnum { font-family: 'Bodoni Moda', Georgia, serif; font-style: italic; font-weight: 800; font-size: 26px; color: var(--rosso); }
+  .reward { font-size: 13px; font-weight: 700; color: var(--soft); }
+  .q.done .reward { color: var(--verde-dk); }
+  .prompt { font-size: 18px; font-weight: 600; margin: 6px 0 12px; }
+  .opts { display: grid; gap: 10px; }
+  .opt {
+    text-align: left; font: 600 17px 'DM Sans', Arial, sans-serif; color: var(--ink);
+    background: var(--bianco); border: 2px solid var(--line); border-radius: 12px; padding: 14px 16px;
+    cursor: pointer; min-height: 52px;
+  }
+  .opt:hover:not(:disabled) { border-color: var(--ink); }
+  .opt.right { background: #E6F4EC; border-color: var(--verde); color: var(--verde-dk); }
+  .opt.wrong { background: #FBE9EC; border-color: var(--rosso); color: var(--rosso-dk); text-decoration: line-through; }
+  .opt:disabled { cursor: default; }
+  .fb { margin-top: 10px; font-size: 16px; font-weight: 600; min-height: 0; }
+  .fb.ok { color: var(--verde-dk); } .fb.no { color: var(--rosso-dk); }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px);
+    background: var(--ink); color: var(--bianco); padding: 12px 20px; border-radius: 999px;
+    font-weight: 700; opacity: 0; transition: .3s ease; pointer-events: none; z-index: 9;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  footer { text-align: center; color: #6A6D72; font-size: 13px; padding: 24px 20px 40px; }
+  .stamp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Brighter travel look + word wall · © 2026 Assunta Scotto */
+  body { background: #FFF6DB; }
+  header { background: #00873F; }
+  .trip { height: 48px; background: #FFFDF7 url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iNDgiIHZpZXdCb3g9IjAgMCAyMDAgNDgiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDcgNykgc2NhbGUoMC4yODMzMzMzMzMzMzMzMzMzKSI+PHBhdGggZD0iTTQ2IDM0IFYyMiBINzQgVjM0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRDFCMzMiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHJlY3QgeD0iMjAiIHk9IjM0IiB3aWR0aD0iODAiIGhlaWdodD0iNjQiIHJ4PSIxMiIgZmlsbD0iI0ZGOEMyQSIgc3Ryb2tlPSIjMUQxQjMzIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI0NCIgeTE9IjM4IiB4Mj0iNDQiIHkyPSI5NCIgc3Ryb2tlPSIjMUQxQjMzIiBzdHJva2Utd2lkdGg9IjMiLz48bGluZSB4MT0iNzYiIHkxPSIzOCIgeDI9Ijc2IiB5Mj0iOTQiIHN0cm9rZT0iIzFEMUIzMyIgc3Ryb2tlLXdpZHRoPSIzIi8+PGNpcmNsZSBjeD0iMzQiIGN5PSIxMDQiIHI9IjYiIGZpbGw9IiMxRDFCMzMiLz48Y2lyY2xlIGN4PSI4NiIgY3k9IjEwNCIgcj0iNiIgZmlsbD0iIzFEMUIzMyIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1NyA3KSBzY2FsZSgwLjI4MzMzMzMzMzMzMzMzMzMpIj48cmVjdCB4PSIyMCIgeT0iNDAiIHdpZHRoPSI4OCIgaGVpZ2h0PSI0NiIgcng9IjE0IiBmaWxsPSIjRTYzOTQ2IiBzdHJva2U9IiMxRDFCMzMiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHJlY3QgeD0iMzQiIHk9IjUwIiB3aWR0aD0iMjAiIGhlaWdodD0iMTQiIHJ4PSIzIiBmaWxsPSIjQkZFM0ZGIi8+PHJlY3QgeD0iNjIiIHk9IjUwIiB3aWR0aD0iMjAiIGhlaWdodD0iMTQiIHJ4PSIzIiBmaWxsPSIjQkZFM0ZGIi8+PHBhdGggZD0iTTQgNTAgSDE0IE0wIDY0IEgxNCBNNiA3OCBIMTQiIHN0cm9rZT0iIzFEMUIzMyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI0MCIgY3k9IjkyIiByPSI3IiBmaWxsPSIjMUQxQjMzIi8+PGNpcmNsZSBjeD0iODgiIGN5PSI5MiIgcj0iNyIgZmlsbD0iIzFEMUIzMyIvPjxwYXRoIGQ9Ik04IDEwNCBIMTE2IiBzdHJva2U9IiM5QUEzQUQiIHN0cm9rZS13aWR0aD0iNSIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMDcgNykgc2NhbGUoMC4yODMzMzMzMzMzMzMzMzMzKSI+PHBhdGggZD0iTTMwIDQ4IEg3NCBWNjYgSDMwIFoiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iIzFEMUIzMyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cmVjdCB4PSI1NiIgeT0iMzAiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxOCIgZmlsbD0iI0U2Mzk0NiIgc3Ryb2tlPSIjMUQxQjMzIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMiA2NiBIMTA4IEw5NiA4OCBIMjQgWiIgZmlsbD0iIzFFODhFNSIgc3Ryb2tlPSIjMUQxQjMzIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik02IDEwMCBxMTAgLTggMjAgMCB0MjAgMCB0MjAgMCB0MjAgMCB0MjAgMCB0MjAgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMUU4OEU1IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjQyIiBjeT0iNTciIHI9IjQiIGZpbGw9IiMxRDFCMzMiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTU3IDcpIHNjYWxlKDAuMjgzMzMzMzMzMzMzMzMzMykiPjxwYXRoIGQ9Ik0xMiAyOCBMNDQgMTggTDc2IDI4IEwxMDggMTggVjkyIEw3NiAxMDIgTDQ0IDkyIEwxMiAxMDIgWiIgZmlsbD0iI0JGRTNGRiIgc3Ryb2tlPSIjMUQxQjMzIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik00NCAxOCBWOTIgTTc2IDI4IFYxMDIiIHN0cm9rZT0iIzFEMUIzMyIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTIyIDcwIEM0MCA1MCA2MCA4MCA5MiA0NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDBBNjUxIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1kYXNoYXJyYXk9IjYgNiIvPjxwYXRoIGQ9Ik05MCAyMCBjLTEwIDAgLTE2IDggLTE2IDE2IGMwIDEyIDE2IDI2IDE2IDI2IHMxNiAtMTQgMTYgLTI2IGMwIC04IC02IC0xNiAtMTYgLTE2eiIgZmlsbD0iI0U2Mzk0NiIgc3Ryb2tlPSIjMUQxQjMzIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjkwIiBjeT0iMzYiIHI9IjUiIGZpbGw9IiNGRkZGRkYiLz48L2c+PC9zdmc+") repeat-x center; border-bottom: 4px dashed #E4002B; }
+  .trip.bottom { border-bottom: 0; border-top: 4px dashed #009246; margin-top: 24px; }
+  .tab[aria-selected="true"] { background: #E4002B; border-color: #E4002B; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+  .chip {
+    font: 700 15px 'Fredoka', 'DM Sans', Arial, sans-serif; border: 2px solid var(--ink); background: #fff;
+    color: var(--ink); border-radius: 999px; padding: 8px 14px; cursor: pointer; min-height: 44px;
+  }
+  .chip[aria-pressed="true"] { background: var(--ink); color: #FFFDF7; }
+  .chip:focus-visible { outline: 3px solid #FFC93C; outline-offset: 3px; }
+  .poster { background: #FFC93C url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iNDgiIHZpZXdCb3g9IjAgMCAyMDAgNDgiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDcgNykgc2NhbGUoMC4yODMzMzMzMzMzMzMzMzMzKSI+PHBhdGggZD0iTTQ2IDM0IFYyMiBINzQgVjM0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRDFCMzMiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHJlY3QgeD0iMjAiIHk9IjM0IiB3aWR0aD0iODAiIGhlaWdodD0iNjQiIHJ4PSIxMiIgZmlsbD0iI0ZGOEMyQSIgc3Ryb2tlPSIjMUQxQjMzIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI0NCIgeTE9IjM4IiB4Mj0iNDQiIHkyPSI5NCIgc3Ryb2tlPSIjMUQxQjMzIiBzdHJva2Utd2lkdGg9IjMiLz48bGluZSB4MT0iNzYiIHkxPSIzOCIgeDI9Ijc2IiB5Mj0iOTQiIHN0cm9rZT0iIzFEMUIzMyIgc3Ryb2tlLXdpZHRoPSIzIi8+PGNpcmNsZSBjeD0iMzQiIGN5PSIxMDQiIHI9IjYiIGZpbGw9IiMxRDFCMzMiLz48Y2lyY2xlIGN4PSI4NiIgY3k9IjEwNCIgcj0iNiIgZmlsbD0iIzFEMUIzMyIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1NyA3KSBzY2FsZSgwLjI4MzMzMzMzMzMzMzMzMzMpIj48cmVjdCB4PSIyMCIgeT0iNDAiIHdpZHRoPSI4OCIgaGVpZ2h0PSI0NiIgcng9IjE0IiBmaWxsPSIjRTYzOTQ2IiBzdHJva2U9IiMxRDFCMzMiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHJlY3QgeD0iMzQiIHk9IjUwIiB3aWR0aD0iMjAiIGhlaWdodD0iMTQiIHJ4PSIzIiBmaWxsPSIjQkZFM0ZGIi8+PHJlY3QgeD0iNjIiIHk9IjUwIiB3aWR0aD0iMjAiIGhlaWdodD0iMTQiIHJ4PSIzIiBmaWxsPSIjQkZFM0ZGIi8+PHBhdGggZD0iTTQgNTAgSDE0IE0wIDY0IEgxNCBNNiA3OCBIMTQiIHN0cm9rZT0iIzFEMUIzMyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI0MCIgY3k9IjkyIiByPSI3IiBmaWxsPSIjMUQxQjMzIi8+PGNpcmNsZSBjeD0iODgiIGN5PSI5MiIgcj0iNyIgZmlsbD0iIzFEMUIzMyIvPjxwYXRoIGQ9Ik04IDEwNCBIMTE2IiBzdHJva2U9IiM5QUEzQUQiIHN0cm9rZS13aWR0aD0iNSIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMDcgNykgc2NhbGUoMC4yODMzMzMzMzMzMzMzMzMzKSI+PHBhdGggZD0iTTMwIDQ4IEg3NCBWNjYgSDMwIFoiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iIzFEMUIzMyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cmVjdCB4PSI1NiIgeT0iMzAiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxOCIgZmlsbD0iI0U2Mzk0NiIgc3Ryb2tlPSIjMUQxQjMzIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMiA2NiBIMTA4IEw5NiA4OCBIMjQgWiIgZmlsbD0iIzFFODhFNSIgc3Ryb2tlPSIjMUQxQjMzIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik02IDEwMCBxMTAgLTggMjAgMCB0MjAgMCB0MjAgMCB0MjAgMCB0MjAgMCB0MjAgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMUU4OEU1IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjQyIiBjeT0iNTciIHI9IjQiIGZpbGw9IiMxRDFCMzMiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTU3IDcpIHNjYWxlKDAuMjgzMzMzMzMzMzMzMzMzMykiPjxwYXRoIGQ9Ik0xMiAyOCBMNDQgMTggTDc2IDI4IEwxMDggMTggVjkyIEw3NiAxMDIgTDQ0IDkyIEwxMiAxMDIgWiIgZmlsbD0iI0JGRTNGRiIgc3Ryb2tlPSIjMUQxQjMzIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik00NCAxOCBWOTIgTTc2IDI4IFYxMDIiIHN0cm9rZT0iIzFEMUIzMyIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTIyIDcwIEM0MCA1MCA2MCA4MCA5MiA0NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDBBNjUxIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1kYXNoYXJyYXk9IjYgNiIvPjxwYXRoIGQ9Ik05MCAyMCBjLTEwIDAgLTE2IDggLTE2IDE2IGMwIDEyIDE2IDI2IDE2IDI2IHMxNiAtMTQgMTYgLTI2IGMwIC04IC02IC0xNiAtMTYgLTE2eiIgZmlsbD0iI0U2Mzk0NiIgc3Ryb2tlPSIjMUQxQjMzIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjkwIiBjeT0iMzYiIHI9IjUiIGZpbGw9IiNGRkZGRkYiLz48L2c+PC9zdmc+") repeat; background-size: 125px 30px; background-position: 0 0; padding: 30px; border-radius: 26px; box-shadow: 0 8px 0 rgba(29,27,51,.18); }
+  .poster-in { background: #FFFDF7; border-radius: 16px; padding: 16px; border: 4px dashed #009246; }
+  .wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .tile {
+    border-radius: 18px; padding: 12px 10px 14px; text-align: center;
+    display: flex; flex-direction: column; align-items: center; box-shadow: 0 5px 0 rgba(29,27,51,.18);
+  }
+  .tile[hidden] { display: none; }
+  .tile svg { width: 88px; height: 88px; background: #fff; border-radius: 16px; padding: 5px; }
+  .tile .w { font: 700 18px/1.15 'Fredoka', 'DM Sans', Arial, sans-serif; margin: 8px 0 4px; color: inherit; }
+  .tile .gl { font-size: 14px; line-height: 1.3; margin: 0; color: inherit; }
+  .tg { background: #007A3D; color: #fff; } .tr { background: #C8102E; color: #fff; }
+  .tb { background: #1565C0; color: #fff; } .ty { background: #FFC93C; color: #1D1B33; }
+  .to { background: #FF9F43; color: #1D1B33; } .tp { background: #FF8FB1; color: #1D1B33; }
+  @media (max-width: 420px) { .wall { grid-template-columns: 1fr 1fr; } .tile svg { width: 76px; height: 76px; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body data-made-by="Assunta Scotto" data-created="2026-12-11">
+<div class="flag" aria-hidden="true"><i></i><i></i><i></i></div>
+<header>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="back" href="../../">← Back to Boh</a>
+      <div class="bal" aria-live="polite">Boh Cashi: <b id="bal">0</b> BC</div>
+    </div>
+    <span class="pill">Bonus · Italiano 4H / AP</span>
+    <h1>Viaggiare in Italia</h1>
+    <p>Cortesia, consigli e imprevisti. Explore the word wall and the lessons, then earn up to 50 BC in Pratica.</p>
+    <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+    <div class="ptext" id="ptext">0 / 10 done · 0 BC earned here</div>
+  </div>
+</header>
+<div class="trip" aria-hidden="true"></div>
+
+<nav class="tabs" role="tablist" aria-label="Sections">
+  <button class="tab" role="tab" aria-selected="true" data-p="lessico">1 · Parole (36)</button>
+  <button class="tab" role="tab" aria-selected="false" data-p="registro">2 · Lei o tu</button>
+  <button class="tab" role="tab" aria-selected="false" data-p="condizionale">3 · Condizionale</button>
+  <button class="tab" role="tab" aria-selected="false" data-p="congiuntivo">4 · Congiuntivo</button>
+  <button class="tab" role="tab" aria-selected="false" data-p="pratica">5 · Pratica (50 BC)</button>
+</nav>
+
+<main class="wrap">
+  <section class="panel on" id="lessico" role="tabpanel">
+    <h2>Parete delle parole</h2>
+    <p class="sub">36 words, phrases and expressions for travelling in Italy. Tap a group to filter.</p>
+    <div class="chips" role="group" aria-label="Filter words"><button class="chip" type="button" data-c="all" aria-pressed="true">Tutte</button><button class="chip" type="button" data-c="stazione" aria-pressed="false">In viaggio</button><button class="chip" type="button" data-c="citta" aria-pressed="false">In città</button><button class="chip" type="button" data-c="albergo" aria-pressed="false">In albergo</button><button class="chip" type="button" data-c="tavola" aria-pressed="false">A tavola</button><button class="chip" type="button" data-c="frasi" aria-pressed="false">Frasi utili</button><button class="chip" type="button" data-c="espressioni" aria-pressed="false">Espressioni</button></div>
+    <div class="poster"><div class="poster-in">
+      <div class="wall" id="wall">
+<div class="tile tg" data-cat="stazione"><svg viewBox="0 0 120 120" role="img" aria-label="il binario" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="96" width="100" height="12" rx="3" fill="#9AA3AD" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><rect x="56" y="62" width="8" height="34" fill="#9AA3AD"/><rect x="28" y="16" width="64" height="48" rx="10" fill="#1E88E5" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><text x="60" y="54" font-size="36" font-family="Fredoka, Arial, sans-serif" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text></svg><p class="w">il binario</p><p class="gl">dove parte il treno</p></div>
+<div class="tile tr" data-cat="stazione"><svg viewBox="0 0 120 120" role="img" aria-label="il biglietto" xmlns="http://www.w3.org/2000/svg"><rect x="12" y="34" width="96" height="52" rx="8" fill="#FFC93C" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><line x1="80" y1="38" x2="80" y2="82" stroke="#1D1B33" stroke-width="3" stroke-dasharray="5 5"/><text x="46" y="58" font-size="14" font-family="Fredoka, Arial, sans-serif" font-weight="700" fill="#1D1B33" text-anchor="middle">ROMA</text><text x="46" y="76" font-size="12" font-family="Fredoka, Arial, sans-serif" font-weight="700" fill="#1D1B33" text-anchor="middle">→ NAPOLI</text><circle cx="94" cy="60" r="6" fill="#E63946"/></svg><p class="w">il biglietto</p><p class="gl">lo compri prima di partire</p></div>
+<div class="tile tb" data-cat="stazione"><svg viewBox="0 0 120 120" role="img" aria-label="convalidare" xmlns="http://www.w3.org/2000/svg"><rect x="34" y="30" width="56" height="78" rx="10" fill="#00A651" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><rect x="46" y="48" width="32" height="7" rx="2" fill="#1D1B33"/><rect x="51" y="8" width="22" height="44" rx="3" fill="#FFC93C" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="62" cy="80" r="9" fill="#FFFFFF" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M57 80 l4 4 l7 -8" fill="none" stroke="#00A651" stroke-width="4" stroke-linecap="round"/></svg><p class="w">convalidare</p><p class="gl">timbrare il biglietto</p></div>
+<div class="tile ty" data-cat="stazione"><svg viewBox="0 0 120 120" role="img" aria-label="la biglietteria" xmlns="http://www.w3.org/2000/svg"><path d="M14 40 L60 14 L106 40 Z" fill="#E63946" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><rect x="20" y="40" width="80" height="64" fill="#FFFFFF" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><rect x="32" y="52" width="56" height="30" rx="4" fill="#BFE3FF" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><rect x="30" y="90" width="60" height="8" rx="2" fill="#9AA3AD"/><text x="60" y="36" font-size="11" font-family="Fredoka, Arial, sans-serif" font-weight="700" fill="#FFFFFF" text-anchor="middle">BIGLIETTI</text></svg><p class="w">la biglietteria</p><p class="gl">dove compri i biglietti</p></div>
+<div class="tile to" data-cat="stazione"><svg viewBox="0 0 120 120" role="img" aria-label="la coincidenza" xmlns="http://www.w3.org/2000/svg"><circle cx="30" cy="60" r="10" fill="#1D1B33"/><path d="M30 60 C60 60 64 30 94 30" fill="none" stroke="#00A651" stroke-width="8" stroke-linecap="round"/><path d="M30 60 C60 60 64 90 94 90" fill="none" stroke="#E63946" stroke-width="8" stroke-linecap="round"/><path d="M86 20 L102 30 L86 40 Z" fill="#00A651"/><path d="M86 80 L102 90 L86 100 Z" fill="#E63946"/></svg><p class="w">la coincidenza</p><p class="gl">il treno successivo</p></div>
+<div class="tile tp" data-cat="stazione"><svg viewBox="0 0 120 120" role="img" aria-label="in ritardo" xmlns="http://www.w3.org/2000/svg"><circle cx="54" cy="62" r="40" fill="#FFFFFF" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M54 62 L54 36 M54 62 L72 72" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="54" cy="62" r="4" fill="#1D1B33"/><circle cx="92" cy="28" r="22" fill="#E63946" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><text x="92" y="35" font-size="18" font-family="Fredoka, Arial, sans-serif" font-weight="700" fill="#FFFFFF" text-anchor="middle">+20</text></svg><p class="w">in ritardo</p><p class="gl">arriva più tardi</p></div>
+<div class="tile tg" data-cat="stazione"><svg viewBox="0 0 120 120" role="img" aria-label="lo sciopero" xmlns="http://www.w3.org/2000/svg"><rect x="56" y="62" width="8" height="48" fill="#6B3E26"/><rect x="12" y="20" width="96" height="48" rx="6" fill="#E63946" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><text x="60" y="50" font-size="16" font-family="Fredoka, Arial, sans-serif" font-weight="700" fill="#FFFFFF" text-anchor="middle">SCIOPERO</text></svg><p class="w">lo sciopero</p><p class="gl">i treni non partono</p></div>
+<div class="tile tr" data-cat="stazione"><svg viewBox="0 0 120 120" role="img" aria-label="la valigia" xmlns="http://www.w3.org/2000/svg"><path d="M46 34 V22 H74 V34" fill="none" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><rect x="20" y="34" width="80" height="64" rx="12" fill="#FF8C2A" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><line x1="44" y1="38" x2="44" y2="94" stroke="#1D1B33" stroke-width="3"/><line x1="76" y1="38" x2="76" y2="94" stroke="#1D1B33" stroke-width="3"/><circle cx="34" cy="104" r="6" fill="#1D1B33"/><circle cx="86" cy="104" r="6" fill="#1D1B33"/></svg><p class="w">la valigia</p><p class="gl">ci metti i vestiti</p></div>
+<div class="tile tb" data-cat="stazione"><svg viewBox="0 0 120 120" role="img" aria-label="andata e ritorno" xmlns="http://www.w3.org/2000/svg"><path d="M16 42 H92" stroke="#00A651" stroke-width="10" stroke-linecap="round"/><path d="M84 28 L104 42 L84 56 Z" fill="#00A651"/><path d="M104 80 H28" stroke="#E63946" stroke-width="10" stroke-linecap="round"/><path d="M36 66 L16 80 L36 94 Z" fill="#E63946"/></svg><p class="w">andata e ritorno</p><p class="gl">vai e torni</p></div>
+<div class="tile ty" data-cat="stazione"><svg viewBox="0 0 120 120" role="img" aria-label="il traghetto" xmlns="http://www.w3.org/2000/svg"><path d="M30 48 H74 V66 H30 Z" fill="#FFFFFF" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><rect x="56" y="30" width="12" height="18" fill="#E63946" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M12 66 H108 L96 88 H24 Z" fill="#1E88E5" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 100 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="#1E88E5" stroke-width="5" stroke-linecap="round"/><circle cx="42" cy="57" r="4" fill="#1D1B33"/></svg><p class="w">il traghetto</p><p class="gl">la nave per le isole</p></div>
+<div class="tile to" data-cat="stazione"><svg viewBox="0 0 120 120" role="img" aria-label="la fermata" xmlns="http://www.w3.org/2000/svg"><rect x="56" y="40" width="8" height="70" fill="#9AA3AD"/><rect x="24" y="12" width="72" height="40" rx="8" fill="#FFC93C" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><text x="60" y="40" font-size="20" font-family="Fredoka, Arial, sans-serif" font-weight="700" fill="#1D1B33" text-anchor="middle">BUS</text><rect x="40" y="100" width="40" height="8" rx="3" fill="#1D1B33"/></svg><p class="w">la fermata</p><p class="gl">dove aspetti l’autobus</p></div>
+<div class="tile tp" data-cat="stazione"><svg viewBox="0 0 120 120" role="img" aria-label="la mappa" xmlns="http://www.w3.org/2000/svg"><path d="M12 28 L44 18 L76 28 L108 18 V92 L76 102 L44 92 L12 102 Z" fill="#BFE3FF" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M44 18 V92 M76 28 V102" stroke="#1D1B33" stroke-width="3"/><path d="M22 70 C40 50 60 80 92 46" fill="none" stroke="#00A651" stroke-width="4" stroke-dasharray="6 6"/><path d="M90 20 c-10 0 -16 8 -16 16 c0 12 16 26 16 26 s16 -14 16 -26 c0 -8 -6 -16 -16 -16z" fill="#E63946" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="90" cy="36" r="5" fill="#FFFFFF"/></svg><p class="w">la mappa</p><p class="gl">per non perderti</p></div>
+<div class="tile tg" data-cat="citta"><svg viewBox="0 0 120 120" role="img" aria-label="la ZTL" xmlns="http://www.w3.org/2000/svg"><rect x="56" y="80" width="8" height="32" fill="#9AA3AD"/><circle cx="60" cy="50" r="40" fill="#FFFFFF" stroke="#E63946" stroke-width="12"/><text x="60" y="60" font-size="26" font-family="Fredoka, Arial, sans-serif" font-weight="700" fill="#1D1B33" text-anchor="middle">ZTL</text></svg><p class="w">la ZTL</p><p class="gl">zona a traffico limitato</p></div>
+<div class="tile tr" data-cat="citta"><svg viewBox="0 0 120 120" role="img" aria-label="il centro storico" xmlns="http://www.w3.org/2000/svg"><rect x="44" y="12" width="26" height="92" fill="#FF8C2A" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M50 30 a7 7 0 0 1 14 0 v10 h-14z" fill="#1D1B33"/><rect x="12" y="56" width="34" height="48" fill="#E9B872" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><rect x="70" y="48" width="38" height="56" fill="#E9B872" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M20 104 v-16 a8 8 0 0 1 16 0 v16" fill="#1D1B33"/><path d="M80 104 v-18 a9 9 0 0 1 18 0 v18" fill="#1D1B33"/><path d="M40 12 L57 0 L74 12 Z" fill="#E63946"/></svg><p class="w">il centro storico</p><p class="gl">la parte antica della città</p></div>
+<div class="tile tb" data-cat="citta"><svg viewBox="0 0 120 120" role="img" aria-label="la piazza" xmlns="http://www.w3.org/2000/svg"><path d="M6 104 H114" stroke="#9AA3AD" stroke-width="8" stroke-linecap="round"/><path d="M24 96 h72 l-8 -22 h-56 z" fill="#FFFFFF" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><rect x="54" y="44" width="12" height="30" fill="#FFFFFF" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M60 44 C40 20 30 40 30 68 M60 44 C80 20 90 40 90 68 M60 44 V14" fill="none" stroke="#1E88E5" stroke-width="5" stroke-linecap="round"/></svg><p class="w">la piazza</p><p class="gl">il cuore del paese</p></div>
+<div class="tile ty" data-cat="albergo"><svg viewBox="0 0 120 120" role="img" aria-label="l’albergo" xmlns="http://www.w3.org/2000/svg"><rect x="22" y="20" width="76" height="88" fill="#1E88E5" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><g fill="#FFC93C"><rect x="32" y="32" width="14" height="14"/><rect x="53" y="32" width="14" height="14"/><rect x="74" y="32" width="14" height="14"/><rect x="32" y="56" width="14" height="14"/><rect x="74" y="56" width="14" height="14"/></g><rect x="50" y="80" width="20" height="28" fill="#FFFFFF" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="60" cy="63" r="11" fill="#E63946" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><text x="60" y="69" font-size="15" font-family="Fredoka, Arial, sans-serif" font-weight="700" fill="#FFFFFF" text-anchor="middle">H</text></svg><p class="w">l’albergo</p><p class="gl">l’hotel</p></div>
+<div class="tile to" data-cat="albergo"><svg viewBox="0 0 120 120" role="img" aria-label="la chiave" xmlns="http://www.w3.org/2000/svg"><circle cx="38" cy="56" r="22" fill="#FFC93C" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="38" cy="56" r="8" fill="#FFFFFF" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M60 56 H106 M90 56 V72 M100 56 V68" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M60 56 H106" stroke="#FFC93C" stroke-width="2"/><rect x="66" y="80" width="30" height="22" rx="5" fill="#E63946" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><text x="81" y="96" font-size="13" font-family="Fredoka, Arial, sans-serif" font-weight="700" fill="#FFFFFF" text-anchor="middle">12</text></svg><p class="w">la chiave</p><p class="gl">apre la camera</p></div>
+<div class="tile tp" data-cat="albergo"><svg viewBox="0 0 120 120" role="img" aria-label="la prenotazione" xmlns="http://www.w3.org/2000/svg"><rect x="16" y="22" width="88" height="82" rx="10" fill="#FFFFFF" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M16 32 a10 10 0 0 1 10 -10 h68 a10 10 0 0 1 10 10 v14 h-88z" fill="#E63946" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M38 14 v16 M82 14 v16" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M40 74 l14 14 l28 -30" fill="none" stroke="#00A651" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><p class="w">la prenotazione</p><p class="gl">riservare in anticipo</p></div>
+<div class="tile tg" data-cat="albergo"><svg viewBox="0 0 120 120" role="img" aria-label="la tassa di soggiorno" xmlns="http://www.w3.org/2000/svg"><path d="M42 16 a26 26 0 1 0 26 34 a20 20 0 1 1 -26 -34z" fill="#FFC93C" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="78" cy="78" r="28" fill="#FF8C2A" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><text x="78" y="88" font-size="28" font-family="Fredoka, Arial, sans-serif" font-weight="700" fill="#1D1B33" text-anchor="middle">€</text></svg><p class="w">la tassa di soggiorno</p><p class="gl">si paga a notte</p></div>
+<div class="tile tr" data-cat="albergo"><svg viewBox="0 0 120 120" role="img" aria-label="l’agriturismo" xmlns="http://www.w3.org/2000/svg"><path d="M0 104 Q40 70 80 96 T120 90 V120 H0Z" fill="#00A651"/><rect x="24" y="52" width="50" height="40" fill="#E9B872" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M18 54 L49 28 L80 54 Z" fill="#E63946" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><rect x="42" y="68" width="14" height="24" fill="#6B3E26"/><circle cx="96" cy="50" r="16" fill="#00A651" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><rect x="93" y="64" width="6" height="24" fill="#6B3E26"/><circle cx="96" cy="16" r="9" fill="#FFC93C"/></svg><p class="w">l’agriturismo</p><p class="gl">dormire in campagna</p></div>
+<div class="tile tb" data-cat="tavola"><svg viewBox="0 0 120 120" role="img" aria-label="il coperto" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="72" rx="46" ry="26" fill="#FFFFFF" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="60" cy="68" rx="28" ry="13" fill="#E9B872" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 64 l6 6 M60 62 l6 6 M70 64 l5 5" stroke="#6B3E26" stroke-width="3" stroke-linecap="round"/><path d="M16 20 V44 M10 20 V34 a6 6 0 0 0 12 0 V20 M104 20 c10 8 10 22 0 26 V20" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/></svg><p class="w">il coperto</p><p class="gl">pane e servizio al tavolo</p></div>
+<div class="tile ty" data-cat="tavola"><svg viewBox="0 0 120 120" role="img" aria-label="il conto" xmlns="http://www.w3.org/2000/svg"><path d="M26 10 H94 V108 l-8 -6 l-9 6 l-8 -6 l-9 6 l-8 -6 l-9 6 l-8 -6 l-9 6 Z" fill="#FFFFFF" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M38 30 H82 M38 46 H82 M38 62 H70" stroke="#9AA3AD" stroke-width="5" stroke-linecap="round"/><text x="60" y="92" font-size="20" font-family="Fredoka, Arial, sans-serif" font-weight="700" fill="#E63946" text-anchor="middle">€ 24</text></svg><p class="w">il conto</p><p class="gl">quanto devi pagare</p></div>
+<div class="tile to" data-cat="tavola"><svg viewBox="0 0 120 120" role="img" aria-label="la mancia" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="88" rx="48" ry="14" fill="#FFFFFF" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><g stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="#FFC93C"><ellipse cx="60" cy="78" rx="22" ry="7"/><ellipse cx="60" cy="68" rx="22" ry="7"/><ellipse cx="60" cy="58" rx="22" ry="7"/></g><circle cx="92" cy="32" r="18" fill="#FFC93C" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><text x="92" y="40" font-size="20" font-family="Fredoka, Arial, sans-serif" font-weight="700" fill="#1D1B33" text-anchor="middle">€</text></svg><p class="w">la mancia</p><p class="gl">non è obbligatoria</p></div>
+<div class="tile tp" data-cat="tavola"><svg viewBox="0 0 120 120" role="img" aria-label="il caffè al banco" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="96" width="112" height="12" rx="3" fill="#6B3E26"/><ellipse cx="56" cy="92" rx="34" ry="7" fill="#FFFFFF" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M34 52 H78 V72 a22 18 0 0 1 -44 0 Z" fill="#FFFFFF" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="56" cy="54" rx="20" ry="4" fill="#6B3E26"/><path d="M78 58 a10 10 0 0 1 0 18" fill="none" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 40 c-6 -8 6 -12 0 -22 M64 40 c-6 -8 6 -12 0 -22" fill="none" stroke="#9AA3AD" stroke-width="4" stroke-linecap="round"/></svg><p class="w">il caffè al banco</p><p class="gl">in piedi, al bar</p></div>
+<div class="tile tg" data-cat="frasi"><svg viewBox="0 0 120 120" role="img" aria-label="Mi scusi, dov’è…?" xmlns="http://www.w3.org/2000/svg"><path d="M14 20 H106 V82 H52 L30 104 V82 H14 Z" fill="#1E88E5" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><text x="60" y="70" font-size="50" font-family="Fredoka, Arial, sans-serif" font-weight="700" fill="#FFFFFF" text-anchor="middle">?</text></svg><p class="w">Mi scusi, dov’è…?</p><p class="gl">chiedere la strada (Lei)</p></div>
+<div class="tile tr" data-cat="frasi"><svg viewBox="0 0 120 120" role="img" aria-label="Quanto costa?" xmlns="http://www.w3.org/2000/svg"><path d="M20 50 L56 14 H104 V62 L68 98 Z" fill="#FFC93C" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="88" cy="30" r="7" fill="#FFFFFF" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><text x="62" y="70" font-size="30" font-family="Fredoka, Arial, sans-serif" font-weight="700" fill="#1D1B33" text-anchor="middle">€</text><path d="M95 23 C106 8 116 14 112 24" fill="none" stroke="#1D1B33" stroke-width="3"/></svg><p class="w">Quanto costa?</p><p class="gl">chiedere il prezzo</p></div>
+<div class="tile tb" data-cat="frasi"><svg viewBox="0 0 120 120" role="img" aria-label="Vorrei prenotare…" xmlns="http://www.w3.org/2000/svg"><path d="M30 20 c-10 4 -16 14 -12 28 c8 28 28 48 54 56 c14 4 24 -2 28 -12 l-16 -14 l-14 8 c-12 -6 -22 -16 -28 -28 l8 -14 z" fill="#E63946" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M74 14 a30 30 0 0 1 32 32 M74 28 a16 16 0 0 1 18 18" fill="none" stroke="#00A651" stroke-width="5" stroke-linecap="round"/></svg><p class="w">Vorrei prenotare…</p><p class="gl">una richiesta cortese</p></div>
+<div class="tile ty" data-cat="frasi"><svg viewBox="0 0 120 120" role="img" aria-label="A che ora parte…?" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="22" width="104" height="66" rx="10" fill="#1D1B33"/><text x="60" y="60" font-size="30" font-family="Fredoka, Arial, sans-serif" font-weight="700" fill="#FFC93C" text-anchor="middle">10:45</text><text x="60" y="80" font-size="12" font-family="Fredoka, Arial, sans-serif" font-weight="700" fill="#FFFFFF" text-anchor="middle">BINARIO 4</text><rect x="30" y="88" width="6" height="22" fill="#9AA3AD"/><rect x="84" y="88" width="6" height="22" fill="#9AA3AD"/></svg><p class="w">A che ora parte…?</p><p class="gl">chiedere l’orario</p></div>
+<div class="tile to" data-cat="frasi"><svg viewBox="0 0 120 120" role="img" aria-label="Posso pagare con la carta?" xmlns="http://www.w3.org/2000/svg"><rect x="12" y="28" width="96" height="62" rx="10" fill="#1E88E5" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><rect x="12" y="40" width="96" height="12" fill="#1D1B33"/><rect x="24" y="62" width="20" height="16" rx="3" fill="#FFC93C" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M56 72 H94" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/></svg><p class="w">Posso pagare con la carta?</p><p class="gl">carta o contanti?</p></div>
+<div class="tile tp" data-cat="espressioni"><svg viewBox="0 0 120 120" role="img" aria-label="In bocca al lupo!" xmlns="http://www.w3.org/2000/svg"><path d="M24 22 L42 46 L78 46 L96 22 L96 60 L60 102 L24 60 Z" fill="#9AA3AD" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M42 66 L60 84 L78 66 Z" fill="#FFFFFF"/><circle cx="46" cy="58" r="5" fill="#1D1B33"/><circle cx="74" cy="58" r="5" fill="#1D1B33"/><path d="M54 80 h12 l-6 8 z" fill="#1D1B33"/></svg><p class="w">In bocca al lupo!</p><p class="gl">buona fortuna! Si risponde «Crepi!»</p></div>
+<div class="tile tg" data-cat="espressioni"><svg viewBox="0 0 120 120" role="img" aria-label="fare il ponte" xmlns="http://www.w3.org/2000/svg"><path d="M4 98 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="#1E88E5" stroke-width="5" stroke-linecap="round"/><path d="M8 54 H112" stroke="#1D1B33" stroke-width="8" stroke-linecap="round"/><path d="M18 92 V60 a42 42 0 0 1 84 0 V92" fill="none" stroke="#FF8C2A" stroke-width="10"/><rect x="40" y="12" width="40" height="30" rx="5" fill="#FFFFFF" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M40 20 h40" stroke="#E63946" stroke-width="8"/></svg><p class="w">fare il ponte</p><p class="gl">giorno libero tra festa e weekend</p></div>
+<div class="tile tr" data-cat="espressioni"><svg viewBox="0 0 120 120" role="img" aria-label="essere al verde" xmlns="http://www.w3.org/2000/svg"><path d="M14 40 H96 a10 10 0 0 1 10 10 V96 a10 10 0 0 1 -10 10 H24 a10 10 0 0 1 -10 -10 Z" fill="#00A651" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M14 40 L80 18 L86 40" fill="#00A651" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><rect x="74" y="58" width="32" height="24" rx="6" fill="#FFFFFF" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><text x="56" y="84" font-size="22" font-family="Fredoka, Arial, sans-serif" font-weight="700" fill="#FFFFFF" text-anchor="middle">0 €</text></svg><p class="w">essere al verde</p><p class="gl">non avere più soldi</p></div>
+<div class="tile tb" data-cat="espressioni"><svg viewBox="0 0 120 120" role="img" aria-label="prendere il treno al volo" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="40" width="88" height="46" rx="14" fill="#E63946" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><rect x="34" y="50" width="20" height="14" rx="3" fill="#BFE3FF"/><rect x="62" y="50" width="20" height="14" rx="3" fill="#BFE3FF"/><path d="M4 50 H14 M0 64 H14 M6 78 H14" stroke="#1D1B33" stroke-width="4" stroke-linecap="round"/><circle cx="40" cy="92" r="7" fill="#1D1B33"/><circle cx="88" cy="92" r="7" fill="#1D1B33"/><path d="M8 104 H116" stroke="#9AA3AD" stroke-width="5"/></svg><p class="w">prendere il treno al volo</p><p class="gl">all’ultimo secondo</p></div>
+<div class="tile ty" data-cat="espressioni"><svg viewBox="0 0 120 120" role="img" aria-label="andare a gonfie vele" xmlns="http://www.w3.org/2000/svg"><path d="M58 12 V84" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M58 14 C92 26 100 56 92 78 H58 Z" fill="#FFFFFF" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M56 24 C34 40 30 62 36 78 H56 Z" fill="#E63946" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M18 86 H100 L90 100 H30 Z" fill="#FF8C2A" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M4 108 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="#1E88E5" stroke-width="5" stroke-linecap="round"/></svg><p class="w">andare a gonfie vele</p><p class="gl">va tutto benissimo</p></div>
+<div class="tile to" data-cat="espressioni"><svg viewBox="0 0 120 120" role="img" aria-label="Tutte le strade portano a Roma" xmlns="http://www.w3.org/2000/svg"><rect x="56" y="18" width="8" height="94" fill="#6B3E26"/><path d="M60 22 H100 L110 32 L100 42 H60 Z" fill="#00A651" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M60 48 H20 L10 58 L20 68 H60 Z" fill="#E63946" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M60 74 H96 L106 84 L96 94 H60 Z" fill="#1E88E5" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><text x="84" y="37" font-size="12" font-family="Fredoka, Arial, sans-serif" font-weight="700" fill="#FFFFFF" text-anchor="middle">ROMA</text><text x="36" y="63" font-size="12" font-family="Fredoka, Arial, sans-serif" font-weight="700" fill="#FFFFFF" text-anchor="middle">ROMA</text><text x="82" y="89" font-size="12" font-family="Fredoka, Arial, sans-serif" font-weight="700" fill="#FFFFFF" text-anchor="middle">ROMA</text></svg><p class="w">Tutte le strade portano a Roma</p><p class="gl">ci sono tanti modi</p></div>
+<div class="tile tp" data-cat="espressioni"><svg viewBox="0 0 120 120" role="img" aria-label="Chi va piano va sano e va lontano" xmlns="http://www.w3.org/2000/svg"><path d="M6 100 H114" stroke="#9AA3AD" stroke-width="6" stroke-linecap="round"/><path d="M14 96 H92 c10 0 14 -6 14 -14 V70 c0 -6 -8 -8 -10 -2 l-2 6 H20 Z" fill="#00A651" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="54" cy="58" r="30" fill="#FF8C2A" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M54 58 m0 -6 a6 6 0 1 1 -6 6 a12 12 0 1 1 12 12 a18 18 0 1 1 -18 -18" fill="none" stroke="#1D1B33" stroke-width="3"/><path d="M98 66 L94 46 M104 66 L106 46" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg><p class="w">Chi va piano va sano e va lontano</p><p class="gl">con calma si arriva</p></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="panel" id="registro" role="tabpanel">
+    <h2>Lei o tu?</h2>
+    <p class="sub">Pick one register and keep it for the whole conversation.</p>
+    <div class="grid">
+      <div class="card"><h3>Lei (formale)</h3><p>Hotel, biglietteria, ristorante, adulti che non conosci.</p><p class="ex">Scusi, mi saprebbe dire dov’è il binario 4?</p></div>
+      <div class="card"><h3>tu (informale)</h3><p>Coetanei, amici, famiglia, ostello.</p><p class="ex">Scusa, sai dov’è il binario 4?</p></div>
+    </div>
+    <p class="tip">Everything changes together: Scusi · Lei · Le · Suo  /  Scusa · tu · ti · tuo</p>
+  </section>
+
+  <section class="panel" id="condizionale" role="tabpanel">
+    <h2>Il condizionale di cortesia</h2>
+    <p class="sub">Ask, don’t order.</p>
+    <table>
+      <tr><th>Formula</th><th>Esempio</th></tr>
+      <tr><td>Vorrei + nome / infinito</td><td>Vorrei un biglietto di andata e ritorno per Bologna.</td></tr>
+      <tr><td>(Mi) potrebbe + infinito</td><td>Mi potrebbe cambiare la camera, per favore?</td></tr>
+      <tr><td>Le dispiacerebbe + infinito</td><td>Le dispiacerebbe chiudere il finestrino?</td></tr>
+      <tr><td>Sarebbe possibile + infinito</td><td>Sarebbe possibile fare il check-in prima?</td></tr>
+      <tr><td>Avrebbe…?</td><td>Avrebbe una camera con vista sul mare?</td></tr>
+    </table>
+  </section>
+
+  <section class="panel" id="congiuntivo" role="tabpanel">
+    <h2>Il congiuntivo per consigliare</h2>
+    <p class="sub">Three patterns. The third one is the trap.</p>
+    <div class="grid">
+      <div class="card"><h3>Soggetto preciso → che + congiuntivo</h3><p>È meglio che tu prenda il regionale delle 8.</p><p class="ex">Conviene che prenotiate in anticipo.</p></div>
+      <div class="card"><h3>consigliare di + infinito</h3><p>Ti consiglio di visitare Matera fuori stagione.</p><p class="ex">Le consiglio di arrivare presto.</p></div>
+      <div class="card"><h3>Nessun soggetto → infinito</h3><p>È meglio prenotare.</p><p class="ex">Bisogna convalidare il biglietto.</p></div>
+    </div>
+    <p class="tip">“È meglio che prenoti” works for io, tu, lui and lei. If it isn’t clear, add the subject.</p>
+  </section>
+
+  <section class="panel" id="pratica" role="tabpanel">
+    <h2>Pratica</h2>
+    <p class="sub">First try: 5 BC. Right after a hint: 2 BC. Each question pays once.</p>
+    <div id="qs"></div>
+  </section>
+</main>
+
+<div class="trip bottom" aria-hidden="true"></div>
+<footer>
+  Boh. Italiano Seniors · Bonus “Viaggiare in Italia” · Created by Assunta Scotto, 2026
+  <span class="stamp">Boh. Created by Assunta Scotto, 2026.</span>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* Boh. Created by Assunta Scotto, 2026. Bonus: Viaggiare in Italia.
+   Boh Cashi rules (Italiano 4): add to localStorage "boh_bc_inbox_4" (old + n);
+   balance shown = bohItaliano4_v2.cashi + inbox; this page NEVER writes bohItaliano4_v2.
+   Paid items are remembered in "boh_bonus_viaggiare_4" so each pays once. */
+(function () {
+  var INBOX = 'boh_bc_inbox_4', SAVE = 'bohItaliano4_v2', PAID = 'boh_bonus_viaggiare_4';
+  var FIRST = 5, AFTER_HINT = 2;
+
+  var QS = [
+    { id: 'c1', p: 'Alla biglietteria. Qual è la richiesta più cortese?',
+      o: ['Voglio un biglietto per Bologna.', 'Vorrei un biglietto per Bologna.', 'Dammi un biglietto per Bologna.'], a: 1,
+      h: 'Look for the conditional of volere.', e: '“Vorrei” è il condizionale di cortesia.' },
+    { id: 'c2', p: 'Alla reception (Lei): vuoi un’altra camera.',
+      o: ['Mi potresti cambiare la camera?', 'Cambiami la camera.', 'Mi potrebbe cambiare la camera?'], a: 2,
+      h: 'You need the conditional AND the Lei form.', e: '“Potrebbe” = condizionale + Lei.' },
+    { id: 'c3', p: 'Chiedi se c’è un treno più tardi, con cortesia.',
+      o: ['Ci sarebbe un treno più tardi?', 'C’è stato un treno più tardi?', 'Ci sarà un treno più tardi!'], a: 0,
+      h: 'Conditional of essere: sar-…', e: '“Ci sarebbe…?” ammorbidisce la domanda.' },
+    { id: 'c4', p: 'Le dispiacerebbe ___ il finestrino?',
+      o: ['che chiude', 'chiudere', 'chiuda'], a: 1,
+      h: 'After “Le dispiacerebbe” the verb stays in the infinitive.', e: 'Le dispiacerebbe + infinito.' },
+    { id: 'c5', p: 'Quale frase mescola Lei e tu? (errore di registro)',
+      o: ['Scusi, mi saprebbe dire dov’è il binario 4?', 'Scusa, sai dov’è il binario 4?', 'Scusi, sai dov’è il binario 4?'], a: 2,
+      h: '“Scusi” is Lei. Does the verb match?', e: '“Scusi” (Lei) + “sai” (tu) = registri mescolati.' },
+    { id: 'g1', p: 'È meglio che voi ___ il biglietto.',
+      o: ['convalidate', 'convalidiate', 'convalidare'], a: 1,
+      h: 'Specific subject (voi) → che + congiuntivo.', e: 'voi → convalidiate.' },
+    { id: 'g2', p: 'Conviene che tu ___ in stazione presto.',
+      o: ['arrivare', 'arriva', 'arrivi'], a: 2,
+      h: 'Congiuntivo presente of an -are verb, tu form.', e: 'che tu arrivi.' },
+    { id: 'g3', p: 'Bisogna che Lei ___ attenzione alla ZTL.',
+      o: ['faccia', 'fa', 'fare'], a: 0,
+      h: 'Fare is irregular in the congiuntivo: facci-…', e: 'che Lei faccia.' },
+    { id: 'g4', p: 'Ti consiglio di ___ l’alta stagione.',
+      o: ['che eviti', 'eviti', 'evitare'], a: 2,
+      h: 'Look at the word right before the blank: “di”.', e: 'consigliare di + infinito: la trappola!' },
+    { id: 'g5', p: 'È importante che loro ___ dello sciopero.',
+      o: ['sappiano', 'sanno', 'sapere'], a: 0,
+      h: 'Sapere is irregular in the congiuntivo: sapp-…', e: 'che loro sappiano.' }
+  ];
+
+  function getJSON(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+  function getInt(k) { try { return parseInt(localStorage.getItem(k) || '0', 10) || 0; } catch (e) { return 0; } }
+  function balance() { var s = getJSON(SAVE, {}) || {}; return (parseInt(s.cashi, 10) || 0) + getInt(INBOX); }
+  function pay(n) {
+    try { localStorage.setItem(INBOX, String(getInt(INBOX) + n)); return true; } catch (e) { return false; }
+  }
+  var paid = getJSON(PAID, {}) || {};
+  function savePaid() { try { localStorage.setItem(PAID, JSON.stringify(paid)); } catch (e) {} }
+
+  var $ = function (id) { return document.getElementById(id); };
+  function toast(t) { var el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(function () { el.classList.remove('show'); }, 1800); }
+
+  function refresh() {
+    $('bal').textContent = balance();
+    var done = 0, earned = 0;
+    QS.forEach(function (q) { if (paid[q.id]) { done++; earned += paid[q.id].bc; } });
+    $('bar').style.width = (done / QS.length * 100) + '%';
+    $('ptext').textContent = done + ' / ' + QS.length + ' done · ' + earned + ' BC earned here';
+  }
+
+  function render() {
+    var box = $('qs');
+    QS.forEach(function (q, i) {
+      var tries = 0;
+      var card = document.createElement('div'); card.className = 'q';
+      var head = document.createElement('div'); head.className = 'qhead';
+      var num = document.createElement('span'); num.className = 'qnum'; num.textContent = (i + 1);
+      var rw = document.createElement('span'); rw.className = 'reward';
+      head.appendChild(num); head.appendChild(rw);
+      var pr = document.createElement('div'); pr.className = 'prompt'; pr.textContent = q.p;
+      var opts = document.createElement('div'); opts.className = 'opts';
+      var fb = document.createElement('div'); fb.className = 'fb'; fb.setAttribute('aria-live', 'polite');
+      var btns = q.o.map(function (txt, j) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.textContent = txt;
+        b.addEventListener('click', function () { choose(j, b); });
+        opts.appendChild(b); return b;
+      });
+      function lock() { btns.forEach(function (b) { b.disabled = true; }); }
+      function showDone() {
+        card.classList.add('done'); lock(); btns[q.a].classList.add('right');
+        rw.textContent = '✓ ' + paid[q.id].bc + ' BC paid';
+        fb.className = 'fb ok'; fb.textContent = q.e;
+      }
+      function choose(j, b) {
+        if (paid[q.id]) return;
+        if (j === q.a) {
+          var bc = tries === 0 ? FIRST : AFTER_HINT;
+          if (!pay(bc)) { fb.className = 'fb no'; fb.textContent = 'Could not save Boh Cashi on this device.'; return; }
+          paid[q.id] = { bc: bc, at: Date.now() }; savePaid();
+          showDone(); refresh(); toast('Bravo/a! +' + bc + ' BC');
+        } else {
+          tries++; b.classList.add('wrong'); b.disabled = true;
+          fb.className = 'fb no'; fb.textContent = 'Hint: ' + q.h;
+          rw.textContent = 'Now worth ' + AFTER_HINT + ' BC';
+        }
+      }
+      card.appendChild(head); card.appendChild(pr); card.appendChild(opts); card.appendChild(fb);
+      box.appendChild(card);
+      if (paid[q.id]) showDone(); else rw.textContent = 'Worth ' + FIRST + ' BC';
+    });
+  }
+
+  var chipsEl = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  chipsEl.forEach(function (c) {
+    c.addEventListener('click', function () {
+      chipsEl.forEach(function (x) { x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
+      document.querySelectorAll('#wall .tile').forEach(function (t) {
+        t.hidden = !(c.dataset.c === 'all' || t.dataset.cat === c.dataset.c);
+      });
+    });
+  });
+
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x) { x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
+      document.querySelectorAll('.panel').forEach(function (p) { p.classList.toggle('on', p.id === t.dataset.p); });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  render(); refresh();
+  window.addEventListener('storage', refresh);
+})();
+</script>
+</body>
+</html>
