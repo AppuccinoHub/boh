@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<!-- BOH Drills · -are verbs, present tense · Italiano 2 · 6 levels (boh-drill-v3.3). Created by Assunta Scotto, December 11, 2026. Original work. (c) 2026 Assunta Scotto. All rights reserved. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="author" content="Assunta Scotto">
+<meta name="copyright" content="(c) 2026 Assunta Scotto. All rights reserved.">
+<title>Boh · Drills · -are verbs</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F7F4EE">
+<link rel="icon" href="../../assets/bc.svg">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<script>/* needs a Boh first */(function(){try{var p=JSON.parse(localStorage.getItem('boh_profile_v1')||'null');if(!(p&&p.bohBase&&p.bohName))location.replace('../../?next=italiano2');var t=localStorage.getItem('boh_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Manrope:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="../../assets/lezione.css?v=202610072330">
+<style>
+/* Same drill-only pieces as drills/articoli (copied, Dec 7 2026), plus the Learn it! cards (dr-teach, ft-*). */
+.dr .lz-stage .lz-bub b{font-weight:800}
+.dr-map{grid-auto-flow:row}
+.dr-map .lz-part.lock{cursor:not-allowed}
+.dr-games{display:flex;flex-direction:column;gap:10px}
+.dr-game{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;min-height:64px;padding:12px 18px;border-radius:18px}
+.dr-game span{display:flex;flex-direction:column;line-height:1.15}
+.dr-game b{font-size:19px;font-weight:800}
+.dr-game small{font-size:13px;font-weight:700;opacity:.9}
+.dr-game em{font-style:normal;font-size:14px;font-weight:800;white-space:nowrap}
+.dr-game.is-locked{opacity:.6;cursor:not-allowed}
+.dr-hud{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:800;color:var(--mut)}
+.dr-clock{color:var(--prog);font-variant-numeric:tabular-nums}
+.dr-streak{color:var(--pop)}
+.dr-card{border-radius:18px;border:2px solid var(--line);background:var(--card);padding:22px 14px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.dr-card.is-easy{border-color:var(--ok-line)}
+.dr-kick{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:800}
+.dr-easy{color:var(--ok-text)}
+.dr-word{font-size:40px;font-weight:800;line-height:1.1;word-break:break-word}
+.dr-en{font-size:15px;color:var(--mut);font-weight:700}
+.dr-boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dr-boxes.n3{grid-template-columns:1fr}
+.dr-boxes.n3 .dr-box{min-height:60px}
+.dr-boxes{font-size:24px}
+.dr-box{position:relative;min-height:72px}
+.dr-k{position:absolute;top:5px;left:9px;font-size:12px;font-weight:700;color:var(--mut)}
+.dr-box.ok .dr-k,.dr-box.pop .dr-k{color:inherit}
+.dr-type{display:flex;flex-direction:column;gap:8px}
+.dr-type label{font-size:15px;font-weight:800}
+.dr-row{flex-wrap:nowrap}
+.dr-row{font-size:24px}
+.dr-row .lz-in{flex:1;min-width:0}
+.dr-row .dr-go{font-size:18px}
+.dr-row .dr-go{flex:none;min-width:104px}
+.dr-acc{display:flex;gap:8px;flex-wrap:wrap}
+.dr-acc .dr-ac{flex:none;min-width:48px;min-height:48px;padding:6px 10px;font-size:20px}
+.dr-miss{display:block;font-size:16px;font-weight:700;line-height:1.4}
+.dr .lz-big{flex:none;padding-top:6px}
+/* Futuro only: the sing-along line (tormentone) inside Prof. Lo So's bubble */
+.ft-sing{display:block;margin-top:6px;font-weight:800;color:var(--pop)}
+.dr-teach{gap:10px;padding:18px 14px}
+.ft-big{font-size:30px;font-weight:800;line-height:1.25}
+.ft-big b,.ft-tab b,.ft-chant b{color:var(--pop)}
+.ft-big s{opacity:.45}
+.ft-tab{border-collapse:collapse;font-size:22px;font-weight:700;width:100%;max-width:340px}
+.ft-tab td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left}
+.ft-tab td:first-child{color:var(--mut);font-size:17px;width:38%}
+.ft-chant{font-size:32px;font-weight:800;line-height:1.35}
+.ft-note{font-size:16px;font-weight:700;color:var(--mut)}
+.dr-hear{min-height:52px}
+@media (max-width:360px){.dr-word{font-size:34px}.dr-boxes{font-size:20px}.dr-box{min-height:64px}.dr-boxes.n3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div id="lz"></div>
+<noscript>Boh needs JavaScript turned on.</noscript>
+<script src="../../assets/bohvoice.js?v=202610201500"></script>
+<script src="../../assets/bohdrill.js?v=202612111200"></script>
+<script>
+/* Italiano 2 · -are verbs, present tense · drill content. Created by Assunta Scotto, December 11, 2026. Original work. (c) 2026 Assunta Scotto.
+   Only -are verbs Italiano 2 has already seen in its units (Il tempo libero, Il weekend, Buon appetito, Scuola italiana).
+   Present tense only. Every card: a time word + a person + a verb, and one plain direction under the card.
+   The whole sentence is spoken and shown after each answer. */
+var END = ['o', 'i', 'a', 'iamo', 'ate', 'ano'];
+var WHO = ['io', 'tu', 'lui / lei', 'noi', 'voi', 'loro'];
+var SAYWHO = ['io', 'tu', 'lui o lei', 'noi', 'voi', 'loro'];
+var SUBJ = ['', '', 'Sara', '', '', 'Marco e Sara'];
+var T = { oggi: 'oggi', adesso: 'adesso', ogni: 'ogni giorno', sab: 'il sabato', dom: 'la domenica', sera: 'stasera', mat: 'la mattina', wk: 'il weekend' };
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+/* verb: infinitive, English, the 6 present forms, rest of the sentence, time words, wrong forms students make (spelling verbs only) */
+function V(inf, en, forms, rest, times, traps) { return { inf: inf, en: en, st: inf.slice(0, -3), f: forms ? forms.split(' ') : null, rest: rest, times: times, traps: traps || null }; }
+var REG = [
+  V('parlare', 'to speak', null, 'italiano in classe', ['oggi', 'ogni', 'adesso']),
+  V('abitare', 'to live', null, 'a Roma', ['adesso']),
+  V('lavorare', 'to work', null, 'in un ristorante', ['sab', 'dom', 'ogni']),
+  V('ascoltare', 'to listen to', null, 'la musica', ['sera', 'ogni', 'adesso']),
+  V('guardare', 'to watch', null, 'la TV', ['sera', 'wk', 'adesso']),
+  V('comprare', 'to buy', null, 'un gelato', ['oggi', 'sab', 'wk']),
+  V('visitare', 'to visit', null, 'Roma', ['wk', 'dom', 'oggi']),
+  V('riposare', 'to rest', null, 'a casa', ['dom', 'wk', 'sera']),
+  V('cantare', 'to sing', null, 'una canzone', ['adesso', 'sera', 'oggi']),
+  V('ballare', 'to dance', null, 'con gli amici', ['sab', 'sera', 'wk']),
+  V('nuotare', 'to swim', null, 'in piscina', ['mat', 'sab', 'ogni']),
+  V('camminare', 'to walk', null, 'con il cane', ['mat', 'ogni', 'sera']),
+  V('ordinare', 'to order', null, 'una pizza', ['sera', 'oggi', 'sab'])
+];
+REG.forEach(function (v) { v.f = END.map(function (e) { return v.st + e; }); });
+var SPELL = [
+  V('giocare', 'to play', 'gioco giochi gioca giochiamo giocate giocano', 'a calcio', ['sab', 'ogni', 'dom'], { 1: 'gioci', 3: 'giociamo' }),
+  V('pagare', 'to pay', 'pago paghi paga paghiamo pagate pagano', 'il conto', ['sera', 'oggi'], { 1: 'pagi', 3: 'pagiamo' }),
+  V('mangiare', 'to eat', 'mangio mangi mangia mangiamo mangiate mangiano', 'la pasta', ['sera', 'oggi', 'dom'], { 1: 'mangii', 3: 'mangiiamo' }),
+  V('studiare', 'to study', 'studio studi studia studiamo studiate studiano', 'la storia', ['oggi', 'sera', 'ogni'], { 1: 'studii', 3: 'studiiamo' })
+];
+function line(v, p, t) { var who = SUBJ[p] ? SUBJ[p] + ' ' : ''; return cap(T[t]) + ' ' + who + v.f[p] + ' ' + v.rest + '.'; }
+function mix(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+function two(a, boxes) { var o = boxes.filter(function (b) { return b !== a; }); var w = o[Math.floor(Math.random() * o.length)]; return mix([a, w]); }
+function ask(v, p) { return 'the <b>' + WHO[p] + '</b> form of <b>' + v.inf + '</b>.'; }
+var TIPS = ['io → -o.', 'tu → -i.', 'lui / lei → -a.', 'noi → -iamo.', 'voi → -ate.', 'loro → -ano.'];
+/* one card: a verb in one person; boxes = the right form, the form of another person, and one more */
+function card(v, p, boxes, tip) {
+  var t = v.times[(p + v.inf.length) % v.times.length], f = v.f[p];
+  return { key: v.inf + ':' + p, kick: T[t] + ' · ' + WHO[p], show: v.inf, en: v.en, ask: ask(v, p), answer: f, boxes: boxes, two: two(f, boxes),
+    accept: [f], full: line(v, p, t), tip: tip };
+}
+function reg(v, p, others) { return card(v, p, mix([v.f[p]].concat(others.map(function (o) { return v.f[o]; }))), TIPS[p] + ' ' + v.inf + ' → ' + v.st + '-, then -' + END[p] + ': ' + v.f[p] + '.'); }
+function each(list, ps, f) { var out = []; list.forEach(function (v) { ps.forEach(function (p) { out.push(f(v, p)); }); }); return out; }
+
+/* Level 1: spot it. Sort it! = the stem + who is it?  Type it! = the stem only */
+function L1(mode) {
+  var out = [];
+  REG.forEach(function (v, i) {
+    var wrong = [v.st + 'a-', v.inf.slice(0, -1) + '-'];   /* e.g. parla-, parlar- */
+    out.push({ key: 'st:' + v.inf, kick: 'the stem', show: v.inf, en: v.en, ask: mode === 'type' ? 'the stem of <b>' + v.inf + '</b> (take off -are).' : 'the stem of <b>' + v.inf + '</b>.',
+      answer: v.st + '-', boxes: mix([v.st + '-'].concat(wrong)), two: mix([v.st + '-', wrong[0]]),
+      accept: [v.st + '-', v.st], full: v.inf + ' → ' + v.st + '-', say: v.inf + ', ' + v.f[0], tip: 'Take off -are: ' + v.inf + ' → ' + v.st + '-. Then add the ending.' });
+    if (mode === 'type') return;
+    var p = i % 6, f = v.f[p];
+    out.push({ key: 'who:' + f, kick: 'who is it?', show: f, en: '', ask: 'who is doing it: <b>' + f + '</b>.', answer: WHO[p], boxes: WHO.slice(), two: two(WHO[p], WHO),
+      accept: [WHO[p], WHO[p].replace(' / ', '/'), p === 2 ? 'lui' : WHO[p], p === 2 ? 'lei' : WHO[p]], full: WHO[p] + ' ' + f, say: SAYWHO[p] + ' ' + f,
+      tip: 'Look at the end: -' + END[p] + ' = ' + WHO[p] + '. Sing it: o · i · a · iamo · ate · ano!' });
+  });
+  return out;
+}
+/* spelling card: right form, the misspelled form students write, and another person */
+function spell(v, p) {
+  var other = p === 1 ? 3 : 1, bad = v.traps[p];
+  var why = /c$|g$/.test(v.st) ? 'Add an h to keep the hard sound: ' + v.f[p] + '.' : 'Only one i: ' + v.f[p] + '.';
+  return card(v, p, mix([v.f[p], bad, v.f[other]]), why);
+}
+var sing = function (s) { return '<span class="ft-sing">Sing it: ' + s + '</span>'; };
+var LEVELS = [
+  { id: 'a1', name: 'Spot it', label: 'Type the stem: the verb without -are',
+    rule: 'Take off <b>-are</b>: parlare → <b>parl-</b>. Then add the ending.' + sing('o · i · a · iamo · ate · ano!'), cards: L1 },
+  { id: 'a2', name: 'io · tu', label: 'Type the verb', rule: '<b>io → -o</b> · <b>tu → -i</b><br>parlo · parli' + sing('o · i · io e tu!'),
+    cards: function () { return each(REG, [0, 1], function (v, p) { return reg(v, p, [1 - p, 2]); }); } },
+  { id: 'a3', name: 'lui · lei', label: 'Type the verb', rule: '<b>lui / lei → -a</b><br>Sara parla · Marco parla' + sing('a · a · lui e lei!'),
+    cards: function () { return each(REG, [2], function (v, p) { return reg(v, 2, [0, 1]); }); } },
+  { id: 'a4', name: 'noi · voi', label: 'Type the verb', rule: '<b>noi → -iamo</b> · <b>voi → -ate</b><br>parliamo · parlate' + sing('iamo · ate · noi e voi!'),
+    cards: function () { return each(REG, [3, 4], function (v, p) { return reg(v, p, [7 - p, 5]); }); } },
+  { id: 'a5', name: 'loro + tutti', label: 'Type the verb', rule: '<b>loro → -ano</b><br>parlano. Then all six, mixed.' + sing('o · i · a · iamo · ate · ano!'),
+    cards: function () { return each(REG, [5], function (v, p) { return reg(v, 5, [3, 2]); }).concat(each(REG, [0, 1, 2, 3, 4], function (v, p) { return reg(v, p, [(p + 1) % 6, (p + 5) % 6]); })); } },
+  { id: 'a6', name: 'Spelling', label: 'Type the verb',
+    rule: 'giocare, pagare: <b>add an h</b> → giochi, paghi.<br>mangiare, studiare: <b>only one i</b> → mangi, studi.' + sing('giochi, paghi, mangi, studi!'),
+    cards: function () { return each(SPELL, [1, 3], spell).concat(each(SPELL, [0, 2, 5], function (v, p) { return card(v, p, mix([v.f[p], v.f[(p + 1) % 6], v.f[(p + 3) % 6]]), TIPS[p] + ' ' + v.f[p] + '.'); })); } }
+];
+/* Learn it! cards before each level */
+function tab(v, ps) { return '<table class="ft-tab">' + ps.map(function (p) { return '<tr><td>' + WHO[p] + '</td><td>' + v.st + '<b>' + END[p] + '</b></td></tr>'; }).join('') + '</table>'; }
+function tabSp(v, ps) { return '<table class="ft-tab">' + ps.map(function (p) { return '<tr><td>' + WHO[p] + '</td><td>' + v.f[p].replace(/(h)(i)/, '<b>$1</b>$2') + '</td></tr>'; }).join('') + '</table>'; }
+var P = REG[0];
+var TEACH = {
+  a1: [
+    { line: 'Move 1: take off -are.', html: '<div class="ft-big">parl<s>are</s> → <b>parl-</b><br>guard<s>are</s> → <b>guard-</b><br>cant<s>are</s> → <b>cant-</b></div><p class="ft-note">What is left is the stem.</p>', hear: 'parlare, parlo. guardare, guardo. cantare, canto.' },
+    { line: 'Move 2: add the ending. The ending tells you who.', html: tab(P, [0, 1, 2, 3, 4, 5]), hear: 'parlo, parli, parla, parliamo, parlate, parlano' },
+    { line: 'Now sing it with me!', pose: 'mic', html: '<div class="ft-chant">o · i · a<br>iamo · ate · <b>ano!</b></div><p class="ft-note">Every regular -are verb uses these 6 endings.</p>', hear: 'o, i, a, iamo, ate, ano!' }
+  ],
+  a2: [{ line: 'Me and you: -o and -i.', html: tab(P, [0, 1]) + tab(REG[4], [0, 1]), hear: 'parlo, parli. guardo, guardi.' }],
+  a3: [{ line: 'Lui and lei: -a.', html: '<div class="ft-big">Sara parl<b>a</b><br>Marco cant<b>a</b></div>', hear: 'Sara parla. Marco canta.' }],
+  a4: [{ line: 'Noi and voi: -iamo and -ate.', html: tab(P, [3, 4]) + tab(REG[9], [3, 4]), hear: 'parliamo, parlate. balliamo, ballate.' }],
+  a5: [{ line: 'Loro: -ano.', html: '<div class="ft-big">Marco e Sara parl<b>ano</b></div><p class="ft-note">Say it: PAR-la-no. The voice goes up at the start, not at the end.</p>', hear: 'Marco e Sara parlano.' }],
+  a6: [{ line: 'Keep the sound the same.', pose: 'mic', html: tabSp(SPELL[0], [1, 3]) + tabSp(SPELL[2], [1, 3]), hear: 'giochi, giochiamo. mangi, mangiamo.' }]
+};
+LEVELS.forEach(function (lv) { lv.teach = TEACH[lv.id]; });
+
+/* La Tabella · help chart: opens from every screen; the clock pauses while it is open. */
+var HELP = [
+  { title: 'The endings', pose: 'present',
+    html: '<table class="dr-tab-t"><thead><tr><th></th><th>parlare</th><th>guardare</th></tr></thead><tbody>' +
+      WHO.map(function (w, p) { return '<tr><th>' + w + '</th><td>' + P.st + '<b>' + END[p] + '</b></td><td>' + REG[4].st + '<b>' + END[p] + '</b></td></tr>'; }).join('') + '</tbody></table>',
+    line: 'Take off <b>-are</b>, add the ending: <b>o · i · a · iamo · ate · ano</b>.' },
+  { title: 'Spelling', pose: 'think',
+    html: '<table class="dr-tab-t"><thead><tr><th>verb</th><th>tu</th><th>noi</th></tr></thead><tbody>' +
+      SPELL.map(function (v) { return '<tr><td>' + v.inf + '</td><td><b>' + v.f[1] + '</b></td><td><b>' + v.f[3] + '</b></td></tr>'; }).join('') + '</tbody></table>',
+    line: 'giocare, pagare: add an <b>h</b> before i. mangiare, studiare: only <b>one i</b>.' }
+];
+/* Win Ladder easy cards: io / tu of regular verbs, two choices */
+function easy(li) { return each(REG, [0, 1], function (v, p) { var c = reg(v, p, [1 - p]); c.two = mix([v.f[p], v.f[1 - p]]); return c; }); }
+BohDrill.mount(document.getElementById('lz'), {
+  key: 'boh_drill_are_v1', inbox: 'boh_bc_inbox_2',
+  title: 'Drills · -are', sub: '-are verbs · one step at a time', typeHint: 'Type the verb',
+  backHref: '../../italiano2/', backLabel: 'Boh',
+  hello: 'Parli italiano? Finish a level, open the next!',
+  cheers: ['Perfetto!', 'Sì!', 'Esatto!', 'Eccellente!', 'Oooo!'],
+  levels: LEVELS, easy: easy, help: HELP
+});
+</script>
+<link rel="stylesheet" href="../../assets/bohphone.css?v=202610181100"><script src="../../assets/bohphone.js?v=202610151030" defer></script>
+</body>
+</html>

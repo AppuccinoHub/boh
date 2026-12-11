@@ -9,6 +9,8 @@
    It opens over the screen, the round clock pauses while it is open, and it closes back to the same card.
    Also v3.2: small slips are never wrong (extra or missing spaces, a dash, a final period); a card seen again keeps its
    question ("Again · who is it?"); a level's cards(mode) may give Type it! its own cards.
+   v3.3 (Dec 11 2026, for Italiano 2 -are Drills): a card may carry c.ask, one plain direction shown under the card
+   ("Tap the noi form of parlare." / "Type the noi form of parlare."). Cards without it look as before.
    Built once for every level and unit: a page gives the words and the levels, this file runs them.
 
    How it works (Assunta, Dec 7 2026):
@@ -62,6 +64,8 @@
     '.dr-tab-t{width:100%;border-collapse:collapse;font-size:18px}.dr-tab-t th,.dr-tab-t td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}' +
     '.dr-tab-t thead th{font-size:14px;color:var(--mut)}.dr-tab-t tbody th{color:var(--mut);font-size:16px;white-space:nowrap}.dr-tab-t b{color:var(--pop)}.dr-tab-t small{color:var(--mut)}' +
     '.dr-tab-line{margin:0;font-size:16px;font-weight:700;line-height:1.45}.dr-tab-line b{color:var(--pop)}' +
+    '.dr-ask{margin:0;font-size:18px;font-weight:700;line-height:1.35;text-align:center}.dr-ask b{color:var(--pop);font-weight:800}' +
+    '.dr-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}' +
     '.dr-tab-nav{display:flex;gap:10px}.dr-tab-nav button{flex:1;min-height:52px}' +
     '.lz-top .dr-tab-btn{margin-left:auto}@media (max-width:420px){.dr-tab-btn{padding:6px 11px;font-size:14px}.dr-tab-la{display:none}}';
   function bust(p) { return 'style="background-image:url(' + GUIDE + 'bust/' + p + '.webp)"'; }
@@ -83,7 +87,7 @@
   }
 
   function mount(root, cfg) {
-    if (cfg.help && !D.getElementById('dr-tab-css')) { var cs = D.createElement('style'); cs.id = 'dr-tab-css'; cs.textContent = TAB_CSS; D.head.appendChild(cs); }
+    if (!D.getElementById('dr-tab-css')) { var cs = D.createElement('style'); cs.id = 'dr-tab-css'; cs.textContent = TAB_CSS; D.head.appendChild(cs); }
     var KEY = cfg.key, PROF = /[?&]prof=1\b/.test(W.location.search || '');
     var st = load();
     function load() { var o = null; try { o = JSON.parse(W.localStorage.getItem(KEY) || 'null'); } catch (e) {} return o && typeof o === 'object' ? o : {}; }
@@ -229,7 +233,8 @@
         '<div class="lz-dots" aria-hidden="true">' + dots + '</div>' +
         '<div class="dr-hud"><span>' + Math.min(n + 1, R.main) + ' / ' + R.main + '</span><span class="dr-clock" aria-label="Time">' + clock(Date.now() - R.t0) + '</span><span class="dr-streak">' + R.streak + ' di fila</span></div>' +
         '<section class="dr-card' + (c.ladder ? ' is-easy' : '') + '">' + (c.ladder ? '<small class="dr-kick dr-easy">Easy one · just for fun</small>' : c.again ? '<small class="dr-kick">Again' + (c.kick ? ' · ' + esc(c.kick) : '') + '</small>' : c.kick ? '<small class="dr-kick">' + esc(c.kick) + '</small>' : '') +
-        '<div class="dr-word dsp" lang="it">' + esc(c.show) + '</div>' + (c.en ? '<div class="dr-en">' + esc(c.en) + '</div>' : '') + '</section>';
+        '<div class="dr-word dsp" lang="it">' + esc(c.show) + '</div>' + (c.en ? '<div class="dr-en">' + esc(c.en) + '</div>' : '') + '</section>' +
+        (c.ask ? '<p class="dr-ask">' + (useBoxes ? 'Tap ' : 'Type ') + c.ask + '</p>' : '');   /* v3.3: page-written direction (may hold <b>) */
       if (useBoxes) {
         var bx = c.ladder ? c.two : c.boxes;
         h += '<div class="dr-boxes n' + bx.length + '" role="group" aria-label="Pick the right one">' + bx.map(function (b, k) {
@@ -238,7 +243,7 @@
           return '<button type="button" class="' + cls + '" data-a="pick" data-v="' + esc(b) + '"' + (R.locked ? ' disabled' : '') + ' lang="it"><span class="dr-k" aria-hidden="true">' + (k + 1) + '</span>' + esc(b) + '</button>';
         }).join('') + '</div>';
       } else {
-        h += '<form class="dr-type" data-a="type" autocomplete="off"><label for="dr-in">' + esc(lv.label || cfg.typeHint || 'Type the answer') + '</label><div class="lz-row dr-row"><input id="dr-in" class="lz-in" lang="it" autocapitalize="off" autocorrect="off" spellcheck="false"' + (R.locked ? ' disabled' : '') + '>' +
+        h += '<form class="dr-type" data-a="type" autocomplete="off"><label for="dr-in"' + (c.ask ? ' class="dr-sr"' : '') + '>' + esc(lv.label || cfg.typeHint || 'Type the answer') + '</label><div class="lz-row dr-row"><input id="dr-in" class="lz-in" lang="it" autocapitalize="off" autocorrect="off" spellcheck="false"' + (R.locked ? ' disabled' : '') + '>' +
           '<button class="lz-btn dr-go"' + (R.locked ? ' disabled' : '') + '>Check</button></div><div class="dr-acc">' + ["'", 'à', 'è', 'ì', 'ò', 'ù'].map(function (x) { return '<button type="button" class="lz-ghost dr-ac" data-a="acc" data-v="' + x + '"' + (R.locked ? ' disabled' : '') + ' aria-label="Add ' + (x === "'" ? 'apostrophe' : x) + '">' + x + '</button>'; }).join('') + '</div></form>';
       }
       if (R.fb) {
