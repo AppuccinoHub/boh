@@ -33,6 +33,8 @@
    v3.8 (Dec 11 2026, Assunta, approved mockup v5): the BOH finish screen. When every level is passed, the level list becomes the
    finish screen: the student's own Boh in their outfit, locked name, finish date and time, the My work check code, timbro stamps
    (mastery ink), Best and Last times, play dots, Next unit. "Replay a level" opens the old level list.
+   v3.9 (Dec 11 2026, for Italiano 1 · Ciao!): optional pace (cfg.pace = n, cards marked hard: true): each hard card is followed by
+   n easier ones. The box number gets its own space above the word. Pages without pace work as before.
    Built once for every level and unit: a page gives the words and the levels, this file runs them.
 
    How it works (Assunta, Dec 7 2026):
@@ -69,7 +71,8 @@
   function pickOne(a) { return a[Math.floor(Math.random() * a.length)]; }
   var BOOK = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" style="flex:none"><path d="M3 4.5C5.5 3.5 8 3.6 10 5c2-1.4 4.5-1.5 7-.5v11c-2.5-1-5-.9-7 .5-2-1.4-4.5-1.5-7-.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 5v11" stroke="currentColor" stroke-width="1.8"/></svg>';
   /* La Tabella look, defined once here for every drill page (v3.2) */
-  var TAB_CSS = '.dr-tab-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;border-radius:999px;border:2px solid var(--pop);background:var(--card);color:var(--pop);font:inherit;font-weight:800;font-size:15px;cursor:pointer;white-space:nowrap}' +
+  var TAB_CSS = '.dr-boxes .dr-box{padding:24px 10px 10px}' +   /* v3.9: the box number never sits on top of a long word */
+    '.dr-tab-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;border-radius:999px;border:2px solid var(--pop);background:var(--card);color:var(--pop);font:inherit;font-weight:800;font-size:15px;cursor:pointer;white-space:nowrap}' +
     '.dr-tab-btn:hover{background:var(--pop-tint)}' +
     '.dr-tab-wrap{position:fixed;inset:0;z-index:50;max-width:none;margin:0;font-family:inherit;background:rgba(10,18,31,.55);display:flex;align-items:flex-end;justify-content:center;padding:0}' +
     '.dr-tab-wrap[hidden]{display:none}' +
@@ -422,7 +425,14 @@
     function deck(i) {
       var cards = shuffle(L[i].cards(R0mode));
       cards.sort(function (a, b) { return (st.miss[b.key] || 0) - (st.miss[a.key] || 0); });   // missed before = first (random among ties)
-      return shuffle(cards.slice(0, ROUND));
+      if (!cfg.pace || !cards.some(function (c) { return c.hard; })) return shuffle(cards.slice(0, ROUND));
+      /* v3.9 pace (opt-in, cfg.pace = n): every hard card is followed by n easier cards, and the round opens with an easy one.
+         All of them count in the score; this only sets the order (Assunta, Dec 11 2026: "for every difficult one add a few simple"). */
+      var p = cfg.pace, nh = Math.floor(ROUND / (p + 1));
+      var hd = shuffle(cards.filter(function (c) { return c.hard; }).slice(0, nh)), ez = shuffle(cards.filter(function (c) { return !c.hard; }).slice(0, ROUND - Math.min(nh, hd.length))), out = [];
+      if (ez.length) out.push(ez.shift());
+      while (out.length < ROUND && (hd.length || ez.length)) { if (hd.length) out.push(hd.shift()); for (var k = 0; k < p && ez.length && out.length < ROUND; k++) out.push(ez.shift()); }
+      return out;
     }
     function start(mode) {
       if (sel == null) return;

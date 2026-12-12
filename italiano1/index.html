@@ -2626,6 +2626,16 @@ var STORAGE_KEY = 'bohItaliano1_v2';
     localStorage.setItem(STORAGE_KEY, JSON.stringify(out));
   } catch (e) {}
 })();
+(function () {   // boh-drill-inbox-1 (Created by Assunta Scotto, December 11, 2026): Boh Cashi earned in Italiano 1 Drills (drills/saluti and the next units) wait in an inbox until this page opens.
+  try {
+    var n = parseInt(localStorage.getItem('boh_bc_inbox_1') || '0') || 0;
+    if (n <= 0) return;
+    var d = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || {};
+    d.cashi = (d.cashi || 0) + n; d.lifetime = (d.lifetime || 0) + n;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(d));
+    localStorage.removeItem('boh_bc_inbox_1');
+  } catch (e) {}
+})();
 // build fingerprint
 var _b7 = 'Qm9oOiBWb2xlcmUgRG92ZXJlIFBvdGVyZS4gQ3JlYXRlZCBieSBBc3N1bnRhIFNjb3R0bywgMjAyNi4=';
 var _b7d = function () { try { return atob(_b7); } catch (e) { return ''; } };

@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<!-- BOH Drills · Italiano 1 · Unità 1 · Ciao! (Saluti) · 5 levels (boh-drill-v3.9). Created by Assunta Scotto, December 11, 2026. Original work. (c) 2026 Assunta Scotto. All rights reserved. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="author" content="Assunta Scotto">
+<meta name="copyright" content="(c) 2026 Assunta Scotto. All rights reserved.">
+<title>Boh · Drills · Ciao!</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F7F4EE">
+<link rel="icon" href="../../assets/bc.svg">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<script>/* needs a Boh first */(function(){try{var p=JSON.parse(localStorage.getItem('boh_profile_v1')||'null');if(!(p&&p.bohBase&&p.bohName))location.replace('../../?next=italiano1');var t=localStorage.getItem('boh_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Manrope:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="../../assets/lezione.css?v=202610072330">
+<style>
+/* Same drill-only pieces as drills/articoli (copied, Dec 7 2026), plus the Learn it! cards (dr-teach, ft-*). */
+.dr .lz-stage .lz-bub b{font-weight:800}
+.dr-map{grid-auto-flow:row}
+.dr-map .lz-part.lock{cursor:not-allowed}
+.dr-games{display:flex;flex-direction:column;gap:10px}
+.dr-game{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;min-height:64px;padding:12px 18px;border-radius:18px}
+.dr-game span{display:flex;flex-direction:column;line-height:1.15}
+.dr-game b{font-size:19px;font-weight:800}
+.dr-game small{font-size:13px;font-weight:700;opacity:.9}
+.dr-game em{font-style:normal;font-size:14px;font-weight:800;white-space:nowrap}
+.dr-game.is-locked{opacity:.6;cursor:not-allowed}
+.dr-hud{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:800;color:var(--mut)}
+.dr-clock{color:var(--prog);font-variant-numeric:tabular-nums}
+.dr-streak{color:var(--pop)}
+.dr-card{border-radius:18px;border:2px solid var(--line);background:var(--card);padding:22px 14px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.dr-card.is-easy{border-color:var(--ok-line)}
+.dr-kick{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:800}
+.dr-easy{color:var(--ok-text)}
+.dr-word{font-size:40px;font-weight:800;line-height:1.1;word-break:break-word}
+.dr-en{font-size:15px;color:var(--mut);font-weight:700}
+.dr-boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dr-boxes.n3{grid-template-columns:1fr}
+.dr-boxes.n3 .dr-box{min-height:60px}
+.dr-boxes{font-size:24px}
+.dr-box{position:relative;min-height:72px}
+.dr-k{position:absolute;top:5px;left:9px;font-size:12px;font-weight:700;color:var(--mut)}
+.dr-box.ok .dr-k,.dr-box.pop .dr-k{color:inherit}
+.dr-type{display:flex;flex-direction:column;gap:8px}
+.dr-type label{font-size:15px;font-weight:800}
+.dr-row{flex-wrap:nowrap}
+.dr-row{font-size:24px}
+.dr-row .lz-in{flex:1;min-width:0}
+.dr-row .dr-go{font-size:18px}
+.dr-row .dr-go{flex:none;min-width:104px}
+.dr-acc{display:flex;gap:8px;flex-wrap:wrap}
+.dr-acc .dr-ac{flex:none;min-width:48px;min-height:48px;padding:6px 10px;font-size:20px}
+.dr-miss{display:block;font-size:16px;font-weight:700;line-height:1.4}
+.dr .lz-big{flex:none;padding-top:6px}
+/* Futuro only: the sing-along line (tormentone) inside Prof. Lo So's bubble */
+.ft-sing{display:block;margin-top:6px;font-weight:800;color:var(--pop)}
+.dr-teach{gap:10px;padding:18px 14px}
+.ft-big{font-size:30px;font-weight:800;line-height:1.25}
+.ft-big b,.ft-tab b,.ft-chant b{color:var(--pop)}
+.ft-big s{opacity:.45}
+.ft-tab{border-collapse:collapse;font-size:22px;font-weight:700;width:100%;max-width:340px}
+.ft-tab td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left}
+.ft-tab td:first-child{color:var(--mut);font-size:17px;width:38%}
+.ft-chant{font-size:32px;font-weight:800;line-height:1.35}
+.ft-note{font-size:16px;font-weight:700;color:var(--mut)}
+.dr-hear{min-height:52px}
+@media (max-width:360px){.dr-word{font-size:34px}.dr-boxes{font-size:20px}.dr-box{min-height:64px}.dr-boxes.n3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Saluti: whole Italian lines on the card, so a smaller size keeps them on one or two lines */
+.dr-word{font-size:30px}
+</style>
+</head>
+<body>
+<div id="lz"></div>
+<noscript>Boh needs JavaScript turned on.</noscript>
+<script src="../../assets/bohvoice.js?v=202610201500"></script>
+<script src="../../assets/bohdrill.js?v=202612120100"></script>
+<script>
+/* Italiano 1 · Unità 1 · Drills · Ciao! (Saluti). Created by Assunta Scotto, December 11, 2026.
+   Original work. (c) 2026 Assunta Scotto. All rights reserved.
+   Built on the shared drill engine (assets/bohdrill.js v3.9), the same one Gli articoli uses.
+   Level 1 words only: no articles, no formal Lei (Assunta, Dec 11 2026). Directions in English.
+   Assunta's rules for this page (Dec 11 2026):
+   - Every replay is different: each card is built fresh from pools of people, times and situations, and the boxes are reshuffled.
+   - Answers are not always obvious: some cards hide a trap (a friend at 8 AM still gets Ciao). Those are marked hard.
+   - For every hard card, a few simple ones follow (cfg.pace = 2), so wins keep coming.
+   - Each card's boxes never hold a second answer that would also be right. */
+function pk(a) { return a[Math.floor(Math.random() * a.length)]; }
+function mix(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+/* card: key (one per pattern, for "missed before"), Italian line with ___, English situation, answer, the wrong boxes, tip, hard? */
+function C(key, show, en, answer, wrong, tip, hard, extra) {
+  var boxes = mix([answer].concat(mix(wrong).slice(0, 3))), full = show.replace('___', answer);
+  /* spoken text: no dashes and no 'Name:' labels are ever read aloud (BOH audio rule, Dec 8 2026) */
+  var say = full.replace(/[A-Za-zÀ-ÿ]+: /g, '').replace(/\s+—\s+/g, ' ');
+  return { key: key, kick: '', show: show.replace('___, ', '___, '), en: en, answer: answer, boxes: boxes,
+    two: mix([answer, pk(wrong)]), accept: [answer].concat(extra || []), full: full, say: say, tip: tip, hard: !!hard };
+}
+var FRIEND = ['Marco', 'Aurora', 'Giulia', 'Luca', 'Sofia', 'Matteo', 'Chiara', 'Gianni'];
+var FAMILY = [['nonna', 'your grandma'], ['nonno', 'your grandpa'], ['mamma', 'your mom'], ['papà', 'your dad'], ['zia', 'your aunt'], ['zio', 'your uncle']];
+/* adults: name, English with the place built in (so a card never says two different places) */
+var ADULT = [['professoressa', 'you walk into class · your teacher (a woman)'], ['professore', 'you walk into class · your teacher (a man)'],
+  ['signora Rossi', 'your neighbor, on the stairs'], ['signor Bianchi', 'a man at the bar'], ['signora Esposito', 'the lady at the shop'], ['dottore', 'the doctor, at his office']];
+var AM = ['8 AM', '9 AM', '10 AM', '11 AM'], PM = ['6 PM', '7 PM', '8 PM', '9 PM'];
+
+/* ---------- Level 1 · Hello */
+function L1() {
+  var c = [], k;
+  for (k = 0; k < 3; k++) { var f = pk(FRIEND); c.push(C('h-friend', '___, ' + f + '!', 'Your friend ' + f + ' · any time', 'Ciao', ['Buongiorno', 'Buonasera', 'Salve'], 'Friends and family → Ciao.')); }
+  var fa = pk(FAMILY); c.push(C('h-family', '___, ' + fa[0] + '!', 'Hello to ' + fa[1], 'Ciao', ['Buongiorno', 'Buonasera', 'Salve'], 'Family → Ciao.'));
+  for (k = 0; k < 3; k++) { var a = pk(ADULT); c.push(C('h-am', '___, ' + a[0] + '!', pk(AM) + ' · ' + a[1], 'Buongiorno', ['Ciao', 'Buonasera', 'Buonanotte'], 'Adult + morning → Buongiorno.')); }
+  for (k = 0; k < 3; k++) { var b = pk(ADULT); c.push(C('h-pm', '___, ' + b[0] + '!', pk(PM) + ' · ' + b[1].replace('you walk into class', 'after-school event'), 'Buonasera', ['Ciao', 'Buongiorno', 'Buonanotte'], 'Adult + evening → Buonasera.')); }
+  c.push(C('h-salve', '___!', pk(['A polite hello · you don\'t know them', 'A polite hello to a stranger · any time']), 'Salve', ['Ciao', 'Buonanotte', 'Arrivederci'], 'Salve = a polite hello, any time of day.'));
+  /* traps: the time is a decoy */
+  var f2 = pk(FRIEND); c.push(C('h-trap-am', '___, ' + f2 + '!', pk(AM) + ' · your friend ' + f2 + ' at school', 'Ciao', ['Buongiorno', 'Buonasera', 'Salve'], 'Friends get Ciao at ANY time, even in the morning.', true));
+  var fb = pk(FAMILY); c.push(C('h-trap-pm', '___, ' + fb[0] + '!', pk(PM) + ' · ' + fb[1] + ' comes over', 'Ciao', ['Buonasera', 'Buongiorno', 'Buonanotte'], 'Family gets Ciao at ANY time, even in the evening.', true));
+  c.push(C('h-trap-noon', '___, ' + pk(['professoressa', 'professore']) + '!', '1 PM · after lunch · your teacher', 'Buongiorno', ['Buonasera', 'Ciao', 'Buonanotte'], 'Early afternoon is still Buongiorno.', true));
+  c.push(C('h-trap-night', '___, signora Rossi!', '9 PM · you see her on the street', 'Buonasera', ['Buonanotte', 'Buongiorno', 'Ciao'], 'Buonanotte is only for bedtime. Saying hello at night → Buonasera.', true));
+  return c;
+}
+/* ---------- Level 2 · Goodbye */
+function L2() {
+  var c = [], k;
+  for (k = 0; k < 3; k++) { var f = pk(FRIEND); c.push(C('b-friend', '___, ' + f + '!', 'You leave your friend ' + f, 'Ciao', ['Arrivederci', 'Buonasera', 'Buongiorno'], 'Ciao is hello AND goodbye, with friends.')); }
+  for (k = 0; k < 2; k++) { var a = pk(ADULT); c.push(C('b-adult', '___, ' + a[0] + '!', 'You leave · ' + a[1] + ' · polite', 'Arrivederci', ['Ciao', 'Buonanotte', 'Salve'], 'Adults → Arrivederci.')); }
+  for (k = 0; k < 2; k++) { var f1 = pk(FRIEND); c.push(C('b-domani', '___, ' + f1 + '!', 'See you tomorrow!', 'A domani', ['A dopo', 'Buonanotte', 'Buonasera'], 'domani = tomorrow → A domani!')); }
+  for (k = 0; k < 2; k++) { var f3 = pk(FRIEND); c.push(C('b-dopo', '___, ' + f3 + '!', 'See you later today!', 'A dopo', ['A domani', 'Buonanotte', 'Buongiorno'], 'dopo = later → A dopo!')); }
+  c.push(C('b-vediamo', '___!', 'See you! (no day said)', 'Ci vediamo', ['A domani', 'Buongiorno', 'Salve'], 'Ci vediamo = see you, any day.'));
+  var fa = pk(FAMILY); c.push(C('b-notte', '___, ' + fa[0] + '!', '10 PM · you go to bed', 'Buonanotte', ['Buonasera', 'Buongiorno', 'Salve'], 'Bedtime → Buonanotte.'));
+  /* traps */
+  var b = pk(ADULT); c.push(C('b-trap-pm', '___, ' + b[0] + '!', '8 PM · you LEAVE · polite', 'Arrivederci', ['Buonasera', 'Buongiorno', 'Ciao'], 'Buonasera says hello in the evening. Leaving → Arrivederci.', true));
+  var f4 = pk(FRIEND); c.push(C('b-trap-lunch', '___, ' + f4 + '!', '12 PM · lunch is over · see you in 6th period', 'A dopo', ['A domani', 'Ci vediamo', 'Buongiorno'], 'Later TODAY → A dopo. Tomorrow → A domani.', true));
+  c.push(C('b-trap-fri', '___, ' + pk(FRIEND) + '!', 'Friday · see you Monday? Who knows!', 'Ci vediamo', ['A domani', 'A dopo', 'Buonanotte'], 'No day said → Ci vediamo.', true));
+  return c;
+}
+/* ---------- Level 3 · How are you? */
+function L3() {
+  var c = [], f = function () { return pk(FRIEND); };
+  c.push(C('q-stai', 'Ciao, ' + f() + '! ___?', 'How are you?', 'Come stai', ['Come va', 'Tutto bene', 'E tu'], 'How are you? → Come stai?'));
+  c.push(C('q-va', 'Ehi, ' + f() + '! ___?', 'How\'s it going?', 'Come va', ['Come stai', 'Tutto bene', 'E tu'], 'How\'s it going? → Come va?'));
+  c.push(C('q-tutto', '___, ' + f() + '?', 'All good?', 'Tutto bene', ['Come va', 'Come stai', 'E tu'], 'All good? → Tutto bene?'));
+  c.push(C('q-etu', 'Bene, grazie! ___?', 'And you?', 'E tu', ['Come va', 'Tutto bene', 'Come stai'], 'Ask back → E tu?'));
+  c.push(C('f-bene', pk(['Come stai? — ___, grazie.', 'Come va? — ___, grazie.']), pk(['Good, thanks.', 'Fine, thanks.']), 'Bene', ['Male', 'Così così', 'Benissimo'], 'Good → Bene.'));
+  c.push(C('f-benissimo', pk(['Come stai? — ___!', 'Come va? — ___!']), pk(['Great!', 'Super good!']), 'Benissimo', ['Male', 'Così così', 'Bene'], 'Great → Benissimo!'));
+  c.push(C('f-cosi', pk(['Come va? — ___.', 'Come stai? — ___.']), pk(['So-so.', 'Meh.']), 'Così così', ['Benissimo', 'Male', 'Bene'], 'So-so → Così così.'));
+  c.push(C('f-male', pk(['Come stai? — ___.', 'Come va? — ___.']), pk(['Bad.', 'Not good.']), 'Male', ['Benissimo', 'Bene', 'Così così'], 'Bad → Male.'));
+  /* traps: read the situation, not the word */
+  c.push(C('f-trap-a', 'Come stai? — ___!', pk(['You got an A on your test!', 'It\'s your birthday!', 'School is closed for snow!']), 'Benissimo', ['Male', 'Così così', 'Bene'], 'Best day ever → Benissimo!', true));
+  c.push(C('f-trap-sick', 'Come stai? — ___.', pk(['You have a cold.', 'You lost your phone.', 'Big test today. You didn\'t study.']), 'Male', ['Benissimo', 'Bene', 'Così così'], 'Bad day → Male.', true));
+  c.push(C('f-trap-meh', 'Come va? — ___.', pk(['Not great, not bad.', 'A normal Monday.']), 'Così così', ['Benissimo', 'Male', 'Bene'], 'Not great, not bad → Così così.', true));
+  c.push(C('q-trap-back', 'Benissimo! ___?', 'You answered. Now ask your friend back.', 'E tu', ['Come va', 'Tutto bene', 'Come stai'], 'You already know the question. To ask back → E tu?', true));
+  return c;
+}
+/* ---------- Level 4 · Grazie! */
+function L4() {
+  var c = [], f = function () { return pk(FRIEND); };
+  var a = f(); c.push(C('p-grazie', '___, ' + a + '!', pk([a + ' gives you a pencil.', a + ' holds the door for you.', a + ' shares a snack.']), 'Grazie', ['Prego', 'Scusa', 'Ciao'], 'Someone helps you → Grazie!'));
+  c.push(C('p-grazie2', '___!', 'Thank you!', 'Grazie', ['Prego', 'Scusa', 'Salve'], 'Thank you → Grazie!'));
+  var b = f(); c.push(C('p-scusa', '___, ' + b + '!', pk(['You bump into ' + b + '.', 'You step on ' + b + '\'s foot.', 'You knock over ' + b + '\'s water.']), 'Scusa', ['Grazie', 'Prego', 'Ciao'], 'Sorry (to a friend) → Scusa!'));
+  c.push(C('p-favore', 'Posso andare in bagno, ___?', 'Can I go to the bathroom, please?', 'per favore', ['grazie', 'prego', 'scusa'], 'Please → per favore.'));
+  c.push(C('p-favore2', 'Acqua, ___.', 'Water, please.', 'per favore', ['grazie', 'prego', 'ciao'], 'Please → per favore.'));
+  c.push(C('p-grazie3', 'Bene, ___. E tu?', 'Good, thanks. And you?', 'grazie', ['prego', 'scusa', 'per favore'], 'Thanks → grazie.'));
+  /* traps: grazie and prego get mixed up */
+  var d = f(); c.push(C('p-trap-prego', d + ': Grazie! — Tu: ___.', d + ' thanks YOU. You answer:', 'Prego', ['Grazie', 'Scusa', 'Per favore'], 'They say Grazie, you say Prego.', true));
+  c.push(C('p-trap-prego2', 'Grazie, ' + pk(FRIEND) + '! — ___!', 'You\'re welcome!', 'Prego', ['Grazie', 'Scusa', 'Ciao'], 'You\'re welcome → Prego.', true));
+  c.push(C('p-trap-scusa', '___! Ciao!', 'Oops! Sorry! You came in late to class with your friend.', 'Scusa', ['Prego', 'Grazie', 'Per favore'], 'Oops / sorry → Scusa!', true));
+  return c;
+}
+/* ---------- Level 5 · Tutti insieme: one real chat, any of it */
+function L5() {
+  var c = [], f = pk(FRIEND), g = pk(FRIEND.filter(function (x) { return x !== f; }));
+  c.push(C('t-stai', 'Ciao, ' + g + '! Come ___?', 'How are you?', 'stai', ['bene', 'tu', 'grazie'], 'Come stai? = how are you?'));
+  c.push(C('t-va', 'Ehi, ' + f + '! Come ___?', 'How\'s it going?', 'va', ['bene', 'tu', 'grazie'], 'Come va? = how\'s it going?'));
+  c.push(C('t-tu', 'Bene, grazie! E ___?', 'And you?', 'tu', ['stai', 'va', 'ciao'], 'And you? → E tu?'));
+  c.push(C('t-grazie', 'Bene, ___!', 'Good, thanks!', 'grazie', ['prego', 'scusa', 'stai'], 'Thanks → grazie.'));
+  c.push(C('t-domani', 'Ciao! A ___!', 'See you tomorrow!', 'domani', ['dopo', 'sera', 'bene'], 'domani = tomorrow.'));
+  c.push(C('t-dopo', 'A ___!', 'See you later today!', 'dopo', ['domani', 'sera', 'bene'], 'dopo = later.'));
+  c.push(C('t-cosi', 'Così ___.', 'So-so.', 'così', ['bene', 'male', 'va'], 'So-so → così così.'));
+  c.push(C('t-ciao', '___, ' + f + '!', 'Your friend', 'Ciao', ['Buongiorno', 'Buonasera', 'Arrivederci'], 'Friends → Ciao.'));
+  /* traps */
+  c.push(C('t-trap-hello', '___, ' + pk(['professoressa', 'professore']) + '! Come va?', pk(AM) + ' · you walk into class', 'Buongiorno', ['Buonasera', 'Ciao', 'Buonanotte'], 'Teacher + morning → Buongiorno.', true));
+  c.push(C('t-trap-bye', '___, signora Rossi!', '8 PM · you LEAVE her house', 'Arrivederci', ['Buonasera', 'Ciao', 'Buongiorno'], 'Leaving an adult → Arrivederci.', true));
+  c.push(C('t-trap-prego', g + ': Grazie! — ___!', g + ' thanks you.', 'Prego', ['Grazie', 'Scusa', 'Ciao'], 'They say Grazie, you say Prego.', true));
+  c.push(C('t-trap-bene', 'Tutto ___?', 'All good?', 'bene', ['male', 'va', 'tu'], 'All good? → Tutto bene?', true));
+  return c;
+}
+function T(rows) { return '<table class="ft-tab">' + rows.map(function (r) { return '<tr><td>' + r[0] + '</td><td><b>' + r[1] + '</b></td></tr>'; }).join('') + '</table>'; }
+var LEVELS = [
+  { id: 's1', name: 'Hello', rule: 'Who is it? What time is it? That picks your hello.', cards: L1,
+    teach: [
+      { line: 'Four ways to say hello!', pose: 'wave', hear: 'Ciao! Salve! Buongiorno! Buonasera!',
+        html: T([['friends, family', 'Ciao!'], ['polite, any time', 'Salve!'], ['morning', 'Buongiorno!'], ['evening', 'Buonasera!']]) },
+      { line: 'Sing it with me!', pose: 'mic', hear: 'Mattina, buongiorno! Sera, buonasera! Amici? Ciao, ciao, ciao!',
+        html: '<div class="ft-chant">Mattina, <b>buongiorno!</b><br>Sera, <b>buonasera!</b><br>Amici? <b>Ciao, ciao, ciao!</b></div><p class="ft-note">mattina = morning · sera = evening · amici = friends</p>' }
+    ] },
+  { id: 's2', name: 'Goodbye', rule: 'Leaving? Who is it, and when will you see them?', cards: L2,
+    teach: [
+      { line: 'Ciao is magic: hello AND goodbye!', pose: 'finger-up', hear: 'Ciao! Arrivederci! Buonanotte!',
+        html: T([['bye, friends', 'Ciao!'], ['bye, polite', 'Arrivederci!'], ['bedtime', 'Buonanotte!']]) },
+      { line: 'When will I see you?', pose: 'point-you', hear: 'A domani! A dopo! Ci vediamo!',
+        html: T([['tomorrow', 'A domani!'], ['later today', 'A dopo!'], ['see you!', 'Ci vediamo!']]) }
+    ] },
+  { id: 's3', name: 'How are you?', rule: 'Ask. Answer. Ask back!', cards: L3,
+    teach: [
+      { line: 'Three ways to ask.', pose: 'hmm', hear: 'Come stai? Come va? Tutto bene?',
+        html: T([['how are you?', 'Come stai?'], ['how\'s it going?', 'Come va?'], ['all good?', 'Tutto bene?']]) },
+      { line: 'And how do YOU feel?', pose: 'open-hands', hear: 'Benissimo! Bene. Così così. Male. E tu?',
+        html: T([['great', 'Benissimo!'], ['good', 'Bene'], ['so-so', 'Così così'], ['bad', 'Male'], ['and you?', 'E tu?']]) }
+    ] },
+  { id: 's4', name: 'Grazie!', rule: 'The magic words.', cards: L4,
+    teach: [
+      { line: 'The magic words!', pose: 'please', hear: 'Grazie! Prego. Scusa! Per favore.',
+        html: T([['thank you', 'Grazie!'], ['you\'re welcome', 'Prego'], ['sorry', 'Scusa!'], ['please', 'per favore']]) },
+      { line: 'They say grazie. You say…', pose: 'point-you', hear: 'Grazie! Prego!',
+        html: '<div class="ft-chant">Grazie? <b>Prego!</b><br>Grazie? <b>Prego!</b></div>' }
+    ] },
+  { id: 's5', name: 'Tutti insieme', rule: 'A real chat. Fill in the missing word.', cards: L5,
+    teach: [
+      { line: 'Listen to Marcello and Aurora.', pose: 'listen', hear: 'Ciao, Aurora! Come stai? Bene, grazie! E tu? Benissimo! A domani! Ciao!',
+        html: '<div class="ft-big" style="font-size:22px;text-align:left;line-height:1.5">Marcello: <b>Ciao</b>, Aurora! <b>Come stai?</b><br>Aurora: <b>Bene, grazie! E tu?</b><br>Marcello: <b>Benissimo! A domani!</b><br>Aurora: <b>Ciao!</b></div>' }
+    ] }
+];
+/* Win Ladder easy cards: two choices, only from levels already taught (level 1 never sees grazie / prego) */
+function easy(li) { var f = pk(FRIEND), c = [
+  C('e1', '___, ' + f + '!', 'Your friend', 'Ciao', ['Buonasera'], 'Friends → Ciao.'),
+  C('e1b', '___, professoressa!', '8 AM · your teacher', 'Buongiorno', ['Buonanotte'], 'Morning → Buongiorno.')];
+  if (li >= 1) c.push(C('e2', '___, ' + f + '!', 'See you tomorrow!', 'A domani', ['Buongiorno'], 'domani = tomorrow.'));
+  if (li >= 2) c.push(C('e3', 'Come stai? — ___!', 'Good!', 'Bene', ['Male'], 'Good → Bene.'));
+  if (li >= 3) c.push(C('e4', '___!', 'Thank you!', 'Grazie', ['Ciao'], 'Thank you → Grazie.'));
+  return c;
+}
+var HELP = [
+  { title: 'Hello · Goodbye', pose: 'wave', html: '<table class="dr-tab-t"><thead><tr><th>Who · when</th><th>Say</th></tr></thead><tbody><tr><th>friends, family</th><td>Ciao! (hi and bye)</td></tr><tr><th>adults · morning</th><td>Buongiorno!</td></tr><tr><th>adults · evening</th><td>Buonasera!</td></tr><tr><th>polite, any time</th><td>Salve!</td></tr><tr><th>bye, polite</th><td>Arrivederci!</td></tr><tr><th>see you…</th><td>A domani!<br>A dopo!<br>Ci vediamo!</td></tr><tr><th>bedtime</th><td>Buonanotte!</td></tr></tbody></table>',
+    line: 'Morning → <b>Buongiorno</b>. Evening → <b>Buonasera</b>. Bedtime only → <b>Buonanotte</b>.' },
+  { title: 'How are you? · Grazie', pose: 'open-hands', html: '<table class="dr-tab-t"><thead><tr><th>Ask</th><th>Answer</th></tr></thead><tbody><tr><td>Come stai?<br>Come va?<br>Tutto bene?</td><td>Benissimo! · Bene<br>Così così · Male<br>… E tu?</td></tr><tr><td>Grazie!</td><td>Prego!</td></tr></tbody></table>',
+    line: 'Always ask back: <b>E tu?</b> They say <b>Grazie</b>, you say <b>Prego</b>.' }
+];
+BohDrill.mount(document.getElementById('lz'), {
+  key: 'boh_drill_saluti_v1', inbox: 'boh_bc_inbox_1',
+  title: 'Drills · Ciao!', sub: 'Saluti · one step at a time', typeHint: 'Type the missing word', backHref: '../../italiano1/', backLabel: 'Boh',
+  hello: 'Say hello like an Italian. Finish a level, open the next!',
+  cheers: ['Perfetto!', 'Sì!', 'Esatto!', 'Eccellente!', 'Oooo!'],
+  levels: LEVELS, easy: easy, help: HELP, pace: 2
+});
+</script>
+<link rel="stylesheet" href="../../assets/bohphone.css?v=202610181100"><script src="../../assets/bohphone.js?v=202610151030" defer></script>
+<!-- Created by Assunta Scotto, December 11, 2026. -->
+</body>
+</html>
