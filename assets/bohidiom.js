@@ -1,4 +1,4 @@
-/* Boh · "Modo di dire": one idiomatic expression for every unit, as a bonus card. ONE file for every level.
+/* Boh · "Modo di dire": one idiomatic expression for every unit, as a card (not a bonus: part of the unit, Assunta Dec 12 2026). ONE file for every level.
    Where it shows: on the lesson's finish screen ("LEZIONE FATTA!"), under the stats. Units with no lesson path (Italiano 1 Ripasso,
    Italiano 2 Page 1, Italiano 3 Ripasso) show it on the round summary screen instead. Never inside La Prova or any graded round.
    To change an idiom: edit IDIOMS below (level → unit key → it, en, ex, exEn, note). The new units' idioms are added by
@@ -53,7 +53,7 @@
   function hasLesson(u) { try { return !!(typeof BT_LESSONS !== 'undefined' && BT_LESSONS[u]); } catch (e) { return false; } }
 
   var CSS = '.bid{align-self:stretch;border:2.5px dashed var(--accent-strong,#1A5CDF);border-radius:18px;padding:14px 16px;background:var(--card-bg,#fff);color:var(--text,#0E2A5B);display:flex;flex-direction:column;gap:6px;text-align:left}' +
-    '.bid-k{font-size:16px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-strong,#1A5CDF)}' +
+    '.bid-k{font-size:16px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-strong,#1A5CDF);display:flex;align-items:center;gap:8px}.bid-ic{flex:none}' +   /* Dec 12 2026: drawn icon, no emoji */
     '.bid-it{font-size:24px;font-weight:800;line-height:1.2;display:flex;align-items:center;gap:10px;flex-wrap:wrap}' +
     '.bid-say{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--option-default-bg,#E2EBFB);font-size:20px}' +
     '.bid-say:focus-visible{outline:3px solid var(--text,#0E2A5B);outline-offset:2px}' +
@@ -63,7 +63,7 @@
   function css() { if (D.getElementById('bid-css')) return; var s = D.createElement('style'); s.id = 'bid-css'; s.textContent = CSS; D.head.appendChild(s); }
   function card(x) {
     var d = D.createElement('div'); d.className = 'bid'; d.setAttribute('role', 'note'); d.setAttribute('aria-label', 'Modo di dire');
-    d.innerHTML = '<div class="bid-k">&#127873; Bonus · Modo di dire</div>' +
+    d.innerHTML = '<div class="bid-k"><svg class="bid-ic" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 4.5h14v8.5H9l-4 3.5V13H3z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>Modo di dire</div>' +
       '<div class="bid-it"><span>' + esc(x.it) + '</span><button class="bid-say" type="button" aria-label="Ascolta">&#128266;</button></div>' +
       '<div class="bid-en">= ' + esc(x.en) + '</div>' +
       '<div class="bid-ex">' + esc(x.ex) + '<small>' + esc(x.exEn) + '</small></div>' +
