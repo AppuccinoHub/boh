@@ -30,6 +30,9 @@
      a check code made from the whole report (BohDrill.code; teacher checker page drills/check/ says Valid or Edited);
      every saved round carries its own seal, a round changed in storage shows "changed"; rounds faster than a person
      can read are flagged "very fast"; teacher-preview rounds say TEACHER PREVIEW and the report says NOT VALID.
+   v3.8 (Dec 11 2026, Assunta, approved mockup v5): the BOH finish screen. When every level is passed, the level list becomes the
+   finish screen: the student's own Boh in their outfit, locked name, finish date and time, the My work check code, timbro stamps
+   (mastery ink), Best and Last times, play dots, Next unit. "Replay a level" opens the old level list.
    Built once for every level and unit: a page gives the words and the levels, this file runs them.
 
    How it works (Assunta, Dec 7 2026):
@@ -100,6 +103,58 @@
     '.dr-menu-l .lz-bub:before{display:none}.dr-menu-r .lz-map{grid-auto-flow:row}}' +
     '.lz-top .dr-tab-btn{margin-left:auto}@media (max-width:420px){.dr-tab-btn{padding:6px 11px;font-size:14px}.dr-tab-la{display:none}}';
   function bust(p) { return 'style="background-image:url(' + GUIDE + 'bust/' + p + '.webp)"'; }
+
+  /* v4 finish screen (Assunta, Dec 11 2026, approved mockup v5): when every level is passed, the level list becomes the BOH finish screen.
+     The student's OWN Boh in their outfit + locked name + finish date and time + the same check code as My work (so a borrowed
+     screenshot shows someone else's Boh, name and code). Timbro stamps per level: ink = mastery level (FATTO teal, ESPERTO purple,
+     MAESTRO navy + star); a Drills level goes up one mastery level each time a replay beats the best time (80% or more).
+     Best and Last time, dots = times played (3 dots, then xN). One main button: Next unit. (c) 2026 Assunta Scotto. All rights reserved. */
+  var ASSETS = GUIDE.replace(/guide\/$/, '');
+  var FIN_CSS =
+    '.df{display:flex;flex-direction:column;gap:14px}.df-l,.df-r{display:flex;flex-direction:column;gap:12px}.df-l .lz-btn{width:100%;justify-content:center;text-align:center}' +
+    '.df-me{background:var(--card);border:2px solid var(--text);border-radius:18px;padding:14px}' +
+    '.df-who{display:flex;align-items:flex-end;justify-content:center;gap:4px}' +
+    '.df-boh{width:96px;height:250px;flex:none;display:flex;align-items:flex-end;justify-content:center}' +
+    '.df-boh img{max-height:250px;max-width:110px}' +
+    '.df-prof{width:86px;height:94px;background-size:contain;background-repeat:no-repeat;background-position:bottom center;flex:none}' +
+    '.df-hi{text-align:center;margin-top:8px}.df-hi h2{margin:0;font-size:24px;line-height:1.2}.df-hi p{margin:4px 0 0;font-size:16px;font-weight:700}' +
+    '.df-id{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px;padding-top:10px;border-top:2px solid var(--line);text-align:center}' +
+    '.df-id span{display:block;font-size:12px;font-weight:700;color:var(--mut)}.df-id b{display:block;font-size:15px;font-weight:800;word-break:break-word}' +
+    '.df-id .df-code{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.5px}' +
+    '.df-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}' +
+    '.df-grid li:last-child:nth-child(odd){grid-column:1/-1}' +
+    '.df-st{width:100%;min-height:44px;background:var(--card);border:3px solid var(--ink);border-radius:14px;padding:10px 8px;text-align:center;color:var(--text);font:inherit;cursor:pointer;transform:rotate(var(--tilt,0deg))}' +
+    '.df-st:hover,.df-st:focus-visible{transform:none}' +
+    '.df-st b{display:block;font-size:17px;font-weight:800}' +
+    '.df-st .df-t{display:block;font-size:13px;font-weight:700;color:var(--mut);margin-top:2px;line-height:1.35}.df-t span{display:block;white-space:nowrap}' +
+    '.df-id b span{display:block;white-space:nowrap}' +
+    '@media (max-width:759px){.df-boh{width:76px;height:196px}.df-boh .doll{zoom:.78}.df-boh img{max-height:196px}.df-prof{width:70px;height:76px}}' +
+    '.df-dots{display:flex;gap:5px;justify-content:center;align-items:center;margin-top:6px;font-size:12px;font-weight:800;color:var(--ink)}' +
+    '.df-dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.df-dots i.on{background:var(--ink)}' +
+    '.df-word{display:block;margin-top:6px;font-size:12px;font-weight:800;letter-spacing:1px;color:var(--ink)}' +
+    '.df-m1{--ink:#0F6E56}.df-m2{--ink:#534AB7}.df-m3{--ink:#14213D}' +
+    '[data-theme="dark"] .df-m1{--ink:#5DCAA5}[data-theme="dark"] .df-m2{--ink:#AFA9EC}[data-theme="dark"] .df-m3{--ink:#F2C14E}' +
+    '.df-replay{background:none;border:0;padding:8px;color:var(--tap);font:inherit;font-weight:700;font-size:15px;text-decoration:underline;cursor:pointer;align-self:center;min-height:44px}' +
+    '.df-tip{margin:0;text-align:center;font-size:13px;font-weight:700;color:var(--mut)}' +
+    '@media (min-width:760px) and (orientation:landscape){.df{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:16px 26px;align-items:start}' +
+    '.df-l .lz-btn{margin-top:2px}}' +
+    '@media (prefers-reduced-motion:reduce){.df-st{transform:none}}';
+  var lookWait = [];
+  function withLook(fn) {   /* loads the shared Boh drawing (bohlook.css + bohlook.js) once, only when the finish screen needs it */
+    if (W.BohLook) { fn(); return; }
+    lookWait.push(fn); if (lookWait.length > 1) return;
+    if (!D.getElementById('dr-look-css')) { var l = D.createElement('link'); l.id = 'dr-look-css'; l.rel = 'stylesheet'; l.href = ASSETS + 'bohlook.css?v=20261114b'; D.head.appendChild(l); }
+    var s = D.createElement('script'); s.src = ASSETS + 'bohlook.js?v=20261114b';
+    s.onload = s.onerror = function () { var a = lookWait; lookWait = []; a.forEach(function (f) { try { f(); } catch (e) {} }); };
+    D.head.appendChild(s);
+  }
+  function profile() { try { var p = JSON.parse(W.localStorage.getItem('boh_profile_v1') || 'null'); return p && p.bohBase ? p : null; } catch (e) { return null; } }
+  function niceWhen(d, t) {   /* '2026-12-11', '14:46' -> 'Dec 11 · 2:46 PM' */
+    var M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], p = String(d || '').split('-'), q = String(t || '').split(':');
+    if (p.length !== 3 || q.length !== 2) return '–';
+    var h = +q[0], ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12;
+    return '<span>' + M[(+p[1] || 1) - 1] + ' ' + (+p[2]) + '</span><span>' + h + ':' + q[1] + ' ' + ap + '</span>';
+  }
   function speakable(t) {   /* v3.1: nothing with an arrow or a dash is ever spoken (Assunta, Dec 8 2026) */
     return String(t == null ? '' : t).replace(/[\u2190-\u21FF\u2012-\u2015\u2212-]/g, ' ').replace(/\s*[\/\u00B7]\s*/g, ', ').replace(/\s+([,.!?])/g, '$1').replace(/,(\s*,)+/g, ',').replace(/\s+/g, ' ').replace(/^[\s,]+|[\s,]+$/g, '');
   }
@@ -187,6 +242,7 @@
   function mount(root, cfg) {
     fitter(root);
     if (!D.getElementById('dr-tab-css')) { var cs = D.createElement('style'); cs.id = 'dr-tab-css'; cs.textContent = TAB_CSS; D.head.appendChild(cs); }
+    if (!D.getElementById('dr-fin-css')) { var fs = D.createElement('style'); fs.id = 'dr-fin-css'; fs.textContent = FIN_CSS; D.head.appendChild(fs); }
     var KEY = cfg.key, PROF = /[?&]prof=1\b/.test(W.location.search || '');
     var st = load();
     function load() { var o = null; try { o = JSON.parse(W.localStorage.getItem(KEY) || 'null'); } catch (e) {} return o && typeof o === 'object' ? o : {}; }
@@ -252,9 +308,10 @@
     function draw(h) { root.innerHTML = '<div class="lz dr">' + h + '<p class="lz-foot">Created by Assunta Scotto · &copy; 2026</p></div>'; }
 
     /* ------------------------------------------------ the list of levels */
-    function menu() {
+    function menu(list) {
       stop(); R = null; sel = null;
       if (!getName()) { nameGate(); return; }
+      if (list !== true && passed(L.length - 1)) { finView(); return; }
       var nx = nextLevel(), allDone = passed(L.length - 1);
       var h = top(cfg.sub || 'One step at a time', false) + '<div class="dr-menu"><div class="dr-menu-l">' +
         stage(allDone ? 'jump-joy' : 'wave', allDone ? 'Tutti i livelli! Now beat your best times.' : esc(cfg.hello)) +
@@ -272,6 +329,61 @@
         (PROF ? '<p class="lz-note">Teacher preview: every level is open. Rounds played here say TEACHER PREVIEW. <button type="button" class="lz-ghost" data-a="rename">Change the student name</button></p>' : '') +
         '</div></div>';
       draw(h); if (root.firstElementChild) root.firstElementChild.classList.add('dr-wide');
+      var b = root.querySelector('.lz-btn'); if (b) b.focus();
+    }
+
+    /* ------------------------------------------------ v4: the finish screen (every level passed) */
+    function sortLog(i) { return st.log.filter(function (e) { return e.lv === i + 1 && e.m === 'sort' && !e.pv && (!e.k || e.k === cfg.key); }); }
+    function mastery(i) {   /* 1 when passed; +1 each time a replay beats the best time (80% or more); read from the sealed log; max 3 */
+      var m = passed(i) ? 1 : 0, best = 0;
+      sortLog(i).forEach(function (e) {
+        if (e.h !== seal(e) || !(e.of > 0) || e.ok / e.of < PASS) return;
+        if (!best) best = e.ms; else if (e.ms < best) { best = e.ms; m++; }
+      });
+      return Math.max(passed(i) ? 1 : 0, Math.min(3, m));
+    }
+    function finView() {
+      var r = report(), name = getName(), p = profile(), last = null;
+      for (var k = st.log.length - 1; k >= 0; k--) { var e = st.log[k]; if (!e.k || e.k === cfg.key) { last = e; break; } }
+      var praise = bravo().replace(/!$/, '') + ', ' + esc(name.split(/\s+/)[0] || name) + '!';
+      var WORD = ['', 'FATTO', 'ESPERTO', 'MAESTRO ★'], TILT = ['-1.2deg', '1.2deg', '-0.8deg', '1deg'];
+      var tiles = L.map(function (lv, i) {
+        var id = gid(i, 'sort'), m = mastery(i) || 1, b = st.best[id], lg = sortLog(i), ls = lg.length ? lg[lg.length - 1].ms : 0;
+        var n = st.done[id] || 0, dots = '';
+        for (var d = 0; d < 3; d++) dots += '<i' + (d < n ? ' class="on"' : '') + '></i>';
+        if (n > 3) dots += '<span>&times;' + n + '</span>';
+        var bt = 'Best ' + (b ? clock(b) : '–'), lt = 'Last ' + (ls ? clock(ls) : b ? clock(b) : '–'), t = bt + ' · ' + lt;
+        return '<li><button type="button" class="df-st df-m' + m + '" style="--tilt:' + TILT[i % 4] + '" data-a="level" data-i="' + i + '" aria-label="' +
+          esc(lv.name) + '. ' + t + '. Played ' + n + ' times. ' + WORD[m].replace(' ★', '') + '. Play it again.">' +
+          '<b lang="it">' + esc(lv.name) + '</b><span class="df-t"><span>' + bt + '</span><span>' + lt + '</span></span><span class="df-dots" aria-hidden="true">' + dots + '</span>' +
+          '<span class="df-word" lang="it">' + WORD[m] + '</span></button></li>';
+      }).join('');
+      var nextHref = (cfg.next && cfg.next.href) || cfg.backHref;
+      var h = top(cfg.sub || 'One step at a time', false) + '<div class="df"><div class="df-l">' +
+        '<section class="df-me" aria-label="Your finish card">' +
+          '<div class="df-who"><div class="df-boh" role="img" aria-label="Your Boh"></div>' +
+          '<div class="df-prof" role="img" aria-label="Prof. Lo So clapping" ' + bust('clap') + '></div></div>' +
+          '<div class="df-hi"><h2 class="dsp" lang="it">' + praise + '</h2><p>Tutti i livelli! Now beat your best times.</p></div>' +
+          '<div class="df-id"><div><span>Name</span><b>' + esc(name) + '&nbsp;' + LOCK + '</b></div>' +
+          '<div><span>Finished</span><b>' + (last ? niceWhen(last.d, last.t) : '–') + '</b></div>' +
+          '<div><span>Check code</span><b class="df-code">' + esc(r.code) + '</b></div></div>' +
+          (r.pv ? '<p class="lz-note">NOT VALID · TEACHER PREVIEW</p>' : '') +
+        '</section>' +
+        '<a class="lz-btn" href="' + esc(nextHref) + '">' + esc((cfg.next && cfg.next.label) || 'Next unit') + ' &rarr;</a>' +
+        '<button type="button" class="df-replay" data-a="list">Replay a level</button>' +
+        '</div><div class="df-r"><ol class="df-grid" aria-label="Your levels">' + tiles + '</ol>' +
+        '<p class="df-tip">Tap a stamp to play that level again. Beat your best time to move up: FATTO &rarr; ESPERTO &rarr; MAESTRO.</p>' +
+        '<button type="button" class="lz-ghost dr-work-btn" data-a="work">My work · for Google Classroom</button>' +
+        (PROF ? '<p class="lz-note">Teacher preview: every level is open. Rounds played here say TEACHER PREVIEW. <button type="button" class="lz-ghost" data-a="rename">Change the student name</button></p>' : '') +
+        '</div></div>';
+      draw(h); if (root.firstElementChild) root.firstElementChild.classList.add('dr-wide');
+      var spot = root.querySelector('.df-boh');
+      function fallback() { if (spot && !spot.firstChild) spot.innerHTML = '<img alt="" src="' + ASSETS + 'boh-' + (p && /^[fmh]$/.test(p.bohBase) ? p.bohBase : 'f') + '.webp">'; }
+      if (p) withLook(function () {
+        if (!spot || !spot.isConnected) return;
+        try { if (W.BohLook && W.BohLook.dollHTML) spot.innerHTML = W.BohLook.dollHTML(p, 'dS'); } catch (e) { spot.innerHTML = ''; }
+        fallback();
+      }); else fallback();
       var b = root.querySelector('.lz-btn'); if (b) b.focus();
     }
 
@@ -540,6 +652,7 @@
       var b = e.target.closest && e.target.closest('[data-a]'); if (!b || b.tagName === 'FORM') return;
       var a = b.getAttribute('data-a');
       if (a === 'menu') menu();
+      else if (a === 'list') menu(true);
       else if (a === 'autogo') { if (autoT) { W.clearInterval(autoT); autoT = null; } if (root._drNext) root._drNext.go(); }
       else if (a === 'work') work(false);
       else if (a === 'copy') copyWork();
