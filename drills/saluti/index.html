@@ -75,7 +75,7 @@
 <div id="lz"></div>
 <noscript>Boh needs JavaScript turned on.</noscript>
 <script src="../../assets/bohvoice.js?v=202610201500"></script>
-<script src="../../assets/bohdrill.js?v=202612120100"></script>
+<script src="../../assets/bohdrill.js?v=202612120300"></script>
 <script>
 /* Italiano 1 · Unità 1 · Drills · Ciao! (Saluti). Created by Assunta Scotto, December 11, 2026.
    Original work. (c) 2026 Assunta Scotto. All rights reserved.
@@ -85,7 +85,8 @@
    - Every replay is different: each card is built fresh from pools of people, times and situations, and the boxes are reshuffled.
    - Answers are not always obvious: some cards hide a trap (a friend at 8 AM still gets Ciao). Those are marked hard.
    - For every hard card, a few simple ones follow (cfg.pace = 2), so wins keep coming.
-   - Each card's boxes never hold a second answer that would also be right. */
+   - Each card's boxes never hold a second answer that would also be right.
+   - Every level teaches first (Learn it!), and La Tabella opens by itself the first time a level opens; then it is the Tabella icon (Dec 12 2026). */
 function pk(a) { return a[Math.floor(Math.random() * a.length)]; }
 function mix(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
 /* card: key (one per pattern, for "missed before"), Italian line with ___, English situation, answer, the wrong boxes, tip, hard? */
@@ -193,21 +194,21 @@ var LEVELS = [
       { line: 'Sing it with me!', pose: 'mic', hear: 'Mattina, buongiorno! Sera, buonasera! Amici? Ciao, ciao, ciao!',
         html: '<div class="ft-chant">Mattina, <b>buongiorno!</b><br>Sera, <b>buonasera!</b><br>Amici? <b>Ciao, ciao, ciao!</b></div><p class="ft-note">mattina = morning · sera = evening · amici = friends</p>' }
     ] },
-  { id: 's2', name: 'Goodbye', rule: 'Leaving? Who is it, and when will you see them?', cards: L2,
+  { id: 's2', name: 'Goodbye', tab: 0, rule: 'Leaving? Who is it, and when will you see them?', cards: L2,
     teach: [
       { line: 'Ciao is magic: hello AND goodbye!', pose: 'finger-up', hear: 'Ciao! Arrivederci! Buonanotte!',
         html: T([['bye, friends', 'Ciao!'], ['bye, polite', 'Arrivederci!'], ['bedtime', 'Buonanotte!']]) },
       { line: 'When will I see you?', pose: 'point-you', hear: 'A domani! A dopo! Ci vediamo!',
         html: T([['tomorrow', 'A domani!'], ['later today', 'A dopo!'], ['see you!', 'Ci vediamo!']]) }
     ] },
-  { id: 's3', name: 'How are you?', rule: 'Ask. Answer. Ask back!', cards: L3,
+  { id: 's3', name: 'How are you?', tab: 1, rule: 'Ask. Answer. Ask back!', cards: L3,
     teach: [
       { line: 'Three ways to ask.', pose: 'hmm', hear: 'Come stai? Come va? Tutto bene?',
         html: T([['how are you?', 'Come stai?'], ['how\'s it going?', 'Come va?'], ['all good?', 'Tutto bene?']]) },
       { line: 'And how do YOU feel?', pose: 'open-hands', hear: 'Benissimo! Bene. Così così. Male. E tu?',
         html: T([['great', 'Benissimo!'], ['good', 'Bene'], ['so-so', 'Così così'], ['bad', 'Male'], ['and you?', 'E tu?']]) }
     ] },
-  { id: 's4', name: 'Grazie!', rule: 'The magic words.', cards: L4,
+  { id: 's4', name: 'Grazie!', tab: 1, rule: 'The magic words.', cards: L4,
     teach: [
       { line: 'The magic words!', pose: 'please', hear: 'Grazie! Prego. Scusa! Per favore.',
         html: T([['thank you', 'Grazie!'], ['you\'re welcome', 'Prego'], ['sorry', 'Scusa!'], ['please', 'per favore']]) },
@@ -240,7 +241,7 @@ BohDrill.mount(document.getElementById('lz'), {
   title: 'Drills · Ciao!', sub: 'Saluti · one step at a time', typeHint: 'Type the missing word', backHref: '../../italiano1/', backLabel: 'Boh',
   hello: 'Say hello like an Italian. Finish a level, open the next!',
   cheers: ['Perfetto!', 'Sì!', 'Esatto!', 'Eccellente!', 'Oooo!'],
-  levels: LEVELS, easy: easy, help: HELP, pace: 2
+  levels: LEVELS, easy: easy, help: HELP, pace: 2, autoTab: true
 });
 </script>
 <link rel="stylesheet" href="../../assets/bohphone.css?v=202610181100"><script src="../../assets/bohphone.js?v=202610151030" defer></script>

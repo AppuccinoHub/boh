@@ -34,7 +34,8 @@
    finish screen: the student's own Boh in their outfit, locked name, finish date and time, the My work check code, timbro stamps
    (mastery ink), Best and Last times, play dots, Next unit. "Replay a level" opens the old level list.
    v3.9 (Dec 11 2026, for Italiano 1 · Ciao!): optional pace (cfg.pace = n, cards marked hard: true): each hard card is followed by
-   n easier ones. The box number gets its own space above the word. Pages without pace work as before.
+   n easier ones. The box number gets its own space above the word. Optional auto Tabella (cfg.autoTab, lv.tab = card number):
+   opens by itself the first time a level is opened. Pages without these settings work as before.
    Built once for every level and unit: a page gives the words and the levels, this file runs them.
 
    How it works (Assunta, Dec 7 2026):
@@ -404,6 +405,9 @@
         '</div><p class="lz-note">' + (i + 1 < L.length ? 'Sort it! with 80% right on the first try opens level ' + (i + 2) + '.' : 'Last level: everything mixed. Beat your time.') + '</p>';
       draw(h);
       var b = root.querySelector('.lz-btn'); if (b) b.focus();
+      /* v3.9 auto Tabella (opt-in, cfg.autoTab; Italiano 1, Assunta Dec 12 2026): the first time a student opens a level, La Tabella opens
+         by itself at that level's card (lv.tab); once closed it stays one tap away as the Tabella icon. Replays don't reopen it. */
+      if (cfg.autoTab && cfg.help && cfg.help.length) { if (!st.tab || typeof st.tab !== 'object') st.tab = {}; if (!st.tab[lv.id || i]) { st.tab[lv.id || i] = 1; save(); helpOpen(lv.tab || 0); } }
     }
 
     /* ------------------------------------------------ Learn it! (v3): a few teach cards before the games */
@@ -679,7 +683,7 @@
       else if (a === 'totype') start('type');
       else if (a === 'pick') answer(b.getAttribute('data-v'));
       else if (a === 'next') advance();
-      else if (a === 'help') helpOpen(0);
+      else if (a === 'help') helpOpen(sel != null && L[sel] && L[sel].tab ? L[sel].tab : 0);   /* v3.9: opens at the current level's card when the page sets lv.tab */
       else if (a === 'hear') { if (R && R.q) voice(R.q[R.i], R.q[R.i].say || R.q[R.i].full); }
       else if (a === 'clip') { if (R && R.q) clip(R.q[R.i].clip); }
       else if (a === 'slow') { songRate = songRate < 1 ? 1 : 0.75; b.setAttribute('aria-pressed', String(songRate < 1)); if (R && R.q) clip(R.q[R.i].clip); }
