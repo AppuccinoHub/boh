@@ -263,7 +263,7 @@
         var d = D.createElement('div'); d.className = 'blb bid';
         var btns = (b.listen || []).map(function (x, i) { return '<button type="button" class="ls-wbw" data-i="' + i + '">' + (done('bb_' + LV + '_' + u + '_' + i) ? '&#10003; ' : '&#128266; ') + 'Domanda ' + (i + 1) + '</button>'; }).join('') +
           (b.read ? '<button type="button" class="ls-wbw" data-r="1">' + (done('bb_' + LV + '_' + u + '_read') ? '&#10003; ' : '&#128214; ') + esc(b.read.title) + '</button>' : '');
-        d.innerHTML = '<div class="bid-k">&#127911; Bonus · Ascolta e leggi</div><div class="bid-note">Hear a question and answer out loud, or read a short text and answer the questions.</div><div class="ls-wb">' + btns + '</div>';
+        d.innerHTML = '<div class="bid-k"><svg class="bid-ic" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3.5 12V10a6.5 6.5 0 0 1 13 0v2" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="2.5" y="11" width="4" height="6" rx="1.5" fill="currentColor"/><rect x="13.5" y="11" width="4" height="6" rx="1.5" fill="currentColor"/></svg>Ascolta e leggi</div><div class="bid-note">Hear a question and answer out loud, or read a short text and answer the questions.</div><div class="ls-wb">' + btns + '</div>';
         d.addEventListener('click', function (e) {
           var t = e.target.closest ? e.target.closest('button') : null; if (!t) return;
           var redo = function () { if (d.parentNode) d.parentNode.removeChild(d); };
