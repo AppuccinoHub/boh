@@ -36,6 +36,13 @@
    v3.9 (Dec 11 2026, for Italiano 1 · Ciao!): optional pace (cfg.pace = n, cards marked hard: true): each hard card is followed by
    n easier ones. The box number gets its own space above the word. Optional auto Tabella (cfg.autoTab, lv.tab = card number):
    opens by itself the first time a level is opened. Pages without these settings work as before.
+   v3.11 (Dec 15 2026, Assunta, approved mockup "Adesso lo so whole song"): optional whole song (cfg.whole = { lines, starts, parts: [[name,
+   first line]], en: [numbers of the English lines] }, needs cfg.song). The level list gets one button, Play the whole song: the song plays start to finish, one part
+   of the lyrics at a time, and each line lights up while it is sung. No score, no BC. Pages without cfg.whole work exactly as before.
+   Also v3.11, optional: cfg.spread = true (the choices are mixed again every time a card opens, also when a missed card comes back, and with 3 or
+   more choices the right one never sits in the same spot twice in a row); a card may carry c.fresh() (new choices each time it opens) and c.wide
+   (long choices, one per row on phones); lv.only = 'sort' (a level with choices only, no Type it!).
+   Boh. Created by Assunta Scotto, 2026. (v3.10 is the number used by the Dec 12 "fixes-3branch" job.)
    Built once for every level and unit: a page gives the words and the levels, this file runs them.
 
    How it works (Assunta, Dec 7 2026):
@@ -143,6 +150,19 @@
     '@media (min-width:760px) and (orientation:landscape){.df{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:16px 26px;align-items:start}' +
     '.df-l .lz-btn{margin-top:2px}}' +
     '@media (prefers-reduced-motion:reduce){.df-st{transform:none}}';
+  /* v3.11 whole song look; added to the page only when cfg.whole is set */
+  var WHOLE_CSS =
+    '.dw .dr-tab-btn{display:none}.dw-play{flex:1;display:flex;flex-direction:column;gap:12px}' +
+    '.dw-ly{flex:1;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 10px;display:flex;flex-direction:column;justify-content:center;text-align:center}' +
+    '.dw-ly h2{margin:0 0 6px;font-size:17px;font-weight:800;color:var(--mut)}' +
+    '.dw-ly p{margin:0;font-size:22px;font-weight:800;line-height:1.2;padding:5px 2px;border-radius:12px}' +
+    '.dw-ly p.is-now{background:var(--pop);color:var(--pop-text)}' +
+    '.dw-side{display:flex;flex-direction:column;gap:12px}.dw-side .lz-bust{display:none}.dw-row{display:flex;gap:10px}.dw-row button{flex:1;min-height:52px;font-size:18px}' +
+    '.dw-pos{margin:0}.dw-end .lz-col{max-width:420px;width:100%;align-self:center}.dw-end{flex:1;justify-content:center}' +
+    '@media (max-width:799px){.dr-menu.has-whole .lz-bust{width:128px!important;height:139px!important}.dr-menu.has-whole .lz-bub,.dr-menu.has-whole .lz-bub *{margin-bottom:0;font-size:18px!important}.dr-menu.has-whole,.dr-menu.has-whole>div{gap:8px}}' +
+    '@media (max-width:799px) and (max-height:700px){.dr-menu.has-whole .lz-bust{width:76px!important;height:82px!important}.dr-menu.has-whole .lz-bub,.dr-menu.has-whole .lz-bub *{font-size:16px!important;padding:7px 11px}.dw-ly{padding-block:6px}.dw-ly p{font-size:20px;padding-block:3px}}' +
+    '@media (min-width:800px) and (min-aspect-ratio:23/20){.dw-play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);gap:26px;align-items:stretch}' +
+    '.dw-side{order:-1;justify-content:center;align-items:center}.dw-side .lz-bust{display:block;width:190px;height:206px}.dw-row{flex-direction:column;width:100%}.dw-ly p{font-size:28px}}';
   var lookWait = [];
   function withLook(fn) {   /* loads the shared Boh drawing (bohlook.css + bohlook.js) once, only when the finish screen needs it */
     if (W.BohLook) { fn(); return; }
@@ -246,6 +266,7 @@
   function mount(root, cfg) {
     fitter(root);
     if (!D.getElementById('dr-tab-css')) { var cs = D.createElement('style'); cs.id = 'dr-tab-css'; cs.textContent = TAB_CSS; D.head.appendChild(cs); }
+    if (cfg.whole && !D.getElementById('dr-whole-css')) { var ws = D.createElement('style'); ws.id = 'dr-whole-css'; ws.textContent = WHOLE_CSS; D.head.appendChild(ws); }
     if (!D.getElementById('dr-fin-css')) { var fs = D.createElement('style'); fs.id = 'dr-fin-css'; fs.textContent = FIN_CSS; D.head.appendChild(fs); }
     var KEY = cfg.key, PROF = /[?&]prof=1\b/.test(W.location.search || '');
     var st = load();
@@ -261,7 +282,7 @@
     }
     var L = cfg.levels, R = null, timer = null, sel = null, autoT = null;
     /* v3.4: the song, one audio for the whole page; a clip plays [start, end] of it */
-    var SONG = null, songEnd = null, songRate = 1, songT = null;
+    var SONG = null, songEnd = null, songRate = 1, songT = null, songN = 0;   /* songN: v3.11, the newest play request wins */
     if (cfg.song && cfg.song.src) { try { SONG = new W.Audio(cfg.song.src); SONG.preload = 'auto'; } catch (e) { SONG = null; } }
     function clipOK(x) { return !!(SONG && x && x.length === 2 && x[1] > x[0]); }
     function songTick() {
@@ -274,13 +295,14 @@
     }
     function clip(x) {
       if (!clipOK(x)) return false;
+      var my = ++songN;
       try {
         if (W.speechSynthesis) W.speechSynthesis.cancel();
         SONG.pause(); SONG.playbackRate = songRate; songEnd = x[1];
         if (SONG.readyState >= 1) SONG.currentTime = x[0];
         else {   /* not loaded yet: start silent (keeps the tap's permission to play), jump to the line, then unmute */
           SONG.muted = true;
-          SONG.addEventListener('loadedmetadata', function jump() { SONG.removeEventListener('loadedmetadata', jump); SONG.currentTime = x[0];
+          SONG.addEventListener('loadedmetadata', function jump() { SONG.removeEventListener('loadedmetadata', jump); if (my !== songN) return; SONG.currentTime = x[0];
             SONG.addEventListener('seeked', function on() { SONG.removeEventListener('seeked', on); SONG.muted = false; }); });
         }
         var pr = SONG.play(); if (pr && pr.catch) pr.catch(function () { songEnd = null; SONG.muted = false; });
@@ -289,6 +311,69 @@
       return true;
     }
     function hush() { if (SONG) { try { SONG.pause(); } catch (e) {} songEnd = null; songTick(); } }
+
+    /* ------------------------------------------------ v3.11: the whole song, start to finish */
+    var WH = cfg.whole && SONG && cfg.whole.starts && cfg.whole.starts.length === cfg.whole.lines.length ? cfg.whole : null, whPart = -1, whLine = -2;
+    function whFirst(k) { for (var i = WH.parts[k][1]; i < WH.starts.length; i++) if (WH.starts[i] != null) return WH.starts[i]; return Infinity; }
+    function whOn() { return !!root.querySelector('.dw-ly'); }
+    function whShow(k) {
+      whPart = k; whLine = -2;
+      var a = WH.parts[k][1], b = k + 1 < WH.parts.length ? WH.parts[k + 1][1] : WH.lines.length, h = '<h2>' + esc(WH.parts[k][0]) + '</h2>';
+      for (var i = a; i < b; i++) h += '<p data-w="' + i + '" lang="' + ((WH.en || []).indexOf(i) !== -1 ? 'en' : 'it') + '">' + esc(WH.lines[i]) + '</p>';
+      root.querySelector('.dw-ly').innerHTML = h;
+      var ds = root.querySelectorAll('.dw-dots i'); for (var d = 0; d < ds.length; d++) ds[d].className = d < k ? 'on' : d === k ? 'cur' : '';
+    }
+    function whTick() {
+      if (!whOn()) return;
+      var t = SONG.currentTime, n = -1, p = 0, i;
+      for (i = 0; i < WH.starts.length; i++) if (WH.starts[i] != null && WH.starts[i] - 0.1 <= t) n = i;
+      while (p + 1 < WH.parts.length && whFirst(p + 1) - 0.35 <= t) p++;   /* the next part comes up just before its first line */
+      if (p !== whPart) whShow(p);
+      if (n !== whLine) {
+        whLine = n;
+        var ps = root.querySelectorAll('.dw-ly p'); for (i = 0; i < ps.length; i++) ps[i].classList.toggle('is-now', +ps[i].getAttribute('data-w') === n);
+      }
+    }
+    function whLoop() { if (!whOn()) return; whTick(); W.requestAnimationFrame(whLoop); }
+    function whLabel() { var b = root.querySelector('[data-a="wpause"]'); if (b) b.textContent = SONG.paused ? 'Play' : 'Pause'; }
+    function whPlay() {
+      var m = root.querySelector('.dw-pos'); if (m) m.textContent = '';
+      var pr = SONG.play(); if (pr && pr.catch) pr.catch(function (e) { whLabel(); if (e && e.name === 'AbortError') return; var q = root.querySelector('.dw-pos'); if (q) q.textContent = 'The song did not start. Tap Play.'; });
+    }
+    function whole() {
+      if (!WH) return;
+      stop(); sel = null; R = null; songN++; songEnd = null;
+      var most = 0; WH.parts.forEach(function (x, k) { most = Math.max(most, (k + 1 < WH.parts.length ? WH.parts[k + 1][1] : WH.lines.length) - x[1]); });
+      draw(top('The whole song', true) +
+        '<div class="lz-dots dw-dots" aria-hidden="true">' + WH.parts.map(function () { return '<i></i>'; }).join('') + '</div>' +
+        '<div class="dw-play"><section class="dw-ly" aria-label="The words of the song"></section>' +
+        '<div class="dw-side"><div class="lz-bust" role="img" aria-label="Prof. Lo So singing" ' + bust('mic') + '></div>' +
+        '<div class="dw-row"><button type="button" class="lz-btn" data-a="wpause">Pause</button><button type="button" class="lz-ghost" data-a="whole">Start over</button></div></div></div>' +
+        '<p class="lz-note dw-pos" role="status"></p>');
+      root.firstElementChild.classList.add('dr-wide', 'dw');
+      /* keep the height of the longest part, so the buttons never move */
+      for (var k = 0; k < WH.parts.length; k++) if ((k + 1 < WH.parts.length ? WH.parts[k + 1][1] : WH.lines.length) - WH.parts[k][1] === most) { whShow(k); break; }
+      var ly = root.querySelector('.dw-ly'); ly.style.flex = 'none'; ly.parentNode.style.alignItems = 'start'; var hh = ly.offsetHeight; ly.style.flex = ''; ly.parentNode.style.alignItems = ''; ly.style.minHeight = hh + 4 + 'px';
+      whPart = -1; whLine = -2;
+      try { SONG.pause(); SONG.muted = false; SONG.playbackRate = 1; SONG.currentTime = 0; } catch (e) {}
+      whTick(); whPlay(); W.requestAnimationFrame(whLoop);
+      var b = root.querySelector('.lz-btn'); if (b) b.focus();
+    }
+    function whEnd() {
+      if (!whOn()) return;
+      var all = passed(L.length - 1), nx = nextLevel();
+      draw(top('The whole song', true) +
+        '<div class="lz-big dw-end"><div class="lz-bust" role="img" aria-label="Prof. Lo So clapping" ' + bust('clap') + '></div>' +
+        '<h2 class="dsp" lang="it">' + esc(cfg.title) + '</h2><p>You heard the whole song. Ready to practice?</p>' +
+        '<div class="lz-row lz-col"><button type="button" class="lz-btn" data-a="level" data-i="' + nx + '">' + (all ? 'Play level ' + L.length + ' again' : 'Level ' + (nx + 1) + ' · ' + esc(L[nx].name)) + '</button>' +
+        '<button type="button" class="lz-ghost" data-a="whole">Play it again</button></div></div>');
+      root.firstElementChild.classList.add('dw');
+      var b = root.querySelector('.lz-btn'); if (b) b.focus();
+    }
+    if (WH) {
+      SONG.addEventListener('play', whLabel); SONG.addEventListener('pause', whLabel); SONG.addEventListener('ended', whEnd);
+      SONG.addEventListener('error', function () { var q = root.querySelector('.dw-pos'); if (q) q.textContent = 'The song could not load. Reload the page.'; });
+    }
     function voice(o, text) { if (o && clip(o.clip)) return; say(text); }
 
     /* ------------------------------------------------ progress */
@@ -317,9 +402,10 @@
       if (!getName()) { nameGate(); return; }
       if (list !== true && passed(L.length - 1)) { finView(); return; }
       var nx = nextLevel(), allDone = passed(L.length - 1);
-      var h = top(cfg.sub || 'One step at a time', false) + '<div class="dr-menu"><div class="dr-menu-l">' +
+      var h = top(cfg.sub || 'One step at a time', false) + '<div class="dr-menu' + (WH ? ' has-whole' : '') + '"><div class="dr-menu-l">' +
         stage(allDone ? 'jump-joy' : 'wave', allDone ? 'Tutti i livelli! Now beat your best times.' : esc(cfg.hello)) +
         '<button type="button" class="lz-btn" data-a="level" data-i="' + nx + '">' + (allDone ? 'Play level ' + L.length + ' again' : 'Level ' + (nx + 1) + ' · ' + esc(L[nx].name)) + '</button>' +
+        (WH ? '<button type="button" class="lz-ghost" data-a="whole">Play the whole song</button>' : '') +
         '</div><div class="dr-menu-r"><ol class="lz-map dr-map" aria-label="All levels">';
       L.forEach(function (lv, i) {
         var ok = passed(i), on = open(i), cur = !allDone && i === nx, b = st.best[gid(i, 'sort')];
@@ -401,7 +487,7 @@
         '<div class="dr-games">' +
         (lv.teach ? '<button type="button" class="lz-btn dr-game" data-a="learn"><span><b>Learn it!</b><small>' + lv.teach.length + (lv.teach.length === 1 ? ' quick card' : ' quick cards') + '</small></span><em>' + (st.done[gid(i, 'learn')] ? 'Seen' : 'Start here') + '</em></button>' : '') +
         '<button type="button" class="' + (lv.teach ? 'lz-ghost' : 'lz-btn') + ' dr-game" data-a="start" data-m="sort"><span><b>Sort it!</b><small>Tap the right box</small></span><em>' + (bs ? 'Best ' + clock(bs) : 'No best yet') + '</em></button>' +
-        '<button type="button" class="' + (to ? 'lz-ghost' : 'lz-ghost is-locked') + ' dr-game" data-a="start" data-m="type"' + (to ? '' : ' aria-disabled="true"') + '><span><b>Type it!</b><small>' + (to ? esc(cfg.typeHint || 'Type the answer') : 'Opens after Sort it!') + '</small></span><em>' + (bt ? 'Best ' + clock(bt) : to ? 'No best yet' : LOCK) + '</em></button>' +
+        (lv.only === 'sort' ? '' : '<button type="button" class="' + (to ? 'lz-ghost' : 'lz-ghost is-locked') + ' dr-game" data-a="start" data-m="type"' + (to ? '' : ' aria-disabled="true"') + '><span><b>Type it!</b><small>' + (to ? esc(cfg.typeHint || 'Type the answer') : 'Opens after Sort it!') + '</small></span><em>' + (bt ? 'Best ' + clock(bt) : to ? 'No best yet' : LOCK) + '</em></button>') +
         '</div><p class="lz-note">' + (i + 1 < L.length ? 'Sort it! with 80% right on the first try opens level ' + (i + 2) + '.' : 'Last level: everything mixed. Beat your time.') + '</p>';
       draw(h);
       var b = root.querySelector('.lz-btn'); if (b) b.focus();
@@ -440,6 +526,7 @@
     }
     function start(mode) {
       if (sel == null) return;
+      if (L[sel].only === 'sort') mode = 'sort';   /* v3.11 */
       if (mode === 'type' && !typeOpen(sel)) { var g = root.querySelector('[data-m="type"] small'); if (g) g.textContent = 'Finish Sort it! first.'; return; }
       R0mode = mode; var q = deck(sel);
       R = { li: sel, mode: mode, q: q, i: 0, main: q.length, first: 0, missRun: 0, ladders: 0, missed: [], t0: Date.now(), streak: 0, fb: null, locked: false };
@@ -484,7 +571,21 @@
       if (b) b.focus();
     }
     function done() { var n = 0; for (var k = 0; k < R.i; k++) if (!R.q[k].ladder && !R.q[k].again) n++; return n; }
+    var lastSpot = -1;   /* v3.11: where the right answer was on the card before */
+    function arrange(c) {
+      if (!cfg.spread) return;
+      var key = c.ladder ? 'two' : 'boxes', a = c.fresh && !c.ladder ? c.fresh() : c[key];
+      if (!a) return;
+      a = shuffle(a); var at = a.indexOf(c.answer);
+      if (a.length > 2) {   /* not the spot of the card before, and a missed card not its own old spot */
+        var free = []; for (var k = 0; k < a.length; k++) if (k !== lastSpot && !(c.again && k === c.spot)) free.push(k);
+        var to = free[Math.floor(Math.random() * free.length)], x = a[to]; a[to] = a[at]; a[at] = x; at = to;
+      }
+      c.spot = at;
+      lastSpot = at; c[key] = a;
+    }
     function play() {
+      if (R.mixed !== R.i) { R.mixed = R.i; if (R.mode === 'sort' || R.q[R.i].ladder) arrange(R.q[R.i]); }
       var c = R.q[R.i], lv = L[R.li], n = done(), dots = '';
       for (var k = 0; k < R.main; k++) dots += '<i class="' + (k < n ? 'on' : k === n && !c.ladder && !c.again ? 'cur' : '') + '"></i>';
       var useBoxes = R.mode === 'sort' || c.ladder;
@@ -497,7 +598,7 @@
         (c.ask ? '<p class="dr-ask">' + (useBoxes ? 'Tap ' : 'Type ') + c.ask + '</p>' : '');   /* v3.3: page-written direction (may hold <b>) */
       if (useBoxes) {
         var bx = c.ladder ? c.two : c.boxes;
-        h += '<div class="dr-boxes n' + bx.length + '" role="group" aria-label="Pick the right one">' + bx.map(function (b, k) {
+        h += '<div class="dr-boxes n' + bx.length + (c.wide ? ' is-wide' : '') + '" role="group" aria-label="Pick the right one">' + bx.map(function (b, k) {
           var cls = 'lz-opt dr-box';
           if (R.fb) cls += b === c.answer ? ' ok' : (norm(R.fb.pick) === norm(b) ? ' pop' : ' dim');
           return '<button type="button" class="' + cls + '" data-a="pick" data-v="' + esc(b) + '"' + (R.locked ? ' disabled' : '') + ' lang="it"><span class="dr-k" aria-hidden="true">' + (k + 1) + '</span>' + esc(b) + '</button>';
@@ -576,7 +677,7 @@
     }
     /* v3.5: what comes after a round (Assunta, Dec 11 2026) */
     function nextStep(li, mode, counts) {
-      if (mode === 'sort') return { label: 'Type it!', go: function () { sel = li; start('type'); } };
+      if (mode === 'sort' && L[li].only !== 'sort') return { label: 'Type it!', go: function () { sel = li; start('type'); } };
       if (!passed(li)) return { label: 'Sort it! again', go: function () { sel = li; start('sort'); } };
       if (li + 1 < L.length) {
         var nl = L[li + 1];
@@ -668,6 +769,8 @@
       if (a === 'menu') menu();
       else if (a === 'list') menu(true);
       else if (a === 'autogo') { if (autoT) { W.clearInterval(autoT); autoT = null; } if (root._drNext) root._drNext.go(); }
+      else if (a === 'whole') whole();
+      else if (a === 'wpause') { if (SONG.paused) whPlay(); else SONG.pause(); }
       else if (a === 'work') work(false);
       else if (a === 'copy') copyWork();
       else if (a === 'pic') picture();

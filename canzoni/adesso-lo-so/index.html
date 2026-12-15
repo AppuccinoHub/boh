@@ -38,6 +38,9 @@
 .dr-en{font-size:15px;color:var(--mut);font-weight:700}
 .dr-boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .dr-boxes.n3{grid-template-columns:1fr}
+.dr-boxes.is-wide{grid-template-columns:1fr;font-size:21px}.dr-boxes.is-wide .dr-box{min-height:58px;padding:12px 34px}
+@media (max-width:799px) and (max-height:700px){.dr-boxes.is-wide{gap:7px;font-size:19px}.dr-boxes.is-wide .dr-box{min-height:46px;padding:6px 30px}}
+@media (min-width:800px){.dr-boxes.is-wide{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .dr-boxes.n3 .dr-box{min-height:60px}
 .dr-boxes{font-size:24px}
 .dr-box{position:relative;min-height:72px}
@@ -78,7 +81,7 @@
 <div id="lz"></div>
 <noscript>Boh needs JavaScript turned on.</noscript>
 <script src="../../assets/bohvoice.js?v=202610201500"></script>
-<script src="../../assets/bohdrill.js?v=202612112330"></script>
+<script src="../../assets/bohdrill.js?v=202612151030"></script>
 <script>
 /* Italiano 2 · Unità 6 · Bonus · Adesso lo so! (the articles song). Created by Assunta Scotto, December 11, 2026.
    Original work: song, lyrics and unit (c) 2026 Assunta Scotto. All rights reserved. Song made by Assunta Scotto on a paid Suno plan.
@@ -99,7 +102,7 @@ var LINES = [
   'Il, lo, la!', 'I, gli, le!', 'Adesso lo so!', 'Canta con me!'
 ];
 /* When each line starts, in hundredths of a second: Assunta's taps from the "Time the song" page (- = not sung). */
-var TIMES = 'ALS1:386,604,829,994,1074,1347,1692,2166,2414,2702,2843,2923,3051,3237,3389,3572,3758,3855,4066,4200,4388,4735,5122,5435,5750,5929,6077,6265,6426,6617,6748,6876,7095,7231,7401,7561,7748,7942,8071,8225,8812,8932,9115,9297,9428,9609,9770,9921,10150,10475,10945,11179';   /* tapped by Assunta, December 11, 2026 */
+var TIMES = 'ALS1:54,568,815,987,1075,1324,1706,2023,2315,2518,2659,2830,3087,3171,3309,3486,3652,3812,3989,4102,4272,4561,5009,5240,5639,5894,6122,6251,6433,6594,6772,6983,7127,7282,7449,7613,7785,7941,8106,8302,8582,8936,9153,9332,9462,9613,9818,9977,10145,10298,10791,11154';   /* tapped again and corrected by Assunta Scotto, December 15, 2026 (replaces December 11, 2026) */
 var SONG_END = 116.4;
 var T = (function () {
   var p = TIMES.replace(/^ALS1:/, '').split(','), out = [];
@@ -147,33 +150,35 @@ function L2() {
   });
   return out;
 }
-/* Levels 3 and 4 · Dettato: hear the line, tap it (Sort it!) or write it (Type it!) */
+/* Levels 3 and 4 · Dettato: hear the line, tap the one you hear */
+/* Dec 15 2026 (Assunta): Dettato is choices only. 4 choices; the 3 wrong ones are picked fresh from a bigger set each time, also when a missed card comes back. */
 function dict(text, wrong, k, tip) {
-  return { key: 'w:' + text, kick: 'Dettato', show: '', ask: 'what you hear.', answer: text, boxes: mix([text].concat(wrong)), two: mix([text, wrong[0]]),
+  function fresh() { return mix([text].concat(mix(wrong).slice(0, 3))); }
+  return { key: 'w:' + text, kick: 'Dettato', show: '', ask: 'what you hear.', answer: text, boxes: fresh(), fresh: fresh, wide: true, two: mix([text, mix(wrong)[0]]),
     accept: [text], full: text, clip: line(k), tip: tip };
 }
 function L3() {
   return [
-    dict('il libro, il gelato', ['il libro, la gelato', 'lo libro, il gelato'], 12, TIP.il),
-    dict('la pizza, la ragazza', ['la pizza, lo ragazza', 'il pizza, la ragazza'], 13, TIP.la),
-    dict('lo zaino, lo studente', ['il zaino, lo studente', 'lo zaino, il studente'], 14, TIP.lo),
-    dict("l'amico", ['lo amico', 'il amico'], 15, TIP["l'"]),
-    dict('zeta, lo', ['zeta, la', 'zeta, il'], 16, 'z → lo: lo zaino.'),
-    dict("il, lo, la, l'apostrofo", ["il, la, lo, l'apostrofo", "il, lo, le, l'apostrofo"], 4, 'The order of the song: il, lo, la, then l\'.'),
-    dict('i, gli, le, adesso lo so', ['i, gli, la, adesso lo so', 'i, le, gli, adesso lo so'], 5, 'Many: i, gli, le.')
+    dict('il libro, il gelato', ['il libro, la gelato', 'il libro, lo gelato', 'lo libro, il gelato', 'la libro, il gelato', 'lo libro, la gelato', 'la libro, lo gelato'], 12, TIP.il),
+    dict('la pizza, la ragazza', ['la pizza, lo ragazza', 'la pizza, il ragazza', 'il pizza, la ragazza', 'lo pizza, la ragazza', 'il pizza, lo ragazza', 'lo pizza, il ragazza'], 13, TIP.la),
+    dict('lo zaino, lo studente', ['il zaino, lo studente', 'la zaino, lo studente', 'lo zaino, il studente', 'lo zaino, la studente', 'il zaino, il studente', 'la zaino, il studente'], 14, TIP.lo),
+    dict("l'amico", ['lo amico', 'il amico', 'la amico', "l'amica"], 15, TIP["l'"]),
+    dict('zeta, lo', ['zeta, la', 'zeta, il', 'zeta, le', 'zeta, gli'], 16, 'z → lo: lo zaino.'),
+    dict("il, lo, la, l'apostrofo", ["il, la, lo, l'apostrofo", "lo, il, la, l'apostrofo", "lo, la, il, l'apostrofo", "la, il, lo, l'apostrofo", "la, lo, il, l'apostrofo"], 4, 'The order of the song: il, lo, la, then l\'.'),
+    dict('i, gli, le, adesso lo so', ['i, le, gli, adesso lo so', 'gli, i, le, adesso lo so', 'gli, le, i, adesso lo so', 'le, i, gli, adesso lo so', 'le, gli, i, adesso lo so'], 5, 'Many: i, gli, le.')
   ];
 }
 function L4() {
   return [
-    dict('il libro, i libri', ['il libro, il libri', 'il libro, gli libri'], 24, TIP.i),
-    dict('lo zaino, gli zaini', ['lo zaino, i zaini', 'lo zaino, le zaini'], 25, TIP.gli),
-    dict('la pizza, le pizze', ['la pizza, la pizze', 'la pizza, i pizze'], 26, TIP.le),
-    dict("l'amico, gli amici", ["l'amico, i amici", "l'amico, le amici"], 28, TIP.gli),
-    dict("l'amica, le amiche", ["l'amica, gli amiche", "l'amica, la amiche"], 29, TIP.le),
-    dict('il diventa i', ['il diventa gli', 'il diventa le'], 32, TIP.i),
-    dict('lo diventa gli', ['lo diventa i', 'lo diventa le'], 33, TIP.gli),
-    dict('la diventa le', ['la diventa la', 'la diventa i'], 34, TIP.le),
-    dict('adesso lo so', ['adesso la so', 'adesso li so'], 47, 'Adesso lo so! = Now I know!')
+    dict('il libro, i libri', ['il libro, il libri', 'il libro, gli libri', 'il libro, le libri', 'lo libro, i libri', 'la libro, i libri'], 24, TIP.i),
+    dict('lo zaino, gli zaini', ['lo zaino, i zaini', 'lo zaino, le zaini', 'lo zaino, lo zaini', 'il zaino, gli zaini', 'la zaino, gli zaini'], 25, TIP.gli),
+    dict('la pizza, le pizze', ['la pizza, la pizze', 'la pizza, i pizze', 'la pizza, gli pizze', 'il pizza, le pizze', 'lo pizza, le pizze'], 26, TIP.le),
+    dict("l'amico, gli amici", ["l'amico, i amici", "l'amico, le amici", "l'amico, lo amici", 'il amico, gli amici', 'lo amico, gli amici'], 28, TIP.gli),
+    dict("l'amica, le amiche", ["l'amica, gli amiche", "l'amica, la amiche", "l'amica, i amiche", 'il amica, le amiche', 'lo amica, le amiche'], 29, TIP.le),
+    dict('il diventa i', ['il diventa gli', 'il diventa le', 'il diventa la', 'lo diventa i', 'la diventa i'], 32, TIP.i),
+    dict('lo diventa gli', ['lo diventa i', 'lo diventa le', 'lo diventa la', 'il diventa gli', 'la diventa gli'], 33, TIP.gli),
+    dict('la diventa le', ['la diventa lo', 'la diventa i', 'la diventa gli', 'il diventa le', 'lo diventa le'], 34, TIP.le),
+    dict('adesso lo so', ['adesso la so', 'adesso li so', 'adesso le so', 'adesso il so'], 47, 'Adesso lo so! = Now I know!')
   ];
 }
 /* Level 5 · Completa la canzone: one blank in a line of the song, after hearing it */
@@ -201,9 +206,9 @@ var LEVELS = [
     teach: [song(4, 11, 'Il ritornello', 'Listen first. Sing along if you want!'), song(12, 19, 'Verse 1', 'One thing: il, lo, la, l\'.')] },
   { id: 's2', name: 'Listen · many', label: 'Type the article you hear', rule: 'Many: <b>i · gli · le</b>.', cards: L2,
     teach: [song(24, 31, 'Verse 2', 'From one to many!'), song(32, 39, 'Dance break', 'il → i · lo → gli · la → le')] },
-  { id: 's3', name: 'Dettato · one', label: 'Write what you hear', rule: 'Listen. Tap <b>Play it</b> as many times as you want. <b>Slower</b> helps.', cards: L3,
-    teach: [{ line: 'Dettato = dictation. Listen, then write.', pose: 'think', html: '<div class="ft-big">Play it · Slower · Play it again</div><p class="ft-note">Capitals and commas never count. Use the \' button for l\'.</p>', hear: '' }] },
-  { id: 's4', name: 'Dettato · many', label: 'Write what you hear', rule: 'Listen for <b>i · gli · le</b>.', cards: L4 },
+  { id: 's3', name: 'Dettato · one', only: 'sort', label: 'Tap what you hear', rule: 'Listen. Tap <b>Play it</b> as many times as you want. <b>Slower</b> helps.', cards: L3,
+    teach: [{ line: 'Dettato = dictation. Listen, then tap what you hear.', pose: 'think', html: '<div class="ft-big">Play it · Slower · Play it again</div><p class="ft-note">Listen for the little words: il · lo · la · l\'.</p>', hear: '' }] },
+  { id: 's4', name: 'Dettato · many', only: 'sort', label: 'Tap what you hear', rule: 'Listen for <b>i · gli · le</b>.', cards: L4 },
   { id: 's5', name: 'Fill in the song', label: 'Type the missing article', rule: 'Listen to the line, then fill in the missing <b>the</b>.', cards: L5,
     teach: [song(40, 51, 'Final chorus', 'Prima dicevo Boh... adesso lo so!')] }
 ];
@@ -229,11 +234,15 @@ function easy(li) { return li === 1 || li === 3 ? L2() : L1(); }
 if (!TIMED && window.console) console.warn('Adesso lo so!: the song is not timed yet (TIMES is empty).');
 BohDrill.mount(document.getElementById('lz'), {
   key: 'boh_song_adessoloso_v1', inbox: 'boh_bc_inbox_2',
-  title: 'Adesso lo so!', sub: 'The articles song · listen, write, fill in', typeHint: 'Type the answer',
+  title: 'Adesso lo so!', sub: 'The articles song · listen, choose, fill in', typeHint: 'Type the answer',
   backHref: '../../italiano2/', backLabel: 'Boh',
-  hello: 'Canta con me! Listen first, then write, then fill in the song.',
+  hello: 'Canta con me! Listen first, then choose, then fill in the song.',
   cheers: ['Perfetto!', 'Sì!', 'Esatto!', 'Eccellente!', 'Oooo!'],
   song: { src: 'adesso-lo-so.mp3' },
+  /* Play the whole song (Assunta, Dec 15 2026): [part, number of its first line]; en = the English lines. Boh. Created by Assunta Scotto, 2026. */
+  whole: { lines: LINES, starts: TIMED ? T : null, en: [0, 10, 17, 18, 30, 31, 42],
+    parts: [['Intro', 0], ['Chorus', 4], ['Verse 1', 12], ['Chorus', 20], ['Verse 2', 24], ['Dance break', 32], ['Final chorus', 40], ['The end', 48]] },
+  spread: true,   /* the right answer never sits in the same spot twice in a row (Assunta, Dec 15 2026) */
   levels: LEVELS, easy: easy, help: HELP
 });
 </script>
