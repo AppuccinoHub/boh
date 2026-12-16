@@ -81,7 +81,7 @@
 <div id="lz"></div>
 <noscript>Boh needs JavaScript turned on.</noscript>
 <script src="../../assets/bohvoice.js?v=202610201500"></script>
-<script src="../../assets/bohdrill.js?v=202612151030"></script>
+<script src="../../assets/bohdrill.js?v=202612161400"></script>
 <script>
 /* Italiano 2 · Unità 6 · Bonus · Adesso lo so! (the articles song). Created by Assunta Scotto, December 11, 2026.
    Original work: song, lyrics and unit (c) 2026 Assunta Scotto. All rights reserved. Song made by Assunta Scotto on a paid Suno plan.
@@ -200,16 +200,142 @@ function L5() {
     gap('lo diventa ___!', 'gli', 33, 'lo diventa gli!'), gap('la diventa ___!', 'le', 34, 'la diventa le!')
   ];
 }
+/* ---- Rounds 2 and 3 (Assunta, Dec 16 2026): each replay of a level asks a new kind of question. Same words, same song lines.
+   Round 1 = as before. Round 2 = the word is missing. Round 3 = Which one is right? / one and many. From round 4 on = a mix of all three.
+   Type it! always asks for an article: round 2 = the other half of the line, round 3 = fix the mistake / one and many.
+   Boh. Created by Assunta Scotto, 2026. ---- */
+/* n noun, a article, p many, b its article, k line with one, m line with many */
+var WORDS = [
+  { n: 'libro', a: 'il', p: 'libri', b: 'i', en: 'book', k: 12, m: 24 }, { n: 'gelato', a: 'il', en: 'ice cream', k: 12 },
+  { n: 'pizza', a: 'la', p: 'pizze', b: 'le', en: 'pizza', k: 13, m: 26 }, { n: 'ragazza', a: 'la', en: 'girl', k: 13 },
+  { n: 'zaino', a: 'lo', p: 'zaini', b: 'gli', en: 'backpack', k: 14, m: 25 }, { n: 'studente', a: 'lo', en: 'student', k: 14 },
+  { n: 'amico', a: "l'", p: 'amici', b: 'gli', en: 'friend (boy)', k: 15, m: 28 }, { n: 'amica', a: "l'", p: 'amiche', b: 'le', en: 'friend (girl)', k: 29, m: 29 }
+];
+var PAIRS = WORDS.filter(function (w) { return w.p; }), BECOMES = [['il', 'i', 32], ['lo', 'gli', 33], ['la', 'le', 34]];
+function word(n) { return WORDS.filter(function (w) { return w.n === n; })[0]; }
+function put(a, n) { return a === "l'" ? "l'" + n : a + ' ' + n; }
+function both(w) { return put(w.a, w.n) + ', ' + put(w.b, w.p); }
+function notIn(list, x) { return list.filter(function (y) { return y !== x; }); }
+/* one card with up to 4 choices; wrong() gives every wrong choice, 3 are picked fresh each time */
+function pick4(key, kick, show, en, ask, right, wrong, full, k, tip, wide) {
+  function fresh() { return mix([right].concat(mix(wrong()).slice(0, 3))); }
+  return { key: key, kick: kick, show: show, en: en, ask: ask, answer: right, boxes: fresh(), fresh: fresh, wide: !!wide, two: mix([right, mix(wrong())[0]]), accept: [right], full: full, clip: line(k), tip: tip };
+}
+/* round 2: the article is there, the word is missing. No other choice takes that article. */
+function wordOne(w, show, full, k) {
+  return pick4('w2:' + w.n + show, 'Which word?', show, '', 'the word you hear.', w.n, function () { return WORDS.filter(function (x) { return x.a !== w.a; }).map(function (x) { return x.n; }); }, full, k, TIP[w.a]);
+}
+function wordMany(w, show, full, k) {
+  return pick4('w2:' + w.p + show, 'Which word?', show, '', 'the word you hear.', w.p, function () { return PAIRS.filter(function (x) { return x.b !== w.b; }).map(function (x) { return x.p; }); }, full, k, TIP[w.b]);
+}
+function whoBecomes(x) {
+  return pick4('w2:d' + x[1], 'Which word?', '___ diventa ' + x[1], '... becomes ' + x[1], 'the article you hear.', x[0], function () { return notIn(['il', 'lo', 'la'], x[0]); }, x[0] + ' diventa ' + x[1], x[2], TIP[x[1]]);
+}
+/* round 3: only one choice is right */
+function rightOne(w) {
+  return pick4('r3:' + w.n, 'Which one is right?', '', '', 'the only right one.', put(w.a, w.n), function () {
+    return WORDS.filter(function (x) { return x !== w; }).map(function (x) { return put(mix(notIn(ONE, x.a))[0], x.n); }); }, put(w.a, w.n), w.k, TIP[w.a], true);
+}
+function rightMany(w) {
+  return pick4('r3:' + w.p, 'Which one is right?', '', '', 'the only right one.', put(w.b, w.p), function () {
+    return PAIRS.filter(function (x) { return x !== w; }).map(function (x) { return put(mix(notIn(MANY, x.b))[0], x.p); }); }, put(w.b, w.p), w.m, TIP[w.b], true);
+}
+function rightBecomes(x) {
+  return pick4('r3:d' + x[0], 'Which one is right?', '', '', 'the only right one.', x[0] + ' diventa ' + x[1], function () {
+    var out = []; BECOMES.forEach(function (y) { notIn(MANY, y[1]).forEach(function (m) { out.push(y[0] + ' diventa ' + m); }); }); return out; }, x[0] + ' diventa ' + x[1], x[2], TIP[x[1]], true);
+}
+function oneToMany(w) {
+  return pick4('r3:m' + w.n, 'From one to many', put(w.a, w.n), '', 'the one that means many.', put(w.b, w.p), function () { return notIn(MANY, w.b).concat(w.a === "l'" ? 'lo' : w.a).map(function (a) { return put(a, w.p); }); }, both(w), w.m, TIP[w.b], true);
+}
+function manyToOne(w) {
+  return pick4('r3:o' + w.p, 'From many to one', put(w.b, w.p), '', 'the one that means one.', put(w.a, w.n), function () { return notIn(ONE, w.a).map(function (a) { return put(a, w.n); }); }, both(w), w.m, TIP[w.a], true);
+}
+/* typed: one article, always */
+function typeArt(key, kick, show, en, ask, art, full, k) {
+  var bx = ONE.indexOf(art) !== -1 ? ONE : MANY;
+  return { key: key, kick: kick, show: show, en: en, ask: ask, answer: art, boxes: mix(bx), two: mix([art, notIn(bx, art)[0]]), accept: [art], full: full, clip: line(k), tip: TIP[art] };
+}
+function fixOne(w) { return typeArt('t3:' + w.n, 'Fix the mistake', put(mix(notIn(['il', 'lo', 'la'], w.a))[0], w.n), w.en, 'the right article for <b>' + w.n + '</b>.', w.a, put(w.a, w.n), w.k); }
+function fixMany(w) { return typeArt('t3:' + w.p, 'Fix the mistake', put(mix(notIn(MANY, w.b))[0], w.p), '', 'the right article for <b>' + w.p + '</b>.', w.b, put(w.b, w.p), w.m); }
+function fixBecomes(x) { var bad = mix(notIn(MANY, x[1]))[0]; return typeArt('t3:d' + x[0], 'Fix the mistake', x[0] + ' diventa ' + bad, x[0] + ' becomes...', 'the word that should come after <b>diventa</b>.', x[1], x[0] + ' diventa ' + x[1], x[2]); }
+function onToMany(w) { return typeArt('t3:m' + w.n, 'From one to many', put(w.a, w.n) + ' · ___ ' + w.p, '', 'the article for <b>many</b>.', w.b, both(w), w.m); }
+function backToOne(w) { return typeArt('t3:o' + w.p, 'From many to one', put(w.b, w.p) + ' · ___ ' + w.n, '', 'the article for <b>one</b>.', w.a, both(w), w.m); }
+/* a line with two words: blank = 'word' or 'art' */
+function halves(blank) {
+  var out = [];
+  [['libro', 'gelato'], ['pizza', 'ragazza'], ['zaino', 'studente']].forEach(function (h) {
+    var x = word(h[0]), y = word(h[1]), X = put(x.a, x.n), Y = put(y.a, y.n), full = X + ', ' + Y;
+    if (blank === 'word') out.push(wordOne(x, x.a + ' ___, ' + Y, full, x.k), wordOne(y, X + ', ' + y.a + ' ___', full, y.k));
+    else out.push(typeArt('t2:' + x.n, 'Finish the line', '___ ' + x.n + ', ' + Y, '', 'the missing article.', x.a, full, x.k), typeArt('t2:' + y.n, 'Finish the line', X + ', ___ ' + y.n, '', 'the missing article.', y.a, full, y.k));
+  });
+  return out;
+}
+var MENTE = "l'amico, nella mente!";
+function menteWord() { return wordOne(word('amico'), "l'___, nella mente!", MENTE, 15); }
+function pairWord(w) { return wordMany(w, put(w.a, w.n) + ', ' + w.b + ' ___', both(w), w.m); }
+var R2 = {
+  L1: function (mode) {
+    if (mode === 'type') return halves('art').concat([typeArt('t2:amico', 'Finish the line', '___ amico, nella mente!', '', 'the missing article.', "l'", MENTE, 15), typeArt('t2:amica', 'Finish the line', '___ amica', 'friend (girl)', 'the missing article.', "l'", "l'amica", 29)]);
+    return WORDS.map(function (w) { return wordOne(w, put(w.a, '___'), put(w.a, w.n), w.k); });
+  },
+  L2: function (mode) {
+    if (mode === 'type') return PAIRS.map(function (w) { return typeArt('t2:' + w.p, 'Finish the line', put(w.a, w.n) + ', ___ ' + w.p, '', 'the missing article.', w.b, both(w), w.m); })
+      .concat(BECOMES.map(function (x) { return typeArt('t2:d' + x[1], 'Finish the line', '___ diventa ' + x[1], '... becomes ' + x[1], 'the article you hear.', x[0], x[0] + ' diventa ' + x[1], x[2]); }));
+    return PAIRS.map(function (w) { return wordMany(w, w.b + ' ___', put(w.b, w.p), w.m); }).concat(BECOMES.map(whoBecomes));
+  },
+  L3: function () {
+    return halves('word').filter(function (c, i) { return i % 2; }).concat([menteWord(),
+      pick4('w2:zeta', 'Which word?', 'zeta, ___', '', 'the article you hear.', 'lo', function () { return ['il', 'la', "l'"]; }, 'zeta, lo', 16, 'z → lo: lo zaino.'),
+      pick4('w2:one', 'Which word?', "il, lo, ___, l'apostrofo", '', 'the article you hear.', 'la', function () { return ['le', 'i', 'gli']; }, "il, lo, la, l'apostrofo", 4, "The order of the song: il, lo, la, then l'."),
+      pick4('w2:many', 'Which word?', 'i, gli, ___, adesso lo so', '', 'the article you hear.', 'le', function () { return ['la', 'lo', 'il']; }, 'i, gli, le, adesso lo so', 5, 'Many: i, gli, le.')]);
+  },
+  L4: function () {
+    return PAIRS.map(pairWord).concat(BECOMES.map(whoBecomes), [
+      pick4('w2:adesso', 'Which word?', 'adesso ___ so', 'Now I know!', 'the word you hear.', 'lo', function () { return ['il', 'la', 'le']; }, 'adesso lo so', 47, 'Adesso lo so! = Now I know!')]);
+  },
+  L5: function (mode) {
+    if (mode === 'type') return WORDS.map(fixOne).concat(PAIRS.map(fixMany), BECOMES.map(fixBecomes));
+    return halves('word').concat([menteWord()], PAIRS.map(pairWord), PAIRS.map(function (w) { return wordOne(w, put(w.a, '___') + ', ' + put(w.b, w.p), both(w), w.m); }));
+  }
+};
+var R3 = {
+  L1: function (mode) { return WORDS.map(mode === 'type' ? fixOne : rightOne); },
+  L2: function (mode) { return mode === 'type' ? PAIRS.map(fixMany).concat(BECOMES.map(fixBecomes)) : PAIRS.map(rightMany).concat(BECOMES.map(rightBecomes)); },
+  L3: function () {
+    return ['gelato', 'ragazza', 'studente', 'amico'].map(function (n) { return rightOne(word(n)); }).concat([
+      pick4('r3:zeta', 'Which one is right?', 'Zeta, lo!', '', 'the only right one.', 'lo zaino', function () { return ['il zaino', 'la zaino', "l'zaino"]; }, 'zeta, lo: lo zaino', 16, 'z → lo: lo zaino.', true),
+      pick4('r3:one', 'Which one is right?', '', '', 'the words for <b>one</b>.', "il, lo, la, l'", function () { return ['i, gli, le', 'i, lo, le', 'il, gli, la']; }, "il, lo, la, l'apostrofo", 4, "One thing: il, lo, la, l'.", true),
+      pick4('r3:many', 'Which one is right?', '', '', 'the words for <b>many</b>.', 'i, gli, le', function () { return ["il, lo, la, l'", 'i, lo, le', 'il, gli, la']; }, 'i, gli, le, adesso lo so', 5, 'Many: i, gli, le.', true)]);
+  },
+  L4: function () {
+    return PAIRS.map(oneToMany).concat(BECOMES.map(rightBecomes), [
+      pick4('r3:adesso', 'Which one is right?', 'Now I know!', '', 'the line that says it.', 'adesso lo so', function () { return ['canta con me', 'dai, dai, dai', 'uno, due, tre']; }, 'adesso lo so', 47, 'Adesso lo so! = Now I know!', true)]);
+  },
+  L5: function (mode) {
+    if (mode === 'type') return PAIRS.map(backToOne).concat(PAIRS.map(onToMany), R2.L2('type').slice(5), [word('gelato'), word('studente')].map(fixOne));
+    return PAIRS.map(oneToMany).concat(PAIRS.map(manyToOne), ['gelato', 'ragazza', 'studente', 'libro', 'amica'].map(function (n) { return rightOne(word(n)); }));
+  }
+};
+/* the level's cards for this round */
+function rounds(id, first) {
+  return function (mode, round) {
+    if (!round || round === 1) return first();
+    if (round === 2) return R2[id](mode);
+    if (round === 3) return R3[id](mode);
+    var one = first(), seen = {};
+    return mix(one.concat(R2[id](mode), R3[id](mode))).filter(function (c) { return !seen[c.key] && (seen[c.key] = 1); }).slice(0, Math.min(15, one.length));
+  };
+}
 function song(a, b, title, line1) { return { line: line1, pose: 'mic', html: sing(a, b, title), clip: part(a, b), hear: '' }; }
 var LEVELS = [
-  { id: 's1', name: 'Listen · one', label: 'Type the article you hear', rule: 'Listen. Which article do you hear: <b>il · lo · la · l\'</b>?', cards: L1,
+  { id: 's1', name: 'Listen · one', label: 'Type the article you hear', rule: 'Listen. Which article do you hear: <b>il · lo · la · l\'</b>?', cards: rounds('L1', L1),
     teach: [song(4, 11, 'Il ritornello', 'Listen first. Sing along if you want!'), song(12, 19, 'Verse 1', 'One thing: il, lo, la, l\'.')] },
-  { id: 's2', name: 'Listen · many', label: 'Type the article you hear', rule: 'Many: <b>i · gli · le</b>.', cards: L2,
+  { id: 's2', name: 'Listen · many', label: 'Type the article you hear', rule: 'Many: <b>i · gli · le</b>.', cards: rounds('L2', L2),
     teach: [song(24, 31, 'Verse 2', 'From one to many!'), song(32, 39, 'Dance break', 'il → i · lo → gli · la → le')] },
-  { id: 's3', name: 'Dettato · one', only: 'sort', label: 'Tap what you hear', rule: 'Listen. Tap <b>Play it</b> as many times as you want. <b>Slower</b> helps.', cards: L3,
+  { id: 's3', name: 'Dettato · one', only: 'sort', label: 'Tap what you hear', rule: 'Listen. Tap <b>Play it</b> as many times as you want. <b>Slower</b> helps.', cards: rounds('L3', L3),
     teach: [{ line: 'Dettato = dictation. Listen, then tap what you hear.', pose: 'think', html: '<div class="ft-big">Play it · Slower · Play it again</div><p class="ft-note">Listen for the little words: il · lo · la · l\'.</p>', hear: '' }] },
-  { id: 's4', name: 'Dettato · many', only: 'sort', label: 'Tap what you hear', rule: 'Listen for <b>i · gli · le</b>.', cards: L4 },
-  { id: 's5', name: 'Fill in the song', label: 'Type the missing article', rule: 'Listen to the line, then fill in the missing <b>the</b>.', cards: L5,
+  { id: 's4', name: 'Dettato · many', only: 'sort', label: 'Tap what you hear', rule: 'Listen for <b>i · gli · le</b>.', cards: rounds('L4', L4) },
+  { id: 's5', name: 'Fill in the song', label: 'Type the missing article', rule: 'Listen to the line, then fill in what is missing.', cards: rounds('L5', L5),
     teach: [song(40, 51, 'Final chorus', 'Prima dicevo Boh... adesso lo so!')] }
 ];
 LEVELS.forEach(function (lv) { if (lv.teach) lv.teach = lv.teach.filter(function (t) { return !('clip' in t) || t.clip; }); if (lv.teach && !lv.teach.length) delete lv.teach; });
@@ -242,6 +368,7 @@ BohDrill.mount(document.getElementById('lz'), {
   /* Play the whole song (Assunta, Dec 15 2026): [part, number of its first line]; en = the English lines. Boh. Created by Assunta Scotto, 2026. */
   whole: { lines: LINES, starts: TIMED ? T : null, en: [0, 10, 17, 18, 30, 31, 42],
     parts: [['Intro', 0], ['Chorus', 4], ['Verse 1', 12], ['Chorus', 20], ['Verse 2', 24], ['Dance break', 32], ['Final chorus', 40], ['The end', 48]] },
+  rounds: true, quiet: true,   /* new questions on every replay; a right answer does not play the line again (Assunta, Dec 16 2026) */
   spread: true,   /* the right answer never sits in the same spot twice in a row (Assunta, Dec 15 2026) */
   levels: LEVELS, easy: easy, help: HELP
 });

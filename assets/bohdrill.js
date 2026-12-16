@@ -43,6 +43,10 @@
    more choices the right one never sits in the same spot twice in a row); a card may carry c.fresh() (new choices each time it opens) and c.wide
    (long choices, one per row on phones); lv.only = 'sort' (a level with choices only, no Type it!).
    Boh. Created by Assunta Scotto, 2026. (v3.10 is the number used by the Dec 12 "fixes-3branch" job.)
+   v3.12 (Dec 16 2026, Assunta, for Adesso lo so!), optional: cfg.rounds = true (each replay is a new round: lv.cards(mode, round) gets the round
+   number, 1 + the rounds of that level and game already passed with 80%, read from the sealed log, so nothing new is stored);
+   cfg.quiet = true (after a right answer the voice or the song does not play again; after a wrong one it does).
+   Pages without these settings work exactly as before. Boh. Created by Assunta Scotto, 2026.
    Built once for every level and unit: a page gives the words and the levels, this file runs them.
 
    How it works (Assunta, Dec 7 2026):
@@ -486,8 +490,8 @@
         stage('present', '<span><b>' + esc(lv.name) + '</b><br>' + lv.rule + '</span>') +
         '<div class="dr-games">' +
         (lv.teach ? '<button type="button" class="lz-btn dr-game" data-a="learn"><span><b>Learn it!</b><small>' + lv.teach.length + (lv.teach.length === 1 ? ' quick card' : ' quick cards') + '</small></span><em>' + (st.done[gid(i, 'learn')] ? 'Seen' : 'Start here') + '</em></button>' : '') +
-        '<button type="button" class="' + (lv.teach ? 'lz-ghost' : 'lz-btn') + ' dr-game" data-a="start" data-m="sort"><span><b>Sort it!</b><small>Tap the right box</small></span><em>' + (bs ? 'Best ' + clock(bs) : 'No best yet') + '</em></button>' +
-        (lv.only === 'sort' ? '' : '<button type="button" class="' + (to ? 'lz-ghost' : 'lz-ghost is-locked') + ' dr-game" data-a="start" data-m="type"' + (to ? '' : ' aria-disabled="true"') + '><span><b>Type it!</b><small>' + (to ? esc(cfg.typeHint || 'Type the answer') : 'Opens after Sort it!') + '</small></span><em>' + (bt ? 'Best ' + clock(bt) : to ? 'No best yet' : LOCK) + '</em></button>') +
+        '<button type="button" class="' + (lv.teach ? 'lz-ghost' : 'lz-btn') + ' dr-game" data-a="start" data-m="sort"><span><b>Sort it!</b><small>' + gameHint(i, 'sort', 'Tap the right box') + '</small></span><em>' + (bs ? 'Best ' + clock(bs) : 'No best yet') + '</em></button>' +
+        (lv.only === 'sort' ? '' : '<button type="button" class="' + (to ? 'lz-ghost' : 'lz-ghost is-locked') + ' dr-game" data-a="start" data-m="type"' + (to ? '' : ' aria-disabled="true"') + '><span><b>Type it!</b><small>' + (to ? gameHint(i, 'type', esc(cfg.typeHint || 'Type the answer')) : 'Opens after Sort it!') + '</small></span><em>' + (bt ? 'Best ' + clock(bt) : to ? 'No best yet' : LOCK) + '</em></button>') +
         '</div><p class="lz-note">' + (i + 1 < L.length ? 'Sort it! with 80% right on the first try opens level ' + (i + 2) + '.' : 'Last level: everything mixed. Beat your time.') + '</p>';
       draw(h);
       var b = root.querySelector('.lz-btn'); if (b) b.focus();
@@ -512,8 +516,13 @@
 
     /* ------------------------------------------------ a round */
     var R0mode = 'sort';
+    function roundOf(i, mode) {   /* v3.12 */
+      if (!cfg.rounds) return 1;
+      return 1 + st.log.filter(function (e) { return e && e.lv === i + 1 && e.m === mode && (!e.k || e.k === cfg.key) && e.of && e.ok / e.of >= PASS; }).length;
+    }
+    function gameHint(i, mode, text) { var r = roundOf(i, mode); return r > 1 ? 'Round ' + r + ' · new questions' : text; }
     function deck(i) {
-      var cards = shuffle(L[i].cards(R0mode));
+      var cards = shuffle(L[i].cards(R0mode, roundOf(i, R0mode)));
       cards.sort(function (a, b) { return (st.miss[b.key] || 0) - (st.miss[a.key] || 0); });   // missed before = first (random among ties)
       if (!cfg.pace || !cards.some(function (c) { return c.hard; })) return shuffle(cards.slice(0, ROUND));
       /* v3.9 pace (opt-in, cfg.pace = n): every hard card is followed by n easier cards, and the round opens with an easy one.
@@ -621,7 +630,7 @@
       if (!R || R.locked || !norm(v)) return;
       var c = R.q[R.i], ok = c.accept.indexOf(norm(v)) !== -1 || c.accept.some(function (a) { return tidy(a) && tidy(a) === tidy(v); }), acc = false;
       if (!ok && bare(v) !== 'e' && c.accept.some(function (a) { return tidy(bare(a)) === tidy(bare(v)); })) { ok = true; acc = true; }   /* accent rule (Nov 11 2026): a missing accent is not wrong; e / è stays strict */
-      voice(c, c.say || c.full);
+      if (ok && cfg.quiet) hush(); else voice(c, c.say || c.full);   /* v3.12: quiet = a right answer is not played again */
       if (ok) {
         if (!c.again && !c.ladder) R.first++;
         R.streak++; R.missRun = 0;
