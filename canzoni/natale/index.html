@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<!-- BOH · Italiano 1 · Natale: Sarà perché è Natale (6 levels, uses the shared drill engine boh-drill-v3). Created by Assunta Scotto, December 17, 2026. Original work: unit, lessons and pictures. (c) 2026 Assunta Scotto. All rights reserved. Boh. Created by Assunta Scotto, 2026. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="author" content="Assunta Scotto">
+<meta name="copyright" content="(c) 2026 Assunta Scotto. All rights reserved.">
+<title>Boh · Natale</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F7F4EE">
+<link rel="icon" href="../../assets/bc.svg">
+<script>/* needs a Boh first */(function(){try{var p=JSON.parse(localStorage.getItem('boh_profile_v1')||'null');if(!(p&&p.bohBase&&p.bohName))location.replace('../../?next=italiano1');var t=localStorage.getItem('boh_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Manrope:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="../../assets/lezione.css?v=202610072330">
+<style>
+/* the same drill pieces as the other drill pages */
+.dr-map{grid-auto-flow:row}.dr-map .lz-part.lock{cursor:not-allowed}
+.dr .lz-big{flex:none;padding-top:6px}
+.ft-tab{border-collapse:collapse;font-size:20px;font-weight:700;width:100%}
+.ft-tab td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left}
+.ft-tab td:last-child{color:var(--mut);font-size:17px}
+.ft-tab b{color:var(--pop)}
+/* Natale */
+.nt{--night:#1D3060}
+.nt .lz-foot,.dr .lz-foot,.nt .lz-tt span,.nt .lz-stats span{font-size:16px}
+.nt .lz-back{font-size:16px;min-height:44px;box-sizing:border-box}
+.nt-ask{margin:0;text-align:center;font-size:20px;font-weight:800;line-height:1.25}
+.nt-card{border-radius:18px;border:2px solid var(--line);background:var(--card);overflow:hidden}
+.nt-pad{padding:14px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
+.nt-pic{background:var(--night);display:block;overflow:hidden}
+.nt-pic svg{display:block;width:100%;height:100%}
+.nt-it{font-size:42px;font-weight:800;line-height:1.08;color:var(--pop);margin:0}
+.nt-line{font-size:30px;font-weight:800;line-height:1.2;margin:0;min-height:72px;display:flex;flex-direction:column;justify-content:center}
+.nt-line b,.nt-ex b b{color:var(--pop)}
+.nt-gap{color:var(--pop);border-bottom:4px solid var(--pop);padding:0 4px;display:inline-block;min-width:68px;line-height:1.05}
+.nt-en{font-size:19px;font-weight:700;margin:0;min-height:25px}
+.nt-mut{color:var(--mut);font-weight:700;margin:0}
+.nt-song{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;height:100%;padding:16px;color:#fff;text-align:center}
+.nt-song b{font-size:32px;line-height:1.15}
+.nt-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.nt-3{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.nt button{font-family:inherit}
+.nt .lz-btn{min-height:52px;font-size:19px;width:100%}
+.nt .lz-ghost{min-height:48px;font-size:17px}
+.nt-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.nt .nt-row .lz-btn{width:auto;min-width:108px}
+.nt-hud{display:flex;justify-content:space-between;color:var(--mut);font-weight:800}
+.nt-o{position:relative;min-width:0;border-radius:14px;border:2px solid var(--tap);background:var(--card);color:var(--text);font-size:21px;font-weight:800;min-height:52px;padding:6px;overflow:hidden;line-height:1.15}
+.nt-o.p{padding:0;background:var(--night)}.nt-o.p>svg{position:absolute;inset:6px 4px;width:calc(100% - 8px);height:calc(100% - 12px)}.nt-o.p.f>svg{inset:0;width:100%;height:100%}.nt-big{text-decoration:none}
+.nt-o.sel{border:4px solid var(--pop);background:var(--pop-tint)}.nt-o.p.sel{background:var(--night)}
+.nt-o.ok{border:4px solid var(--ok-line);background:var(--ok-bg);color:var(--ok-text)}.nt-o.p.ok{background:var(--night)}
+.nt-o.no.b{text-decoration:none;opacity:.5}.nt-o.no{border-color:var(--line2);color:var(--mut);text-decoration:line-through}.nt-o.p.no{opacity:.45}
+.nt-o.show{border:4px dashed var(--ok-line)}
+.nt-o i.k{position:absolute;top:5px;right:5px;width:28px;height:28px;border-radius:50%;background:var(--ok-line)}
+.nt-o i.k:after{content:"";position:absolute;left:10px;top:5px;width:6px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.nt-tip{margin:0;min-height:50px;text-align:center;font-weight:800;color:var(--pop);font-size:17px;line-height:1.35}
+.nt-fb{border-radius:16px;border:2px solid var(--ok-line);background:var(--card);padding:14px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}
+.nt-fb.x{border:3px solid var(--pop);background:var(--pop-tint)}
+.nt-fb b{font-size:21px;color:var(--ok-text)}.nt-fb.x b{color:var(--pop)}
+.nt-fb span{font-size:17px;font-weight:700}
+.nt-easy{color:var(--ok-text);font-weight:800}
+.nt-ex{display:flex;align-items:center;gap:12px;min-height:76px}
+.nt-ex .nt-pic{flex:none;width:92px;align-self:stretch;min-height:78px}.nt-ex .nt-pic svg{height:100%;min-height:78px}.nt-ex>span.s{padding:8px 8px 8px 0}
+.nt-ex>span+span,.nt-ex.g>span{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25;font-size:19px;padding-right:8px;text-align:left}
+.nt .nt-ex .lz-ghost{flex:none;width:auto;margin-right:10px;padding:0 13px;font-size:16px}.nt-ex.g{min-height:96px;padding-left:16px}.nt-ex.g .nt-it{font-size:30px}.nt-ex.g small{font-size:18px}.nt-ex small{font-size:17px;color:var(--mut);font-weight:700}
+.nt-bust{flex:none;width:132px;height:140px;background:center bottom/contain no-repeat}.nt-say{display:flex;align-items:flex-end;gap:10px}.nt-say .nt-bust{width:112px;height:100px}.nt-say .lz-bub{flex:1;margin-bottom:14px;font-size:18px;opacity:1!important}
+.nt-end{display:flex;flex-direction:column;gap:10px}.nt-end>div{display:flex;flex-direction:column;gap:10px}.nt-hi{align-items:center;text-align:center}.nt-hi h2{margin:0;font-size:30px;line-height:1.1}.nt-hi p{margin:0;font-size:18px;font-weight:700;color:var(--mut)}
+.nt-big{font-size:60px;font-weight:800;line-height:1.1}
+.nt-ee>div{border-width:3px}.nt-ee .y{border-color:var(--pop);background:var(--pop-tint)}.nt-ee .y .nt-big{color:var(--pop)}
+.nt-ph{height:clamp(170px,40dvh,340px)}
+.nt-m .nt-o{height:clamp(78px,14.5dvh,128px)}
+.nt-l .nt-o{height:clamp(130px,26dvh,220px)}
+.nt-l.w .nt-o{height:64px}
+.nt-pick .nt-o{display:flex;align-items:center;gap:14px;padding:0;text-align:left;font-size:22px}
+.nt-pick .nt-o .nt-pic{flex:none;width:108px;height:84px}
+.nt-til .nt-o{min-height:62px;font-size:22px}.nt-til .nt-o:disabled{border-color:var(--line);background:var(--soft);color:var(--mut)}
+.nt-fila{height:58px;margin:-4px -14px -14px;pointer-events:none}
+.nt-fila svg{display:block;width:100%;height:100%}
+.dr-menu .lz-part .t b{font-size:17px}.dr-menu .lz-part .t span{font-size:16px}
+@media (max-width:799px) and (max-height:700px){
+  .nt-ex .nt-pic{width:66px}.nt-ex{gap:10px}.nt-ee .nt-en{min-height:0}.nt-ee>div{padding:8px;gap:4px}.nt-pad .lz-ghost{min-height:44px}
+  .nt{gap:8px}.nt-it{font-size:36px}.nt-line{font-size:28px;min-height:68px}.nt-big{font-size:52px}
+  html body #lz .dr-menu .lz-stage .lz-bust{width:112px!important;height:118px!important;min-width:0!important;max-height:118px!important;zoom:1!important}.dr-map .lz-part{min-height:0;padding-top:5px;padding-bottom:5px}.dr-menu,.dr{gap:8px}html body #lz .dr-menu .lz-stage{height:auto!important;min-height:0!important}.nt-fila{height:40px;margin-bottom:-6px}.nt-til .nt-o{min-height:54px}.nt-til+.nt-tip{min-height:26px}
+}
+@media (min-width:800px) and (min-aspect-ratio:23/20){
+  .lz.nt{max-width:970px}
+  .nt-flip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nt-ph{height:330px}.nt-it{font-size:56px}.nt-line{font-size:42px;min-height:52px}.nt-en{font-size:21px}
+  .nt-m{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.nt-m .nt-o{height:100px;font-size:22px}.nt-m .nt-o.p{height:200px}
+  .nt-l{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.nt-l .nt-o{height:220px}
+  .nt-bank{grid-template-columns:repeat(4,minmax(0,1fr))}.nt-bank .nt-o{min-height:62px}
+  .nt-3{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .nt-pick .nt-o{flex-direction:column;gap:0;text-align:center;padding-bottom:10px}.nt-pick .nt-o .nt-pic{width:100%;height:140px;margin-bottom:10px}
+  .nt-ex{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 12px;align-items:center}.nt-ex .nt-pic{width:104px;grid-row:1/3;min-height:112px;height:100%}.nt-ex>span+span{padding-top:8px;align-self:end}.nt .nt-ex .lz-ghost{justify-self:start;align-self:start;margin:6px 0 8px;min-height:44px}.nt-ex.g{grid-template-columns:minmax(0,1fr);justify-items:center;padding:12px}.nt-ex.g>span{padding:0;text-align:center}.nt .nt-ex.g .lz-ghost{justify-self:center}
+  .nt .lz-btn.go{width:420px;align-self:center}.nt-fb .lz-btn{width:420px}
+  .nt-end{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;align-items:center;padding-top:24px}.nt-end .lz-btn.go{width:100%}.nt-end .nt-bust{width:230px;height:240px}
+  .nt-l.nt-two{width:540px;align-self:center;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nt-fila{margin:-4px 0 -14px}
+}
+@media (prefers-reduced-motion:no-preference){.nt-shake{animation:ntS .35s}@keyframes ntS{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}}
+</style>
+</head>
+<body>
+<div id="lz"></div>
+<noscript>Boh needs JavaScript turned on.</noscript>
+<script src="pictures.js"></script>
+<script src="../../assets/bohdrill.js?v=202612170500"></script>
+<script>
+/* Italiano 1 · Natale. Created by Assunta Scotto, December 17, 2026. Boh. Created by Assunta Scotto, 2026.
+   The level list, name, coins, La Tabella, My work, check code and finish screen come from the shared engine (assets/bohdrill.js, not changed).
+   The six levels themselves are drawn here, from the approved mockup. Only Sara's recordings and the song are ever played: a line with no
+   recording shows no "Hear it" button. */
+(function (W, D) {
+'use strict';
+var KEY = 'boh_natale_i1_v1', INBOX = 'boh_bc_inbox_1', PASS = 0.7, PROF = /[?&]prof=1\b/.test(W.location.search || '');
+var PICS = W.NATALE_PICS, root = D.getElementById('lz');
+/* Sara's recordings, by the words on screen */
+var VOICE = { 'il balcone': 'il-balcone', 'gli struffoli': 'gli-struffoli', 'le zeppole': 'le-zeppole', 'il caffè': 'il-caffe', 'la stella': 'la-stella', 'la foto': 'la-foto', 'il cuore': 'il-cuore',
+  'vicino': 'vicino', 'bella': 'bella', 'tanti auguri': 'tanti-auguri', 'la pizza': 'la-pizza', 'a natale mangio gli struffoli': 'natale-struffoli', 'a natale mangio le zeppole': 'natale-zeppole',
+  'le luci': 'le-luci', 'è natale': 'e-natale', 'la stella è bella': 'stella-bella', 'il balcone è vicino': 'balcone-vicino', 'la foto è bella': 'foto-bella', 'gli struffoli e le zeppole': 'struffoli-e-zeppole',
+  'le luci e la stella': 'luci-e-stella', 'il caffè e le zeppole': 'caffe-e-zeppole', 'buon natale': 'buon-natale', 'buon anno': 'buon-anno', 'a natale mangio': 'a-natale-mangio', 'a natale mangio la pizza': 'natale-pizza' };
+var WORDS = [
+  { id: 'luci', it: 'le luci', en: 'lights' }, { id: 'balcone', it: 'il balcone', en: 'balcony' }, { id: 'struffoli', it: 'gli struffoli', en: 'honey-ball Christmas sweets', s: 'honey balls' },
+  { id: 'zeppole', it: 'le zeppole', en: 'fried dough sweets' }, { id: 'caffe', it: 'il caffè', en: 'coffee' }, { id: 'stella', it: 'la stella', en: 'star' }, { id: 'foto', it: 'la foto', en: 'photo' },
+  { id: 'cuore', it: 'il cuore', en: 'heart' }, { id: 'vicino', it: 'vicino', en: 'close, near', line: 'Fammi più vicino!', nopic: 1 }, { id: 'bella', it: 'bella', en: 'beautiful', line: 'Mamma mia, che bella!', nopic: 1 }];
+/* the song: [before, after, missing word, English, start, end] · times from the Classica recording */
+var LINES = [['Luci sul ', '', 'balcone', 'Lights on the balcony', 13.65, 17.1], ['Struffoli, ', '', 'zeppole', 'Honey balls, fried dough sweets', 28.52, 30.6], ['musica e ', '', 'caffè', 'music and coffee', 30.52, 32.23],
+  ['il ', ' fa bum bum…', 'cuore', 'the heart goes boom boom', 32.19, 33.75], ['Fammi più ', '!', 'vicino', 'Let me get closer!', 43.78, 45.8], ['Uno, due, tre, ', '!', 'stella', 'One, two, three, star!', 102.71, 104.69], ['Mamma mia, che ', '!', 'bella', 'Mamma mia, how beautiful!', 104.64, 106.5]];
+var EE = [['', 'Natale!', 'È', 'It is Christmas!'], ['La stella', 'bella.', 'è', 'The star is beautiful.'], ['gli struffoli', 'le zeppole', 'e', 'honey balls and fried dough sweets'], ['La foto', 'bella.', 'è', 'The photo is beautiful.'],
+  ['le luci', 'la stella', 'e', 'the lights and the star'], ['Il balcone', 'vicino.', 'è', 'The balcony is close.'], ['il caffè', 'le zeppole', 'e', 'coffee and fried dough sweets']];
+var FOOD = [{ id: 'struffoli', it: 'gli struffoli', en: 'honey balls' }, { id: 'zeppole', it: 'le zeppole', en: 'fried dough sweets' }, { id: 'pizza', it: 'la pizza', en: 'pizza' }];
+/* easy cards for the Win Ladder: from Unit 1 · Ciao! */
+var EASY = [['buongiorno', 'good morning', 'goodbye'], ['arrivederci', 'goodbye', 'good evening'], ['buonasera', 'good evening', 'good morning'], ['ciao', 'hi', 'good evening']];
+var NAMES = ['Learn the words', 'Match', 'Listen', 'È = is', 'Fill in the song', 'My Natale'];
+
+/* ---------- small helpers */
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function mix(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+var spot = -1;
+function place(a, ans) {   /* mixed every time; the right answer never sits in the same spot twice in a row */
+  a = mix(a); var at = a.indexOf(ans); if (a.length > 2 && at === spot) { var to = (at + 1 + Math.floor(Math.random() * (a.length - 1))) % a.length, x = a[to]; a[to] = a[at]; a[at] = x; at = to; } spot = at; return a;
+}
+function word(id) { for (var i = 0; i < WORDS.length; i++) if (WORDS[i].id === id) return WORDS[i]; }
+function pic(id, label) { var full = id === 'luci' || id === 'balcone'; return '<svg viewBox="0 0 240 200" preserveAspectRatio="xMidYMid ' + (full ? 'slice' : 'meet') + '" ' + (label ? 'role="img" aria-label="' + esc(label) + '"' : 'aria-hidden="true"') + '>' + PICS[id] + '</svg>'; }
+function clock(ms) { var s = Math.round(ms / 1000); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+function bust(p) { return 'style="background-image:url(../../assets/guide/bust/' + p + '.webp)"'; }
+
+/* ---------- sound: Sara's recordings and the song, nothing else */
+var A = new W.Audio(), S = new W.Audio(), sEnd = 0, rate = 1, sT = 0; S.preload = 'auto';
+function key(t) { return String(t).toLowerCase().replace(/[.!?…,]/g, '').replace(/\s+/g, ' ').trim(); }
+function has(t) { return !!VOICE[key(t)]; }
+function quiet() { try { A.pause(); S.pause(); } catch (e) {} }
+function say(t) { var f = VOICE[key(t)]; if (!f) return; quiet(); A.src = 'voce/' + f + '.mp3'; var p = A.play(); if (p && p.catch) p.catch(function () {}); }
+function hear(t, label) { return has(t) ? '<button type="button" class="lz-ghost" data-n="say" data-v="' + esc(t) + '">' + (label || 'Hear it') + '</button>' : ''; }
+var songReady = null;
+function loadSong() {   /* the whole file first, so jumping to a line always lands */
+  if (!songReady) songReady = W.fetch('song.mp3').then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { S.src = W.URL.createObjectURL(b); }).catch(function () { S.src = 'song.mp3'; })
+    .then(function () { return new Promise(function (ok) { if (S.readyState >= 1) return ok(); S.addEventListener('loadedmetadata', ok, { once: true }); S.addEventListener('error', ok, { once: true }); S.load(); }); });
+  return songReady;
+}
+function clip(a, b) { quiet(); loadSong().then(function () { try { S.currentTime = a; S.playbackRate = rate; sEnd = b; var p = S.play(); if (p && p.catch) p.catch(function () {}); W.clearInterval(sT); sT = W.setInterval(function () { if (S.currentTime >= sEnd || S.paused) { S.pause(); W.clearInterval(sT); } }, 40); } catch (e) {} }); }
+
+/* ---------- progress: the engine's own saved record, shared */
+var ST = null;
+(function seed() { try { if (!W.localStorage.getItem(KEY)) W.localStorage.setItem(KEY, '{"log":[],"best":{},"done":{},"pass":{},"miss":{},"earned":0}'); } catch (e) {} })();
+var realParse = JSON.parse, raw = null; try { raw = W.localStorage.getItem(KEY); } catch (e) {}
+JSON.parse = function (s) { var o = realParse.apply(JSON, arguments); if (raw && s === raw && !ST) ST = o; return o; };
+var WHOLE = {"lines": ["Da da da da, da da da da!", "Uè! Uè! Natale!", "Luci sul balcone (oh oh!)", "Napoli si accende (oh oh!)", "gli amici sotto casa:", "\"Uè, scendi, darling, jà!\"", "Struffoli, zeppole (mmm!)", "musica e caffè (eh!)", "il cuore fa bum bum...", "e io lo so perché!", "Sarà perché è Natale!", "Vola vola si va,", "da da da da, da da da da,", "fammi più vicino!", "Sarà perché è Natale!", "Vola vola si va,", "da da da da, da da da da,", "stanotte resta qua!", "Mani in alto, uè uè uè!", "Giù, giù, giù, Natale è!", "Gira, gira, vieni con me,", "Merry Christmas, ammore, a te!", "Mamma fa la foto (click click!)", "\"Ridete, guagliù!\"", "Nonno balla il twist (oh oh!)", "e nun se ferma cchiù!", "Struffoli, zeppole (mmm!)", "musica e caffè (eh!)", "il cuore fa bum bum...", "e io lo so perché!", "Sarà perché è Natale!", "Vola vola si va,", "da da da da, da da da da,", "fammi più vicino!", "Sarà perché è Natale!", "Vola vola si va,", "da da da da, da da da da,", "stanotte resta qua!", "Mani in alto, uè uè uè!", "Giù, giù, giù, Natale è!", "Gira, gira, vieni con me,", "Merry Christmas, ammore, a te!", "Uno, due, tre, stella!", "Mamma mia, che bella!", "Uno, due, tre, stella!", "Tutti insieme... jamme jà!", "Sarà perché è Natale!", "Vola vola si va,", "da da da da, da da da da,", "fammi più vicino!", "Sarà perché è Natale!", "Vola vola si va,", "da da da da, da da da da,", "stanotte resta qua!", "Sarà perché è Natale!", "Vola vola si va,", "da da da da, da da da da,", "fammi più vicino!", "Sarà perché è Natale!", "Vola vola si va,", "da da da da, da da da da,", "stanotte resta qua!", "Mani in alto, uè uè uè!", "Giù, giù, giù, Natale è!", "Gira, gira, vieni con me,", "Merry Christmas, ammore, a te!", "Da da da da, da da da da... NATALE!"], "starts": [2.83, 8.04, 13.7, 17.29, 21, 23.07, 28.57, 30.57, 32.24, 33.67, 38.15, 40.36, 42.08, 43.83, 45.75, 47.8, 49.45, 51.14, 53.26, 55.06, 56.92, 58.83, 62.13, 64.19, 65.64, 67.5, 69.36, 71.32, 73.05, 74.42, 78.94, 81.09, 82.8, 84.57, 86.46, 88.53, 90.16, 91.85, 93.98, 95.77, 97.62, 99.48, 102.76, 104.69, 106.51, 108.39, 114.07, 116.21, 117.84, 119.62, 121.51, 123.56, 125.2, 126.98, 128.82, 130.92, 132.56, 134.34, 136.23, 138.28, 139.92, 141.61, 143.71, 145.46, 147.31, 149.16, 153.26], "en": [], "parts": [["Intro", 0], ["Verse", 2], ["Chorus", 10], ["Dance", 18], ["Verse 2", 22], ["Chorus", 30], ["Dance", 38], ["Uno, due, tre", 42], ["Chorus", 46], ["Chorus", 54], ["The end", 62]]};
+BohDrill.mount(root, {
+  key: KEY, inbox: INBOX, title: 'Natale', sub: 'Sarà perché è Natale', backHref: '../../italiano1/', backLabel: 'Boh',
+  hello: 'Canta con me! Learn the words, then fill in the song.', cheers: ['Perfetto!', 'Sì!', 'Esatto!', 'Eccellente!'],
+  song: { src: 'song.mp3' }, whole: WHOLE,
+  levels: NAMES.map(function (n, i) { return { id: 'n' + (i + 1), name: n, rule: '', only: 'sort', cards: function () { return []; } }; }),
+  easy: function () { return []; },
+  help: [
+    { title: 'Le parole', pose: 'present', html: '<table class="ft-tab">' + WORDS.map(function (w) { return '<tr><td><b>' + w.it + '</b></td><td lang="en">' + w.en + '</td></tr>'; }).join('') + '</table>' },
+    { title: 'È · e', pose: 'think', html: '<table class="ft-tab"><tr><td><b>è</b></td><td lang="en">is (a verb)</td></tr><tr><td>e</td><td lang="en">and</td></tr><tr><td><b>È</b> Natale!</td><td lang="en">It is Christmas!</td></tr><tr><td>La stella <b>è</b> bella.</td><td lang="en">The star is beautiful.</td></tr><tr><td>gli struffoli e le zeppole</td><td lang="en">honey balls and fried dough sweets</td></tr></table>' },
+    { title: 'Frasi', pose: 'present', html: '<table class="ft-tab"><tr><td><b>Buon Natale!</b></td><td lang="en">Merry Christmas!</td></tr><tr><td><b>Buon anno!</b></td><td lang="en">Happy New Year!</td></tr><tr><td><b>Tanti auguri!</b></td><td lang="en">Best wishes!</td></tr><tr><td><b>A Natale mangio…</b></td><td lang="en">At Christmas I eat…</td></tr></table>' }],
+  next: { href: '../../italiano1/', label: 'Back to Italiano 1' }
+});
+JSON.parse = realParse;
+if (!ST) ST = { log: [], best: {}, done: {}, pass: {}, miss: {}, earned: 0 };
+function save() { try { W.localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {} }
+function pay(n) { if (!(n > 0)) return 0; try { var c = parseInt(W.localStorage.getItem(INBOX) || '0', 10) || 0; W.localStorage.setItem(INBOX, String(c + n)); } catch (e) { return 0; } ST.earned += n; return n; }
+function two(n) { return ('0' + n).slice(-2); }
+function seal(e) { return BohDrill.code([e.d, e.t, e.lv, e.m, e.ok, e.of, e.ms, e.pv ? 1 : 0, e.k].join('|')).replace('-', ''); }
+/* string lights on the level list */
+function deco() { var m = root.querySelector('.dr-menu'); if (m && !root.querySelector('.nt-fila')) { var d = D.createElement('div'); d.className = 'nt-fila'; d.setAttribute('aria-hidden', 'true'); var wide = W.innerWidth >= 800; d.innerHTML = '<svg viewBox="0 0 ' + (wide ? 960 : 390) + ' 58" preserveAspectRatio="xMidYMin slice">' + PICS[wide ? 'filaW' : 'fila'] + '</svg>'; m.parentNode.insertBefore(d, m); } }
+new MutationObserver(deco).observe(root, { childList: true }); deco();
+
+/* ---------- the frame every level uses */
+var G = null;   /* the level being played */
+function frame(h, n, of) {
+  var dots = ''; if (of) { dots = '<div class="lz-dots" aria-hidden="true">'; for (var i = 0; i < of; i++) dots += '<i class="' + (i < n ? 'on' : i === n ? 'cur' : '') + '"></i>'; dots += '</div>'; }
+  root.innerHTML = '<div class="lz dr nt"><div class="lz-top"><button class="lz-back" data-a="menu" type="button">&larr; Levels</button><div class="lz-tt"><b class="dsp">Natale</b><span>Level ' + (G.li + 1) + ' of 6</span></div>' +
+    '<button type="button" class="dr-tab-btn" data-a="help" aria-haspopup="dialog" aria-label="La Tabella"><svg viewBox="0 0 20 16" width="20" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M10 3C8 1.5 5 1 2 1.5V13C5 12.5 8 13 10 14.5C12 13 15 12.5 18 13V1.5C15 1 12 1.5 10 3ZM10 3V14.5"/></svg> <span class="dr-tab-la">La </span>Tabella</button></div>' +
+    dots + h + '</div>';
+  var f = root.querySelector('[data-f]'); if (f) f.focus({ preventScroll: true });
+}
+W.setInterval(function () { var t = D.querySelector('.dr-tab-wrap'); if (G && t && !t.hidden) G.t0 += 500; }, 500);   /* the clock waits while La Tabella is open */
+function open(i) {
+  quiet(); rate = 1; G = { li: i, t0: Date.now(), first: 0, of: 0, missed: [], run: 0, fix: false }; spot = -1;
+  if (i === 4) loadSong();
+  [learn, match, listen, verb, song, mine][i]();
+  if (i === 0 && !ST.tab) { ST.tab = { n1: 1 }; save(); var b = root.querySelector('.dr-tab-btn'); if (b) b.click(); }   /* Italiano 1: La Tabella opens by itself the first time */
+}
+function result() {
+  quiet(); var li = G.li, id = 'n' + (li + 1) + ':sort', lv = 'n' + (li + 1), ms = Date.now() - G.t0, pct = G.of ? Math.round(100 * G.first / G.of) : 100, good = pct >= PASS * 100, coins = 0, prev = ST.best[id] || 0, nb = false, was = !!ST.pass[lv];
+  if (G.fix) { good = true; ST.pass[lv] = 1; }
+  else {
+    nb = good && (!prev || ms < prev);
+    coins = !ST.done[id] ? 25 : (nb && prev ? 5 : 0);
+    ST.done[id] = (ST.done[id] || 0) + 1; if (nb) ST.best[id] = ms; if (good) ST.pass[lv] = 1;
+    var d = new Date(), e = { d: d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate()), t: two(d.getHours()) + ':' + two(d.getMinutes()), lv: li + 1, m: 'sort', ok: G.first, of: G.of, ms: ms, pv: PROF ? 1 : 0, k: KEY };
+    e.h = seal(e); ST.log.push(e); if (ST.log.length > 300) ST.log = ST.log.slice(-300);
+  }
+  pay(coins); save();
+  var all = [1, 2, 3, 4, 5, 6].every(function (n) { return ST.pass['n' + n]; }), m = G.missed, fixable = !good && m.length, boy = false;
+  try { boy = JSON.parse(W.localStorage.getItem('boh_profile_v1')).bohBase === 'm'; } catch (x) {}
+  var bravo = boy ? 'Bravissimo!' : 'Bravissima!';
+  var h = '<div class="nt-end"><div class="nt-hi"><div class="nt-bust" role="img" aria-label="Prof. Lo So" ' + bust(good ? 'clap' : 'fist-forza') + '></div><h2 class="dsp" lang="it">' + (G.fix ? 'Fatto!' : pct === 100 ? bravo : good ? 'Fatto!' : 'Quasi!') + (G.fix || !G.of ? '' : ' ' + G.first + ' / ' + G.of) + '</h2>' +
+    '<p>' + (G.fix ? 'You fixed every one you missed.' : li === 0 ? 'You went through all 10 words.' : good ? 'Right on the first try: ' + pct + '%' : 'Now a short round with only the ones you missed.') + '</p>' + (coins || G.easyBC ? '<span class="lz-pill">+' + (coins + (G.easyBC || 0)) + ' BC</span>' : '') + '</div><div>' +
+    (G.fix ? '' : '<div class="lz-stats"><div><b>' + clock(ms) + '</b><span>Time</span></div><div><b>' + (ST.best[id] ? clock(ST.best[id]) : '–') + '</b><span>' + (nb ? 'New best!' : 'Your best') + '</span></div><div><b>' + pct + '%</b><span>First try</span></div></div>') +
+    (m.length && !G.fix ? '<div class="lz-card"><b>Practice these again</b><span lang="it">' + m.map(function (x) { return esc(x.full); }).join(' · ') + '</span></div>' : '') +
+    '<button type="button" class="lz-btn go" data-f data-n="' + (fixable ? 'fix' : all || li === 5 ? 'list' : 'next') + '">' + (fixable ? 'Fix the missed ones' : all || li === 5 ? (all ? 'See my finish card' : 'All levels') : 'Level ' + (li + 2) + ' · ' + NAMES[li + 1]) + '</button>' +
+    (fixable || all || li === 5 ? '' : '<button type="button" class="lz-ghost" data-a="menu">All levels</button>') + '</div></div>';
+  frame(h);
+}
+
+/* ---------- Level 1 · Learn the words (flashcards: keep only the ones you don't know) */
+function learn() { G.q = mix(WORDS); G.n = 10; G.known = 0; G.of = 10; G.first = 10; drawLearn(); }
+function drawLearn() {
+  var w = G.q[0], b = G.back;
+  frame('<div class="nt-hud"><span>Tap through the words.</span><span>' + G.known + ' / 10 known</span></div><section class="nt-card nt-flip"><div class="nt-pic nt-ph">' +
+    (w.nopic ? '<div class="nt-song"><span>In the song</span><b class="dsp" lang="it">' + w.line + '</b></div>' : pic(w.id)) + '</div><div class="nt-pad"><h1 class="nt-it dsp" lang="it">' + w.it + '</h1><p class="nt-en" aria-live="polite">' + (b ? w.en : '') + '</p>' + hear(w.say || w.it) + '</div></section>' +
+    (b ? '<div class="nt-2"><button type="button" class="lz-ghost" data-n="still">Still learning</button><button type="button" class="lz-btn" data-f data-n="know">I know it</button></div>' : '<button type="button" class="lz-btn go" data-f data-n="flip">Show English</button>'));
+}
+
+/* ---------- Level 2 · Match */
+function match() {
+  var p = mix(WORDS.filter(function (w) { return !w.nopic; }));
+  G.sets = [p.slice(0, 4), p.slice(4, 8), WORDS.filter(function (w) { return w.nopic; }).concat(mix(p).slice(0, 2))]; G.set = 0; G.of = 12; newSet();
+}
+function newSet() { var s = G.sets[G.set]; G.L = mix(s); G.Rr = mix(s); G.ok = {}; G.sel = null; G.bad = {}; G.eng = G.fix ? s.some(function (w) { return w.nopic; }) : G.set === 2; drawMatch(); }
+function drawMatch(tip) {
+  var wide = W.innerWidth >= 800 && W.innerWidth > W.innerHeight * 1.15, L = G.L.map(function (w) { var ok = G.ok[w.id]; return '<button type="button" lang="it" class="nt-o' + (ok ? ' ok' : G.sel === w.id ? ' sel' : '') + '" data-n="ml" data-v="' + w.id + '"' + (ok ? ' disabled' : '') + ' aria-pressed="' + (G.sel === w.id) + '">' + w.it + (ok ? '<i class="k"></i>' : '') + '</button>'; }),
+    R = G.Rr.map(function (w) { var ok = G.ok[w.id]; return '<button type="button" class="nt-o' + (G.eng ? '' : ' p' + (w.id === 'luci' || w.id === 'balcone' ? ' f' : '')) + (ok ? ' ok' : '') + (!ok && G.sel === w.id && (G.bad[w.id] || 0) > 1 ? ' show' : '') + '" data-n="mr" data-v="' + w.id + '"' + (ok ? ' disabled' : '') + '>' + (G.eng ? esc(w.s || w.en) : pic(w.id, w.s || w.en)) + (ok ? '<i class="k"></i>' : '') + '</button>'; });
+  var c = ''; if (wide) c = L.join('') + R.join(''); else for (var i = 0; i < L.length; i++) c += L[i] + R[i];
+  frame('<h1 class="nt-ask">Tap a word, then tap ' + (G.eng ? 'what it means' : 'its picture') + '.</h1><div class="nt-2 nt-m"' + (wide ? ' style="grid-template-columns:repeat(' + L.length + ',minmax(0,1fr))"' : '') + '>' + c + '</div><p class="nt-tip" role="status">' + (tip || '') + '</p>', G.set, G.sets.length);
+}
+function matchTap(id) {
+  if (!G.sel) { drawMatch('Tap a word first.'); return; }
+  var w = word(G.sel);
+  if (id === G.sel) { G.ok[id] = 1; G.sel = null; say(w.say || w.it); if (!G.bad[id]) { if (!G.fix) G.first++; } drawMatch(); if (Object.keys(G.ok).length === G.L.length) W.setTimeout(function () { if (!G || !G.sets) return; G.set++; if (G.set < G.sets.length) newSet(); else result(); }, 700); }
+  else { G.bad[w.id] = (G.bad[w.id] || 0) + 1; if (!G.fix && G.bad[w.id] === 1) G.missed.push({ full: w.it, w: w }); drawMatch(G.bad[w.id] > 1 ? 'Look for the green line.' : 'Not that one. Try again.'); }
+}
+
+/* ---------- Levels 3, 4, 5 · one question at a time */
+function ask(qs) { G.q = qs; G.i = 0; G.main = qs.length; if (!G.fix) G.of = qs.length; newQ(); }
+function newQ() { var c = G.q[G.i]; if (!c) return result(); G.no = []; G.st = ''; G.hint = false; c.opts = c.two ? mix(c.boxes) : place(c.boxes, c.ans); drawQ(); if (c.play) W.setTimeout(c.play, 250); }
+function drawQ(tip) {
+  var c = G.q[G.i], n = 0, k; for (k = 0; k < G.i; k++) if (!G.q[k].easy && !G.q[k].again) n++;
+  var h = (c.easy ? '<p class="nt-ask nt-easy">Easy one · just for fun</p>' : '') + c.head(G.st) ;
+  if (!G.st) h += '<h1 class="nt-ask">' + c.ask + '</h1><div class="nt-2 ' + c.cls + '">' + c.opts.map(function (o, i) { var no = G.no.indexOf(o) >= 0; return '<button type="button" class="nt-o' + (c.pics ? ' p' + (o === 'luci' || o === 'balcone' ? ' f' : '') : c.big ? ' b' : '') + (no ? ' no' : '') + '" data-n="pick" data-v="' + i + '"' + (no ? ' disabled' : '') + (c.easy ? '' : c.pics ? '' : ' lang="it"') + '>' + (c.pics ? pic(o, word(o).s || word(o).en) : c.big ? '<span class="nt-big dsp">' + esc(o) + '</span>' : esc(o)) + '</button>'; }).join('') + '</div><p class="nt-tip" role="status">' + (tip || '') + '</p>';
+  else h += '<div class="nt-fb' + (G.st === 'x' ? ' x' : '') + '" role="status"><b lang="it">' + (G.st === 'x' ? 'It’s: ' : pickOne(['Perfetto!', 'Sì!', 'Esatto!', 'Eccellente!']) + ' ') + esc(c.full) + '</b><span>' + esc(c.why) + '</span><button type="button" class="lz-btn" data-f data-n="nq">Next</button></div>';
+  frame(h, n, G.main);
+}
+function pickOne(a) { return a[Math.floor(Math.random() * a.length)]; }
+function pickQ(i) {
+  var c = G.q[G.i], o = c.opts[i];
+  if (o === c.ans) {
+    if (c.easy) { G.easyBC = (G.easyBC || 0) + pay(2); save(); } else if (!G.no.length) { if (!c.again && !G.fix) G.first++; G.run = 0; }
+    G.st = 'ok'; if (c.after) c.after(); drawQ(); return;
+  }
+  G.no.push(o);
+  if (c.easy) { drawQ('Not that one. Try the other.'); return; }
+  if (G.no.length === 1) {
+    if (!c.again && !G.fix) { G.missed.push({ full: c.full, q: c }); }
+    G.run++;
+    if (!c.again) { var cp = {}; for (var p in c) cp[p] = c[p]; cp.again = true; G.q.splice(Math.min(G.i + 3, G.q.length), 0, cp); }   /* it comes back once */
+    if (G.run >= 2) { G.run = 0; mix(EASY).slice(0, 2).forEach(function (e, k) { G.q.splice(G.i + 1 + k, 0, easy(e)); }); }   /* Win Ladder */
+    if (c.opts.length > 2) { drawQ(c.tip || 'Not that one. Try again.'); return; }
+    drawQ(c.tip); return;
+  }
+  G.st = 'x'; if (c.after) c.after(); drawQ();   /* two wrong tries: show it and move on */
+}
+function easy(e) { return { easy: 1, two: 1, boxes: [e[1], e[2]], ans: e[1], ask: 'What does it mean?', cls: 'nt-l w nt-two', full: e[0] + ' = ' + e[1], why: 'You know this one from Unit 1. +2 BC', head: function () { return '<section class="nt-card nt-pad"><p class="nt-it dsp" lang="it">' + e[0] + '</p></section>'; } }; }
+
+/* Level 3 · Listen */
+function listenQ(w) {
+  var o = mix(WORDS.filter(function (x) { return x.id !== w.id && !!x.nopic === !!w.nopic; })), t = w.say || w.it, pics = !w.nopic;
+  return { w: w, pics: pics, boxes: pics ? [w.id].concat(o.slice(0, 3).map(function (x) { return x.id; })) : [w.it].concat(['vicino', 'bella', 'la stella', 'il cuore', 'il balcone'].filter(function (x) { return x !== w.it; }).slice(0, 3)), ans: pics ? w.id : w.it,
+    ask: pics ? 'Listen. Tap the picture you hear.' : 'Listen. Tap the word you hear.', cls: pics ? 'nt-l' : 'nt-l w', full: w.it, why: w.en, tip: 'Not that one. Listen again.', play: function () { say(t); },
+    head: function (st) { return '<section class="nt-card nt-pad">' + (st && pics ? '<div class="nt-pic" style="width:170px;height:130px;border-radius:12px">' + pic(w.id, w.en) + '</div>' : '') + '<div class="nt-row"><button type="button" class="lz-btn" data-n="say" data-v="' + esc(t) + '">Play it</button><button type="button" class="lz-ghost" data-n="slow" data-v="' + esc(t) + '">Slower</button></div></section>'; } };
+}
+function listen() { ask(mix(WORDS).map(listenQ)); }
+
+/* Level 4 · È = is */
+function verb() {
+  var ex = [['luci', '<b>È</b> Natale!', 'It is Christmas!', 'È Natale!'], ['stella', 'La stella <b>è</b> bella.', 'The star is beautiful.', 'La stella è bella.'], ['balcone', 'Il balcone <b>è</b> vicino.', 'The balcony is close.', 'Il balcone è vicino.']];
+  frame('<h1 class="nt-ask">One little accent. It changes the word.</h1><div class="nt-2 nt-ee"><div class="nt-card nt-pad y"><span class="nt-big dsp" lang="it">è</span><b class="nt-en">is</b><p class="nt-mut">a verb</p></div><div class="nt-card nt-pad"><span class="nt-big dsp" lang="it">e</span><b class="nt-en">and</b><p class="nt-mut">not a verb</p></div></div>' +
+    '<h2 class="nt-ask">Read each one out loud.</h2><div class="nt-3">' + ex.map(function (e) { return '<div class="nt-card nt-ex"><span class="nt-pic">' + pic(e[0]) + '</span><span><b lang="it">' + e[1] + '</b><small>' + e[2] + '</small></span>' + hear(e[3]) + '</div>'; }).join('') + '</div><button type="button" class="lz-btn go" data-f data-n="try">Now you try</button>');
+}
+function verbQ(q) {
+  var a = q[2].toLowerCase(), full = (q[0] ? q[0] + ' ' : '') + q[2] + ' ' + q[1];
+  return { boxes: ['è', 'e'], two: 1, big: 1, ans: a, ask: 'Which one fits?', cls: 'nt-l nt-two nt-v', full: full, why: a === 'è' ? 'è = is. It is the verb.' : 'e = and. It joins two things.', tip: 'Not yet. In English: ' + q[3], after: function () { say(full); },
+    head: function (st) { return '<section class="nt-card nt-pad"><p class="nt-line dsp" lang="it"><span>' + esc(q[0]) + ' <span class="nt-gap">' + (st ? q[2] : '&nbsp;') + '</span> ' + esc(q[1]) + '</span></p><p class="nt-en">' + (st ? esc(q[3]) : '') + '</p></section>'; } };
+}
+
+/* Level 5 · Fill in the song */
+var BANK = LINES.map(function (l) { return l[2]; });
+function songQ(l) {
+  var full = l[0] + l[2] + l[1].replace('…', '');
+  return { boxes: BANK, ans: l[2], ask: 'Listen. Tap the missing word.', cls: 'nt-bank', full: full, why: l[3], tip: 'Not that one. Listen again.', play: function () { clip(l[4], l[5]); }, l: l,
+    head: function (st) { return '<section class="nt-card nt-pad"><p class="nt-line dsp" lang="it"><span>' + esc(l[0]) + '<span class="nt-gap">' + (st ? l[2] : '&nbsp;') + '</span>' + esc(l[1]) + '</span></p><div class="nt-row"><button type="button" class="lz-btn" data-n="line">Play it</button><button type="button" class="lz-ghost" data-n="lslow">Slower</button>' + (st ? '' : '<button type="button" class="lz-ghost" data-n="hint">Hint</button>') + '</div>' + (st ? '' : '<p class="nt-en">' + (G.hint ? esc(l[3]) : '') + '</p>') + '</section>'; } };
+}
+function song() { ask(mix(LINES).map(songQ)); }
+
+/* ---------- Level 6 · My Natale */
+function mine() { G.of = 9; G.step = 0; drawMine(); }
+function stage(pose, line) { return '<div class="nt-say"><div class="nt-bust" role="img" aria-label="Prof. Lo So" ' + bust(pose) + '></div><div class="lz-bub in">' + line + '</div></div>'; }
+function drawMine(tip) {
+  var s = G.step, h;
+  if (s === 0) h = '<h1 class="nt-ask">What Italians say. Say each one out loud.</h1><div class="nt-3">' + [['Buon Natale!', 'Merry Christmas!'], ['Buon anno!', 'Happy New Year!'], ['Tanti auguri!', 'Best wishes!']].map(function (g) { return '<div class="nt-card nt-ex g"><span class="s"><span class="nt-it dsp" lang="it">' + g[0] + '</span><small>' + g[1] + '</small></span>' + hear(g[0]) + '</div>'; }).join('') + '</div><button type="button" class="lz-btn go" data-f data-n="m">Now my Natale</button>';
+  else if (s === 1) h = '<section class="nt-card nt-pad"><p class="nt-mut">Learn this as one piece</p><h1 class="nt-it dsp" lang="it" style="font-size:34px">A Natale mangio…</h1><p class="nt-en">At Christmas I eat…</p>' + hear('A Natale mangio') + '</section><h2 class="nt-ask">Read and repeat.</h2><div class="nt-3">' + FOOD.map(function (f) { var t = 'A Natale mangio ' + f.it + '.'; return '<div class="nt-card nt-ex"><span class="nt-pic">' + pic(f.id) + '</span><span class="s"><b lang="it">A Natale mangio <b>' + f.it + '</b>.</b>' + '</span>' + hear(t) + '</div>'; }).join('') + '</div><button type="button" class="lz-btn go" data-f data-n="m">Now you pick</button>';
+  else if (s === 2) { var p = G.p; h = '<section class="nt-card nt-pad"><p class="nt-line dsp" lang="it"><span>A Natale mangio ' + (p ? '<b>' + p.it + '.</b>' : '<span class="nt-gap">&nbsp;</span>') + '</span></p><p class="nt-en">At Christmas I eat' + (p ? ' ' + p.en + '.' : '…') + '</p></section><h1 class="nt-ask">What do you eat? Tap your answer.</h1><div class="nt-3 nt-pick">' + FOOD.map(function (f, i) { return '<button type="button" lang="it" class="nt-o' + (p === f ? ' sel' : '') + '" aria-pressed="' + (p === f) + '" data-n="food" data-v="' + i + '"><span class="nt-pic">' + pic(f.id) + '</span><span>' + f.it + '</span></button>'; }).join('') + '</div><button type="button" class="lz-btn go" data-n="m"' + (p ? ' data-f' : ' disabled') + '>Now build it</button>'; }
+  else { var b = G.b, done = b.n === 3; h = '<div class="nt-hud"><span>Sentence ' + (s - 2) + ' of 3</span></div>' + stage('present', 'Put it in order. Then say it out loud.') + '<section class="nt-card nt-pad"><p class="nt-line dsp" lang="it"><span>' + b.r.slice(0, b.n).join(' ') + (done ? '.' : ' <span class="nt-gap">&nbsp;</span>') + '</span></p><p class="nt-en" role="status">' + (done ? 'Perfetto! Now say it out loud.' : 'At Christmas I eat ' + b.f.en + '.') + '</p></section>' +
+      (done ? '<button type="button" class="lz-btn go" data-f data-n="m">' + (s === 5 ? 'Finish' : 'Next sentence') + '</button>' : '<h1 class="nt-ask">Tap the pieces in order.</h1><div class="nt-3 nt-til">' + b.t.map(function (t, i) { return '<button type="button" lang="it" class="nt-o" data-n="tile" data-v="' + i + '"' + (b.r.indexOf(t) < b.n ? ' disabled' : '') + '>' + t + '</button>'; }).join('') + '</div><p class="nt-tip" role="status">' + (tip || '') + '</p>'); }
+  frame(h, s, 6);
+}
+function build() { var f = G.order[G.step - 3], r = ['A Natale', 'mangio', f.it], t = mix(r); while (t.join() === r.join()) t = mix(r); G.b = { f: f, r: r, t: t, n: 0, bad: 0 }; }
+function tile(i) {
+  var b = G.b, t = b.t[i];
+  if (t === b.r[b.n]) { b.n++; if (!b.bad) G.first++; b.bad = 0; if (b.n === 3) { var s = b.r.join(' '); if (has(s)) say(s); } drawMine(); }
+  else { if (!b.bad && !G.missed.some(function (m) { return m.full === b.r.join(' ') + '.'; })) G.missed.push({ full: b.r.join(' ') + '.', f: b.f }); b.bad++; drawMine(b.bad > 1 ? 'Next piece: ' + b.r[b.n] : 'Almost. Look at the English again.'); }
+}
+
+/* ---------- fix-it round: only what was missed */
+function fix() {
+  var m = G.missed, li = G.li; G = { li: li, t0: Date.now(), first: 0, of: 0, missed: [], run: 0, fix: true };
+  if (li === 1) { G.sets = [m.map(function (x) { return x.w; })]; if (G.sets[0].length < 3) G.sets[0] = G.sets[0].concat(mix(WORDS.filter(function (w) { return !w.nopic && G.sets[0].indexOf(w) < 0; })).slice(0, 3 - G.sets[0].length)); if (G.sets[0].length > 4) G.sets = [G.sets[0].slice(0, 4), G.sets[0].slice(4, 8), G.sets[0].slice(8)].filter(function (s) { return s.length; }); G.set = 0; newSet(); }
+  else if (li === 5) { G.order = m.map(function (x) { return x.f; }); G.step = 6 - G.order.length; G.order = [null, null, null].slice(0, 3 - G.order.length).concat(G.order); build(); drawMine(); }
+  else ask(m.map(function (x) { var c = {}; for (var p in x.q) c[p] = x.q[p]; return c; }));
+}
+
+/* ---------- taps */
+D.addEventListener('click', function (e) {   /* a level on the list opens our level, not the engine's */
+  var b = e.target.closest && e.target.closest('#lz [data-a="level"]'); if (!b || b.getAttribute('aria-disabled') === 'true') return;
+  e.stopImmediatePropagation(); e.preventDefault(); open(+b.getAttribute('data-i'));
+}, true);
+root.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('[data-a="menu"]'); if (a) { quiet(); G = null; return; }
+  var b = e.target.closest && e.target.closest('[data-n]'); if (!b || !G && b.getAttribute('data-n') !== 'say') return;
+  var n = b.getAttribute('data-n'), v = b.getAttribute('data-v');
+  if (n === 'say') { A.playbackRate = 1; A.defaultPlaybackRate = 1; say(v); }
+  else if (n === 'slow') { A.defaultPlaybackRate = 0.75; say(v); A.playbackRate = 0.75; A.defaultPlaybackRate = 1; }
+  else if (n === 'flip') { G.back = true; drawLearn(); }
+  else if (n === 'know' || n === 'still') { var w = G.q.shift(); G.back = false; if (n === 'know') G.known++; else G.q.splice(Math.min(3, G.q.length), 0, w); if (G.q.length) drawLearn(); else result(); }
+  else if (n === 'ml') { G.sel = v; var x = word(v); say(x.say || x.it); drawMatch((G.bad[v] || 0) > 1 ? 'Look for the green line.' : ''); }
+  else if (n === 'mr') matchTap(v);
+  else if (n === 'pick') pickQ(+v);
+  else if (n === 'nq') { G.i++; newQ(); }
+  else if (n === 'try') ask(mix(EE).map(verbQ));
+  else if (n === 'line') { rate = 1; G.q[G.i].play(); }
+  else if (n === 'lslow') { rate = 0.75; G.q[G.i].play(); }
+  else if (n === 'hint') { G.hint = true; drawQ(); }
+  else if (n === 'food') { G.p = FOOD[+v]; var t = 'A Natale mangio ' + G.p.it; if (has(t)) say(t); drawMine(); }
+  else if (n === 'tile') tile(+v);
+  else if (n === 'm') { if (G.step === 5) { result(); return; } G.step++; if (G.step === 3) G.order = [G.p].concat(mix(FOOD.filter(function (f) { return f !== G.p; }))); if (G.step >= 3) build(); drawMine(); }
+  else if (n === 'fix') fix();
+  else if (n === 'next') open(G.li + 1);
+  else if (n === 'list') { G = null; var m = D.createElement('button'); m.setAttribute('data-a', 'menu'); m.hidden = true; root.appendChild(m); m.click(); }
+});
+W.NATALE = { state: function () { return G; } };
+})(window, document);
+</script>
+<link rel="stylesheet" href="../../assets/bohphone.css?v=202610181100"><script src="../../assets/bohphone.js?v=202610151030" defer></script>
+<!-- Boh. Created by Assunta Scotto, 2026. -->
+</body>
+</html>
