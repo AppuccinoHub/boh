@@ -1514,6 +1514,8 @@ fill();dup();setInterval(function(){fill();dup()},800);}catch(e){}})();/* boh-th
         <sc-if value="{{hasLesson}}" hint-placeholder-val="{{false}}"><h2 class="lp-rip display">Ripasso libero <span>extra practice, one step at a time</span></h2></sc-if>
         <sc-if value="{{hasFc}}" hint-placeholder-val="{{false}}"><button class="fc-home" onClick="{{fcHomeH}}"><span class="fc-ic" aria-hidden="true">&#127183;</span><span class="fc-tx"><b>Flashcards</b><small>{{fcSub}}</small></span><span class="fc-go">&rsaquo;</span></button></sc-if>
         <a class="fc-home" href="../scrivi/?l=2" style="text-decoration:none;color:inherit"><span class="fc-ic" aria-hidden="true">&#9997;&#65039;</span><span class="fc-tx"><b>Write &middot; Turn in</b><small>Stories, dialogues, essays: write it, hand it in</small></span><span class="fc-go">&rsaquo;</span></a>
+        <!-- Na-na-na-na-Natale song unit link (Italian 2). -->
+        <a class="fc-home natale-home" href="https://appuccinohub.github.io/na-na-na-na-natale/" style="text-decoration:none;color:inherit"><span class="fc-ic" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><span class="fc-tx"><b>Na-na-na-na-Natale</b><small>Italian 2 song unit: -are verbs, listening and singing or speaking.</small></span><span class="fc-go">&rsaquo;</span></a>
         <div class="mode-list" style="display:flex;flex-direction:column;gap:12px;">
           <sc-for list="{{modeList}}" as="m" hint-placeholder-count="5">
             <button onClick="{{m.pick}}" class="{{m.cls}}" style="{{m.style}}">
