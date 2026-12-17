@@ -1,404 +1,334 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en" data-theme="light">
 <head>
+<!-- Boh. Created by Assunta Scotto, 2026. BOH · Italiano 4 · Viaggiare in Italia v3, December 16, 2026. Original work. (c) 2026 Assunta Scotto. All rights reserved. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="Assunta Scotto">
-<meta name="description" content="Boh. Created by Assunta Scotto, 2026. Viaggiare in Italia — bonus for Boh. Italiano Seniors.">
-<title>Viaggiare in Italia · Boh. Italiano Seniors</title>
-<meta name="claude:search" content="A bonus lesson page for an Italian-learning game, about travelling in Italy. Students browse a 36-tile illustrated word wall of travel words and idioms, read short lessons on formal versus informal register, the polite conditional and the subjunctive for advice, then answer ten multiple-choice questions that pay in-game coins once each. Green, white and red tricolore design with a serif headline, tabs and cards.">
-
-<!-- Boh. Created by Assunta Scotto, 2026. All rights reserved. Bonus: Viaggiare in Italia (Italiano 4H / AP), 11.12.2026 -->
+<meta name="copyright" content="(c) 2026 Assunta Scotto. All rights reserved.">
+<title>Viaggiare in Italia · Italiano 4 · Boh</title>
+<link rel="icon" href="../../assets/bc.svg">
+<script>try{var t=localStorage.getItem('boh_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,600..900;1,600..900&family=DM+Sans:wght@400;600;700&family=Fredoka:wght@500..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Manrope:wght@400;600;700;800&display=swap">
 <style>
-  :root {
-    --verde: #007A3D; --verde-dk: #00602F; --flag-g: #009246;
-    --rosso: #C8102E; --rosso-dk: #A30D25; --flag-r: #CE2B37;
-    --bianco: #FBFAF7; --pietra: #F1EDE4; --ink: #16181A; --soft: #3B3F44; --line: #E6E1D6;
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; }
-  body {
-    background: var(--bianco); color: var(--ink);
-    font-family: 'DM Sans', Arial, sans-serif; font-size: 18px; line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
-  }
-  .flag { display: flex; height: 10px; position: sticky; top: 0; z-index: 5; }
-  .flag i { flex: 1; } .flag i:nth-child(1) { background: var(--flag-g); }
-  .flag i:nth-child(2) { background: #F4F1E8; } .flag i:nth-child(3) { background: var(--flag-r); }
-  header {
-    background: var(--verde); color: var(--bianco);
-    padding: 28px 20px 32px;
-  }
-  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
-  header .wrap { padding: 0; }
-  .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
-  .back {
-    color: var(--bianco); text-decoration: none; font-weight: 700; font-size: 16px;
-    border: 2px solid rgba(251,250,247,.6); border-radius: 999px; padding: 8px 16px;
-  }
-  .back:focus-visible, button:focus-visible { outline: 3px solid #FFD23F; outline-offset: 3px; }
-  .bal {
-    background: var(--bianco); color: var(--ink); border-radius: 999px; padding: 8px 16px;
-    font-weight: 700; font-size: 16px; white-space: nowrap;
-  }
-  .bal b { color: var(--verde-dk); }
-  .pill {
-    display: inline-block; background: var(--bianco); color: var(--verde-dk);
-    font-weight: 700; font-size: 13px; letter-spacing: .14em; text-transform: uppercase;
-    border-radius: 999px; padding: 6px 14px; margin-bottom: 12px;
-  }
-  h1 {
-    font-family: 'Bodoni Moda', Georgia, serif; font-weight: 800;
-    font-size: clamp(40px, 9vw, 72px); line-height: 1; margin: 0 0 12px;
-  }
-  header p { margin: 0; font-size: 19px; color: var(--bianco); max-width: 620px; }
-  .progress { margin-top: 20px; background: rgba(251,250,247,.25); border-radius: 999px; height: 12px; overflow: hidden; }
-  .progress span { display: block; height: 100%; width: 0; background: var(--bianco); transition: width .4s ease; }
-  .ptext { margin-top: 8px; font-size: 15px; font-weight: 600; }
-
-  nav.tabs {
-    display: flex; gap: 8px; overflow-x: auto; padding: 16px 20px; max-width: 860px; margin: 0 auto;
-    scrollbar-width: none;
-  }
-  nav.tabs::-webkit-scrollbar { display: none; }
-  .tab {
-    flex: none; border: 2px solid var(--line); background: #fff; color: var(--ink);
-    font: 700 15px 'DM Sans', Arial, sans-serif; border-radius: 999px; padding: 10px 16px; cursor: pointer;
-  }
-  .tab[aria-selected="true"] { background: var(--rosso); border-color: var(--rosso); color: var(--bianco); }
-
-  section.panel { display: none; padding-bottom: 40px; }
-  section.panel.on { display: block; animation: rise .35s ease both; }
-  @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
-  h2 { font-family: 'Bodoni Moda', Georgia, serif; font-weight: 800; font-size: 34px; line-height: 1.1; margin: 8px 0 6px; }
-  .sub { color: var(--soft); margin: 0 0 18px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
-  .card {
-    background: #fff; border-radius: 16px; padding: 18px 20px; box-shadow: 0 4px 14px rgba(22,24,26,.08);
-    border-top: 6px solid var(--flag-g);
-  }
-  .card:nth-child(3n+2) { border-top-color: var(--flag-r); }
-  .card:nth-child(3n) { border-top-color: var(--ink); }
-  .card h3 { margin: 0 0 4px; font-size: 19px; color: var(--rosso-dk); }
-  .card p { margin: 0; color: var(--soft); font-size: 16px; }
-  .card .ex { margin-top: 8px; color: var(--ink); font-style: italic; font-weight: 600; }
-  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 14px rgba(22,24,26,.08); }
-  th { background: var(--rosso); color: var(--bianco); text-align: left; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; padding: 10px 14px; }
-  td { padding: 12px 14px; border-bottom: 1px solid var(--line); font-size: 16px; vertical-align: top; }
-  td:first-child { font-weight: 700; color: var(--verde-dk); width: 42%; }
-  .tip { margin-top: 16px; background: var(--pietra); border-left: 6px solid var(--rosso); border-radius: 12px; padding: 14px 16px; font-weight: 600; }
-
-  .q {
-    background: #fff; border-radius: 16px; padding: 18px; margin-bottom: 14px;
-    box-shadow: 0 4px 14px rgba(22,24,26,.08); border-left: 8px solid var(--line);
-  }
-  .q.done { border-left-color: var(--flag-g); }
-  .qhead { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
-  .qnum { font-family: 'Bodoni Moda', Georgia, serif; font-style: italic; font-weight: 800; font-size: 26px; color: var(--rosso); }
-  .reward { font-size: 13px; font-weight: 700; color: var(--soft); }
-  .q.done .reward { color: var(--verde-dk); }
-  .prompt { font-size: 18px; font-weight: 600; margin: 6px 0 12px; }
-  .opts { display: grid; gap: 10px; }
-  .opt {
-    text-align: left; font: 600 17px 'DM Sans', Arial, sans-serif; color: var(--ink);
-    background: var(--bianco); border: 2px solid var(--line); border-radius: 12px; padding: 14px 16px;
-    cursor: pointer; min-height: 52px;
-  }
-  .opt:hover:not(:disabled) { border-color: var(--ink); }
-  .opt.right { background: #E6F4EC; border-color: var(--verde); color: var(--verde-dk); }
-  .opt.wrong { background: #FBE9EC; border-color: var(--rosso); color: var(--rosso-dk); text-decoration: line-through; }
-  .opt:disabled { cursor: default; }
-  .fb { margin-top: 10px; font-size: 16px; font-weight: 600; min-height: 0; }
-  .fb.ok { color: var(--verde-dk); } .fb.no { color: var(--rosso-dk); }
-
-  .toast {
-    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px);
-    background: var(--ink); color: var(--bianco); padding: 12px 20px; border-radius: 999px;
-    font-weight: 700; opacity: 0; transition: .3s ease; pointer-events: none; z-index: 9;
-  }
-  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-  footer { text-align: center; color: #6A6D72; font-size: 13px; padding: 24px 20px 40px; }
-  .stamp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-
-  /* Brighter travel look + word wall · © 2026 Assunta Scotto */
-  body { background: #FFF6DB; }
-  header { background: #00873F; }
-  .trip { height: 48px; background: #FFFDF7 url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iNDgiIHZpZXdCb3g9IjAgMCAyMDAgNDgiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDcgNykgc2NhbGUoMC4yODMzMzMzMzMzMzMzMzMzKSI+PHBhdGggZD0iTTQ2IDM0IFYyMiBINzQgVjM0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRDFCMzMiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHJlY3QgeD0iMjAiIHk9IjM0IiB3aWR0aD0iODAiIGhlaWdodD0iNjQiIHJ4PSIxMiIgZmlsbD0iI0ZGOEMyQSIgc3Ryb2tlPSIjMUQxQjMzIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI0NCIgeTE9IjM4IiB4Mj0iNDQiIHkyPSI5NCIgc3Ryb2tlPSIjMUQxQjMzIiBzdHJva2Utd2lkdGg9IjMiLz48bGluZSB4MT0iNzYiIHkxPSIzOCIgeDI9Ijc2IiB5Mj0iOTQiIHN0cm9rZT0iIzFEMUIzMyIgc3Ryb2tlLXdpZHRoPSIzIi8+PGNpcmNsZSBjeD0iMzQiIGN5PSIxMDQiIHI9IjYiIGZpbGw9IiMxRDFCMzMiLz48Y2lyY2xlIGN4PSI4NiIgY3k9IjEwNCIgcj0iNiIgZmlsbD0iIzFEMUIzMyIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1NyA3KSBzY2FsZSgwLjI4MzMzMzMzMzMzMzMzMzMpIj48cmVjdCB4PSIyMCIgeT0iNDAiIHdpZHRoPSI4OCIgaGVpZ2h0PSI0NiIgcng9IjE0IiBmaWxsPSIjRTYzOTQ2IiBzdHJva2U9IiMxRDFCMzMiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHJlY3QgeD0iMzQiIHk9IjUwIiB3aWR0aD0iMjAiIGhlaWdodD0iMTQiIHJ4PSIzIiBmaWxsPSIjQkZFM0ZGIi8+PHJlY3QgeD0iNjIiIHk9IjUwIiB3aWR0aD0iMjAiIGhlaWdodD0iMTQiIHJ4PSIzIiBmaWxsPSIjQkZFM0ZGIi8+PHBhdGggZD0iTTQgNTAgSDE0IE0wIDY0IEgxNCBNNiA3OCBIMTQiIHN0cm9rZT0iIzFEMUIzMyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI0MCIgY3k9IjkyIiByPSI3IiBmaWxsPSIjMUQxQjMzIi8+PGNpcmNsZSBjeD0iODgiIGN5PSI5MiIgcj0iNyIgZmlsbD0iIzFEMUIzMyIvPjxwYXRoIGQ9Ik04IDEwNCBIMTE2IiBzdHJva2U9IiM5QUEzQUQiIHN0cm9rZS13aWR0aD0iNSIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMDcgNykgc2NhbGUoMC4yODMzMzMzMzMzMzMzMzMzKSI+PHBhdGggZD0iTTMwIDQ4IEg3NCBWNjYgSDMwIFoiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iIzFEMUIzMyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cmVjdCB4PSI1NiIgeT0iMzAiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxOCIgZmlsbD0iI0U2Mzk0NiIgc3Ryb2tlPSIjMUQxQjMzIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMiA2NiBIMTA4IEw5NiA4OCBIMjQgWiIgZmlsbD0iIzFFODhFNSIgc3Ryb2tlPSIjMUQxQjMzIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik02IDEwMCBxMTAgLTggMjAgMCB0MjAgMCB0MjAgMCB0MjAgMCB0MjAgMCB0MjAgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMUU4OEU1IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjQyIiBjeT0iNTciIHI9IjQiIGZpbGw9IiMxRDFCMzMiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTU3IDcpIHNjYWxlKDAuMjgzMzMzMzMzMzMzMzMzMykiPjxwYXRoIGQ9Ik0xMiAyOCBMNDQgMTggTDc2IDI4IEwxMDggMTggVjkyIEw3NiAxMDIgTDQ0IDkyIEwxMiAxMDIgWiIgZmlsbD0iI0JGRTNGRiIgc3Ryb2tlPSIjMUQxQjMzIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik00NCAxOCBWOTIgTTc2IDI4IFYxMDIiIHN0cm9rZT0iIzFEMUIzMyIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTIyIDcwIEM0MCA1MCA2MCA4MCA5MiA0NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDBBNjUxIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1kYXNoYXJyYXk9IjYgNiIvPjxwYXRoIGQ9Ik05MCAyMCBjLTEwIDAgLTE2IDggLTE2IDE2IGMwIDEyIDE2IDI2IDE2IDI2IHMxNiAtMTQgMTYgLTI2IGMwIC04IC02IC0xNiAtMTYgLTE2eiIgZmlsbD0iI0U2Mzk0NiIgc3Ryb2tlPSIjMUQxQjMzIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjkwIiBjeT0iMzYiIHI9IjUiIGZpbGw9IiNGRkZGRkYiLz48L2c+PC9zdmc+") repeat-x center; border-bottom: 4px dashed #E4002B; }
-  .trip.bottom { border-bottom: 0; border-top: 4px dashed #009246; margin-top: 24px; }
-  .tab[aria-selected="true"] { background: #E4002B; border-color: #E4002B; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
-  .chip {
-    font: 700 15px 'Fredoka', 'DM Sans', Arial, sans-serif; border: 2px solid var(--ink); background: #fff;
-    color: var(--ink); border-radius: 999px; padding: 8px 14px; cursor: pointer; min-height: 44px;
-  }
-  .chip[aria-pressed="true"] { background: var(--ink); color: #FFFDF7; }
-  .chip:focus-visible { outline: 3px solid #FFC93C; outline-offset: 3px; }
-  .poster { background: #FFC93C url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iNDgiIHZpZXdCb3g9IjAgMCAyMDAgNDgiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDcgNykgc2NhbGUoMC4yODMzMzMzMzMzMzMzMzMzKSI+PHBhdGggZD0iTTQ2IDM0IFYyMiBINzQgVjM0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRDFCMzMiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHJlY3QgeD0iMjAiIHk9IjM0IiB3aWR0aD0iODAiIGhlaWdodD0iNjQiIHJ4PSIxMiIgZmlsbD0iI0ZGOEMyQSIgc3Ryb2tlPSIjMUQxQjMzIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxsaW5lIHgxPSI0NCIgeTE9IjM4IiB4Mj0iNDQiIHkyPSI5NCIgc3Ryb2tlPSIjMUQxQjMzIiBzdHJva2Utd2lkdGg9IjMiLz48bGluZSB4MT0iNzYiIHkxPSIzOCIgeDI9Ijc2IiB5Mj0iOTQiIHN0cm9rZT0iIzFEMUIzMyIgc3Ryb2tlLXdpZHRoPSIzIi8+PGNpcmNsZSBjeD0iMzQiIGN5PSIxMDQiIHI9IjYiIGZpbGw9IiMxRDFCMzMiLz48Y2lyY2xlIGN4PSI4NiIgY3k9IjEwNCIgcj0iNiIgZmlsbD0iIzFEMUIzMyIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1NyA3KSBzY2FsZSgwLjI4MzMzMzMzMzMzMzMzMzMpIj48cmVjdCB4PSIyMCIgeT0iNDAiIHdpZHRoPSI4OCIgaGVpZ2h0PSI0NiIgcng9IjE0IiBmaWxsPSIjRTYzOTQ2IiBzdHJva2U9IiMxRDFCMzMiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHJlY3QgeD0iMzQiIHk9IjUwIiB3aWR0aD0iMjAiIGhlaWdodD0iMTQiIHJ4PSIzIiBmaWxsPSIjQkZFM0ZGIi8+PHJlY3QgeD0iNjIiIHk9IjUwIiB3aWR0aD0iMjAiIGhlaWdodD0iMTQiIHJ4PSIzIiBmaWxsPSIjQkZFM0ZGIi8+PHBhdGggZD0iTTQgNTAgSDE0IE0wIDY0IEgxNCBNNiA3OCBIMTQiIHN0cm9rZT0iIzFEMUIzMyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI0MCIgY3k9IjkyIiByPSI3IiBmaWxsPSIjMUQxQjMzIi8+PGNpcmNsZSBjeD0iODgiIGN5PSI5MiIgcj0iNyIgZmlsbD0iIzFEMUIzMyIvPjxwYXRoIGQ9Ik04IDEwNCBIMTE2IiBzdHJva2U9IiM5QUEzQUQiIHN0cm9rZS13aWR0aD0iNSIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMDcgNykgc2NhbGUoMC4yODMzMzMzMzMzMzMzMzMzKSI+PHBhdGggZD0iTTMwIDQ4IEg3NCBWNjYgSDMwIFoiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iIzFEMUIzMyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cmVjdCB4PSI1NiIgeT0iMzAiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxOCIgZmlsbD0iI0U2Mzk0NiIgc3Ryb2tlPSIjMUQxQjMzIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMiA2NiBIMTA4IEw5NiA4OCBIMjQgWiIgZmlsbD0iIzFFODhFNSIgc3Ryb2tlPSIjMUQxQjMzIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik02IDEwMCBxMTAgLTggMjAgMCB0MjAgMCB0MjAgMCB0MjAgMCB0MjAgMCB0MjAgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMUU4OEU1IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjQyIiBjeT0iNTciIHI9IjQiIGZpbGw9IiMxRDFCMzMiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTU3IDcpIHNjYWxlKDAuMjgzMzMzMzMzMzMzMzMzMykiPjxwYXRoIGQ9Ik0xMiAyOCBMNDQgMTggTDc2IDI4IEwxMDggMTggVjkyIEw3NiAxMDIgTDQ0IDkyIEwxMiAxMDIgWiIgZmlsbD0iI0JGRTNGRiIgc3Ryb2tlPSIjMUQxQjMzIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik00NCAxOCBWOTIgTTc2IDI4IFYxMDIiIHN0cm9rZT0iIzFEMUIzMyIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTIyIDcwIEM0MCA1MCA2MCA4MCA5MiA0NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDBBNjUxIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1kYXNoYXJyYXk9IjYgNiIvPjxwYXRoIGQ9Ik05MCAyMCBjLTEwIDAgLTE2IDggLTE2IDE2IGMwIDEyIDE2IDI2IDE2IDI2IHMxNiAtMTQgMTYgLTI2IGMwIC04IC02IC0xNiAtMTYgLTE2eiIgZmlsbD0iI0U2Mzk0NiIgc3Ryb2tlPSIjMUQxQjMzIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjkwIiBjeT0iMzYiIHI9IjUiIGZpbGw9IiNGRkZGRkYiLz48L2c+PC9zdmc+") repeat; background-size: 125px 30px; background-position: 0 0; padding: 30px; border-radius: 26px; box-shadow: 0 8px 0 rgba(29,27,51,.18); }
-  .poster-in { background: #FFFDF7; border-radius: 16px; padding: 16px; border: 4px dashed #009246; }
-  .wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
-  .tile {
-    border-radius: 18px; padding: 12px 10px 14px; text-align: center;
-    display: flex; flex-direction: column; align-items: center; box-shadow: 0 5px 0 rgba(29,27,51,.18);
-  }
-  .tile[hidden] { display: none; }
-  .tile svg { width: 88px; height: 88px; background: #fff; border-radius: 16px; padding: 5px; }
-  .tile .w { font: 700 18px/1.15 'Fredoka', 'DM Sans', Arial, sans-serif; margin: 8px 0 4px; color: inherit; }
-  .tile .gl { font-size: 14px; line-height: 1.3; margin: 0; color: inherit; }
-  .tg { background: #007A3D; color: #fff; } .tr { background: #C8102E; color: #fff; }
-  .tb { background: #1565C0; color: #fff; } .ty { background: #FFC93C; color: #1D1B33; }
-  .to { background: #FF9F43; color: #1D1B33; } .tp { background: #FF8FB1; color: #1D1B33; }
-  @media (max-width: 420px) { .wall { grid-template-columns: 1fr 1fr; } .tile svg { width: 76px; height: 76px; } }
-  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+:root{color-scheme:light;--bg:#F7F4EE;--card:#fff;--line:#DAD7D0;--line2:#7E8792;--ink:#0E2A5B;--mut:#46566E;--tap:#1A5CDF;--tapt:#fff;--okb:#DCF8D9;--okt:#235B1E;--okl:#3D8F35;--pop:#BC1E72;--popt:#fff;--tint:#FEE5EE;--gold:#896100;--prog:#0A9A9A;--case:#FF8C2A;--case2:#E06F0E}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0C1421;--card:#151E2E;--line:#2C384D;--line2:#69788F;--ink:#E6ECF2;--mut:#AAB5C4;--tap:#7FAEE9;--tapt:#0A121F;--okb:#1A2F17;--okt:#94E28B;--okl:#50A248;--pop:#F075AA;--popt:#1C0710;--tint:#4C1E32;--gold:#EABE4A;--prog:#10BFBF;--case:#F0913F;--case2:#C9681A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:700 17px/1.35 Manrope,system-ui,Arial,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+h1,h2{font-family:"Bricolage Grotesque",Manrope,system-ui,sans-serif;font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
+.btn{min-height:50px;padding:10px 24px;border:0;border-radius:99px;background:var(--tap);color:var(--tapt);font-weight:800;font-size:18px}
+.ghost{min-height:44px;padding:8px 16px;border:2px solid var(--line2);border-radius:99px;background:transparent;font-weight:800;font-size:16px}
+.bc{padding:8px 14px;border:2px solid var(--gold);border-radius:99px;color:var(--gold);font-weight:800;white-space:nowrap;background:var(--card)}
+.hid{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#app{min-height:100vh;min-height:100dvh;max-width:1120px;margin:auto;padding:12px 16px;display:flex;flex-direction:column;gap:10px}
+.top{display:flex;align-items:center;gap:12px}.top b{flex:1;font-size:17px;line-height:1.15}
+/* home */
+.home{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 48px;align-content:center;align-items:center}
+.home h1{font-size:clamp(27px,4.2vw,46px)}.home .it{font-size:18px;color:var(--pop);margin-top:6px}
+.case{position:relative;margin:26px auto 0;width:min(100%,440px);background:var(--case);border-radius:26px;border:5px solid #1D1B33;padding:16px;box-shadow:inset 0 -12px 0 var(--case2)}
+.case::before{content:"";position:absolute;left:50%;top:-27px;width:96px;height:26px;margin-left:-48px;border:6px solid #1D1B33;border-bottom:0;border-radius:16px 16px 0 0}
+.slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.slot{aspect-ratio:1;border-radius:16px;border:3px dashed #1D1B33;display:grid;place-items:center;color:#1D1B33;font-weight:800;font-size:20px}
+.slot.on{background:#fff;border-style:solid}.slot svg{width:88%;height:88%}
+.case p{margin:12px 0 8px;text-align:center;color:#1D1B33;font-size:17px;font-weight:800}
+:root .case p{color:#1D1B33}
+.line{list-style:none;margin:0;padding:0;display:grid;gap:9px;position:relative}
+.line::before{content:"";position:absolute;left:24px;top:30px;bottom:30px;width:10px;border-inline:3px solid var(--line2);background:repeating-linear-gradient(var(--line2) 0 3px,transparent 3px 11px)}
+.line button{position:relative;width:100%;min-height:66px;display:grid;grid-template-columns:40px 1fr 46px;gap:12px;align-items:center;text-align:left;padding:8px 10px;border:2px solid var(--line2);border-radius:18px;background:var(--card)}
+.line i{font-style:normal;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:3px solid var(--line2);background:var(--card);font-weight:800;font-size:18px}
+.line .cur{border:3px solid var(--pop)}.line .cur i{background:var(--pop);border-color:var(--pop);color:var(--popt)}
+.line .ok i{background:var(--okb);border-color:var(--okl);color:var(--okt)}
+.line b{display:block;font-size:18px;line-height:1.15;font-weight:800}.line small{font-size:16px;color:var(--mut);line-height:1.2;display:block}
+.line svg{width:46px;height:46px;background:#fff;border-radius:12px}
+.foot{text-align:center;font-size:14px;color:var(--mut)}
+@media(max-width:760px){.home{grid-template-columns:minmax(0,1fr);gap:12px}.case{width:100%;margin-top:22px;padding:10px 12px}.case p{margin:8px 0 8px}.slots{width:min(100%,330px);margin:auto}.slot{border-radius:12px}.line{gap:6px}.line button{min-height:58px;padding:5px 10px}}
+/* play */
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}.bar span{display:block;height:100%;background:var(--prog);border-radius:99px;transition:width .35s}
+.play{flex:1;display:flex;flex-direction:column;gap:12px;width:100%;max-width:760px;margin:auto;justify-content:center}
+.prof{display:flex;align-items:flex-end;gap:10px}.prof img{height:92px;width:88px;object-fit:contain;object-position:bottom}
+.bub{background:var(--card);border:2px solid var(--line2);border-radius:18px 18px 18px 4px;padding:9px 16px;font-size:19px;font-weight:800;margin-bottom:22px}
+.q{font-size:clamp(21px,3vw,27px);font-weight:800;text-align:center;line-height:1.22;text-wrap:balance}
+.do{text-align:center;color:var(--mut);font-size:17px}
+.blank{color:var(--pop);letter-spacing:1px}
+.teach{display:grid;grid-template-columns:150px 1fr;gap:6px 24px;align-items:center;background:var(--card);border:3px solid var(--pop);border-radius:24px;padding:20px 24px}
+.teach.no{grid-template-columns:1fr}.teach svg{width:150px;height:150px;background:#fff;border-radius:20px}
+.teach h2{font-size:clamp(29px,5vw,42px);color:var(--pop)}.teach .en{font-size:21px;margin:3px 0 10px}.teach .how{font-size:18px;background:var(--tint);border-radius:14px;padding:11px 14px;line-height:1.4}
+.how b{color:var(--pop);font-weight:800}:root[data-theme=dark] .how b{color:inherit}
+.opts{display:grid;gap:10px}.opts.two{grid-template-columns:1fr 1fr}
+.opt{min-height:56px;padding:10px 16px;border:2px solid var(--tap);border-radius:16px;background:var(--card);font-weight:800;font-size:19px;line-height:1.2}
+.opt.r{background:var(--okb);border-color:var(--okl);color:var(--okt)}.opt.x{border-color:var(--line2);color:var(--mut);text-decoration:line-through}.opt.show{background:var(--pop);border-color:var(--pop);color:var(--popt)}.opt.sel{background:var(--tint);border-color:var(--pop)}
+.opt:disabled{cursor:default}
+.pics{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:12px;justify-content:center}.pics .opt{padding:8px;display:grid;place-items:center}.pics svg{width:min(100%,150px);height:auto;background:#fff;border-radius:12px}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}.match .opt{min-height:52px;font-size:18px;padding:6px 10px}
+.out{min-height:62px;border-bottom:4px solid var(--pop);display:flex;flex-wrap:wrap;gap:8px;padding:6px;justify-content:center}.tiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:56px}.tiles .opt,.out .opt{min-height:48px;padding:8px 16px}
+.typ{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.typ input{width:min(100%,330px);min-height:54px;border:3px solid var(--tap);border-radius:16px;background:var(--card);padding:8px 16px;font-size:21px;font-weight:800;text-align:center}
+.acc{display:flex;gap:8px;justify-content:center}.acc button{width:46px;height:46px;border:2px solid var(--line2);border-radius:12px;background:var(--card);font-weight:800;font-size:19px}
+.chat{display:flex;flex-direction:column;gap:8px}.chat p{max-width:84%;padding:10px 15px;border-radius:18px;background:var(--card);border:2px solid var(--line2);font-size:18px}.chat .me{align-self:flex-end;background:var(--okb);border-color:var(--okl);color:var(--okt)}
+.read{background:var(--card);border:2px solid var(--line2);border-radius:18px;padding:14px 18px;font-size:18.5px;line-height:1.5}
+.fb{min-height:104px;border-radius:18px;padding:12px 16px;display:flex;align-items:center;gap:14px;border:2px solid transparent}.fb div{flex:1;font-size:17px}.fb strong{display:block;font-size:19px;font-weight:800}
+.fb.g{background:var(--card);border-color:var(--okl)}.fb.g strong{color:var(--okt)}.fb.p{background:var(--tint);border:3px solid var(--pop)}
+.mid{align-self:center}
+.skip{align-self:center;background:none;border:0;text-decoration:underline;color:var(--mut);font-size:15px;min-height:28px;padding:2px 8px}
+.easy{align-self:center;background:var(--okb);color:var(--okt);border-radius:99px;padding:5px 16px;font-size:16px}
+.pc{background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:14px;display:grid;gap:10px}.pc textarea{width:100%;height:150px;border:2px solid var(--line2);border-radius:12px;background:var(--bg);padding:10px 12px;font-size:18px;line-height:1.5;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px;border:2px solid var(--tap);border-radius:99px;background:var(--card);padding:5px 14px;font-size:16px;font-weight:800}
+.chk{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:16px;color:var(--mut)}.chk .y{color:var(--okt)}
+.fin{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}.fin h1{font-size:clamp(30px,5vw,44px)}
+.stamp{width:170px;height:170px;border-radius:50%;border:7px double #0E2A5B;background:#fff;display:grid;place-items:center;align-content:center;color:#0E2A5B;font:800 25px "Bricolage Grotesque",sans-serif;transform:rotate(-9deg);animation:st .45s cubic-bezier(.2,1.6,.4,1)}.stamp svg{width:86px;height:86px}@keyframes st{from{transform:rotate(6deg) scale(.6);opacity:0}}
+.own{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.own span{background:var(--card);border:2px solid var(--okl);color:var(--okt);border-radius:99px;padding:6px 14px}
+.finrow{display:flex;align-items:center;gap:24px}.finrow img{height:170px}
+.trk{position:relative;height:30px}.trk .bar{position:absolute;left:0;right:0;bottom:0}.trk svg{position:absolute;bottom:7px;width:44px;height:24px;margin-left:-40px;transition:left .5s}
+.scene{border-radius:24px;overflow:hidden;border:3px solid var(--ink)}.scene svg{display:block;width:100%;height:auto}.scene .tr{animation:go 2.6s cubic-bezier(.2,.7,.3,1)}@keyframes go{from{transform:translateX(-420px)}}
+.plot{text-align:center;font-size:clamp(22px,3vw,30px);line-height:1.25;font-weight:800;text-wrap:balance}
+.flip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.flip .opt{aspect-ratio:1.5;padding:4px;display:grid;place-items:center;font-size:17px;overflow-wrap:anywhere}.flip svg{height:84px;width:84px;background:#fff;border-radius:10px}.flip .dn{background:var(--tap);color:var(--tapt);font-size:26px}
+.spell{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;min-height:52px}.spell b{width:40px;height:50px;border-bottom:4px solid var(--pop);display:grid;place-items:center;font-size:26px}.spell button{width:50px;min-height:50px;padding:0;font-size:22px}.spell button:disabled{opacity:.25}.sp{display:flex;justify-content:center}.sp svg{width:110px;height:110px;background:#fff;border-radius:18px}
+.who{text-align:center;font-size:26px;background:var(--card);border:3px solid var(--pop);border-radius:20px;padding:20px}
+.wrap{background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:12px 16px;min-height:60px;font-size:18px;line-height:1.5}
+.fb .ghost{background:var(--card)}.fb .btn{position:relative;overflow:hidden}.fb .auto::after{content:"";position:absolute;left:0;bottom:0;height:6px;width:100%;background:currentColor;transform-origin:left;animation:fill var(--d) linear}@keyframes fill{from{transform:scaleX(0)}}
+@media(min-width:1000px) and (min-height:600px){.play{max-width:940px}.q{font-size:32px}.do{font-size:20px}.opt{font-size:24px;min-height:66px}.prof img{height:112px!important;width:106px}.bub{font-size:24px}.teach{grid-template-columns:230px 1fr;padding:30px 36px}.teach svg{width:230px;height:230px}.teach.no{text-align:center}.teach h2{font-size:54px}.teach .en{font-size:28px}.teach .how{font-size:24px}.pics svg{width:150px!important}.fb div{font-size:20px}.fb strong{font-size:23px}.btn{min-height:56px;font-size:21px}.chat p,.read{font-size:21px}.flip .opt{font-size:21px;aspect-ratio:1.9}.typ input{font-size:26px;min-height:62px}.scene{width:74%;margin:auto}.who{font-size:32px}.home .line button{min-height:80px}.home .line b{font-size:22px}.wrap{font-size:21px}}
+@media(max-width:600px){.flip{gap:7px}.flip .opt{aspect-ratio:.95;font-size:15px}.flip svg{width:58px;height:58px}.spell button{width:44px}.sp svg{width:96px;height:96px}.fb .ghost,.fb .btn{flex:1;width:auto!important}}
+@media(max-width:600px){.teach{grid-template-columns:1fr;text-align:center;justify-items:center;padding:16px}.teach svg{width:116px;height:116px}.prof img{height:74px;width:72px}.bub{margin-bottom:14px}.opts.two{grid-template-columns:1fr}.fb{flex-wrap:wrap}.fb .btn{width:100%}.finrow{gap:12px;justify-content:center;max-width:100%}.finrow img{height:140px;max-width:46%;object-fit:contain}.stamp{width:136px;height:136px;flex:none}.play{gap:9px}.fb{min-height:80px;padding:9px 13px;gap:8px}.prof img{height:64px;width:62px}.bub{margin-bottom:10px;padding:6px 14px}.pc{padding:9px;gap:7px}.pc textarea{height:96px}.chips{gap:6px}.chips button{padding:4px 11px}.out{min-height:56px}.tiles{gap:8px}.read{padding:10px 14px;font-size:17px;line-height:1.4}}
+@media(min-width:761px) and (max-height:640px){.prof img{height:70px}.bub{margin-bottom:10px}.fb{min-height:84px}.pics svg{width:120px}}
+.play.done .skip,.play.done #nohear{display:none}
+@media(min-width:1000px) and (min-height:600px){.play{gap:10px}.opts.sm3{grid-template-columns:repeat(3,minmax(0,1fr))}.out{min-height:58px;padding:2px 6px}.tiles{min-height:50px}.fb{min-height:78px}.opt{min-height:58px}.play.done .opts:not(.sm3):not(.two) .opt:disabled:not(.r):not(.show):not(.x){display:none}}
+@media(max-width:600px){.play.done .opt:disabled:not(.r):not(.show):not(.x){display:none}.play.done .do,.play.done .prof{display:none}.play.done .out .opt{min-height:42px;padding:5px 11px}.play.done .tiles{display:none}.wrap{padding:8px 12px;font-size:16px;line-height:1.35}.chips button{font-size:16px}.read{font-size:17px}.play{gap:8px}.chips button{min-height:40px}.typ{gap:6px}.typ input{min-height:48px}.typ .btn{min-height:46px;padding:6px 22px}}
+.flip.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.typ input{width:min(100%,440px)}
+@media(max-width:600px){.fb div{flex:1 0 100%}.flip.n3 .opt{font-size:14px;aspect-ratio:1.25}}
+@media(max-width:600px){.play:has(.wrap) .skip{display:none}}
+/* real lesson: top bar, hearts, finish card, Tabella */
+a.ghost{display:inline-flex;align-items:center;text-decoration:none;color:inherit}.sp1{flex:1}
+.hh{display:flex;gap:2px;color:var(--prog)}.hh svg{width:22px;height:22px}.hh .off{color:var(--line)}
+.line button:disabled{cursor:default;opacity:.72}.line i svg{width:18px;height:18px;background:none;border-radius:0}.dots{display:flex;gap:4px;margin-top:3px;align-items:center;font-size:14px;color:var(--okt)}.dots u{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots u.on{background:var(--okl)}
+.teach .hr{margin-top:10px}
+/* listening box: each sentence shows up when Sara says it */
+.hbx{background:var(--card);border:3px solid var(--pop);border-radius:24px;padding:14px 20px 18px}.hbt{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap}.hbt h2{font-size:clamp(26px,4vw,36px);color:var(--pop)}.hbl p{margin:0;padding:6px 10px;border-radius:12px;font-size:clamp(19px,2.2vw,25px);line-height:1.35;font-weight:700;visibility:hidden}.hbl p.on{visibility:visible}.hbl p.now{background:var(--tint)}.hbb{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}.btn:disabled{opacity:.45;cursor:default}.play.done #bxh{display:none}@media(max-height:700px){.play.done .do{display:none}}
+.me{background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:12px 14px;width:100%;max-width:440px}.me .wh{display:flex;align-items:flex-end;justify-content:center;gap:10px}.me .bo{width:96px;height:200px;display:flex;align-items:flex-end;justify-content:center;overflow:visible}.me .bo img{max-height:200px;max-width:110px}.me .bo .doll{zoom:.78}.me .pr{height:84px}
+.me h1{font-size:25px!important;margin-top:6px}.ids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;border-top:2px solid var(--line);margin-top:8px;padding-top:8px}.ids span{display:block;font-size:14px;color:var(--mut)}.ids b{font-size:16px;font-weight:800;overflow-wrap:anywhere}
+.st1{--s:#0F6E56}.st2{--s:#534AB7}.st3{--s:#14213D}.stamp{color:var(--s,#0F6E56)!important;border-color:var(--s,#0F6E56)!important;font-size:22px!important}
+.fg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 40px;align-items:center;width:100%;max-width:960px;margin:auto}.fg>div{display:flex;flex-direction:column;align-items:center;gap:12px}
+pre{margin:0;background:var(--card);border:2px solid var(--line2);border-radius:18px;padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere;font:600 16px/1.5 Manrope,system-ui,sans-serif}
+dialog{border:3px solid var(--pop);border-radius:22px;background:var(--bg);color:var(--ink);width:min(640px,calc(100vw - 24px));max-height:88vh;padding:16px}dialog::backdrop{background:rgba(10,18,31,.6)}dialog h2{font-size:24px;margin-bottom:8px}dialog table{width:100%;border-collapse:collapse;font-size:17px}dialog td{padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}dialog td:first-child{font-weight:800;color:var(--pop)}
+.voc{background:var(--card);border:2px solid var(--line2);border-radius:18px;padding:12px 16px;font-size:17px}.voc a{color:var(--tap)}
+@media(max-width:760px){.fg{grid-template-columns:minmax(0,1fr);gap:8px}.fg>div{gap:8px}.me{padding:8px 12px}.me .bo{height:150px;width:80px}.me .bo .doll{zoom:.58}.me .bo img{max-height:150px}.me .pr{height:66px}.stamp{width:104px!important;height:104px!important;font-size:17px!important}.stamp svg{width:50px;height:50px}.fin{gap:8px!important}.home{gap:8px}.case{margin-top:18px;padding:7px 12px 9px}.case p{margin:3px 0 5px;font-size:16px}.slots{width:min(100%,290px)}.line{gap:5px}.line button{min-height:54px;padding:3px 10px}.line svg{width:40px;height:40px}.home h1{font-size:25px}.home .it{margin-top:2px;font-size:17px}}
+@media(max-width:420px){.top{gap:7px}.top .ghost{padding:6px 11px;font-size:15px}.top .bc{padding:6px 10px;font-size:15px}.top>b{font-size:16px}.hh svg{width:17px;height:17px}}
+@media(max-width:600px){.top:has(#hh)>b{flex:1;font-size:0}.home .it{margin-bottom:26px}.case{margin-top:0}}
+.home .it{margin-bottom:34px}.case{margin-top:0}.sv #rd{display:none}#rb{--mut:#46566E;--ink:#0E2A5B;--bg:#fff;--line:#7E8792}
 </style>
 </head>
-<body data-made-by="Assunta Scotto" data-created="2026-12-11">
-<div class="flag" aria-hidden="true"><i></i><i></i><i></i></div>
-<header>
-  <div class="wrap">
-    <div class="topbar">
-      <a class="back" href="../../">← Back to Boh</a>
-      <div class="bal" aria-live="polite">Boh Cashi: <b id="bal">0</b> BC</div>
-    </div>
-    <span class="pill">Bonus · Italiano 4H / AP</span>
-    <h1>Viaggiare in Italia</h1>
-    <p>Cortesia, consigli e imprevisti. Explore the word wall and the lessons, then earn up to 50 BC in Pratica.</p>
-    <div class="progress" aria-hidden="true"><span id="bar"></span></div>
-    <div class="ptext" id="ptext">0 / 10 done · 0 BC earned here</div>
-  </div>
-</header>
-<div class="trip" aria-hidden="true"></div>
-
-<nav class="tabs" role="tablist" aria-label="Sections">
-  <button class="tab" role="tab" aria-selected="true" data-p="lessico">1 · Parole (36)</button>
-  <button class="tab" role="tab" aria-selected="false" data-p="registro">2 · Lei o tu</button>
-  <button class="tab" role="tab" aria-selected="false" data-p="condizionale">3 · Condizionale</button>
-  <button class="tab" role="tab" aria-selected="false" data-p="congiuntivo">4 · Congiuntivo</button>
-  <button class="tab" role="tab" aria-selected="false" data-p="pratica">5 · Pratica (50 BC)</button>
-</nav>
-
-<main class="wrap">
-  <section class="panel on" id="lessico" role="tabpanel">
-    <h2>Parete delle parole</h2>
-    <p class="sub">36 words, phrases and expressions for travelling in Italy. Tap a group to filter.</p>
-    <div class="chips" role="group" aria-label="Filter words"><button class="chip" type="button" data-c="all" aria-pressed="true">Tutte</button><button class="chip" type="button" data-c="stazione" aria-pressed="false">In viaggio</button><button class="chip" type="button" data-c="citta" aria-pressed="false">In città</button><button class="chip" type="button" data-c="albergo" aria-pressed="false">In albergo</button><button class="chip" type="button" data-c="tavola" aria-pressed="false">A tavola</button><button class="chip" type="button" data-c="frasi" aria-pressed="false">Frasi utili</button><button class="chip" type="button" data-c="espressioni" aria-pressed="false">Espressioni</button></div>
-    <div class="poster"><div class="poster-in">
-      <div class="wall" id="wall">
-<div class="tile tg" data-cat="stazione"><svg viewBox="0 0 120 120" role="img" aria-label="il binario" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="96" width="100" height="12" rx="3" fill="#9AA3AD" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><rect x="56" y="62" width="8" height="34" fill="#9AA3AD"/><rect x="28" y="16" width="64" height="48" rx="10" fill="#1E88E5" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><text x="60" y="54" font-size="36" font-family="Fredoka, Arial, sans-serif" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text></svg><p class="w">il binario</p><p class="gl">dove parte il treno</p></div>
-<div class="tile tr" data-cat="stazione"><svg viewBox="0 0 120 120" role="img" aria-label="il biglietto" xmlns="http://www.w3.org/2000/svg"><rect x="12" y="34" width="96" height="52" rx="8" fill="#FFC93C" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><line x1="80" y1="38" x2="80" y2="82" stroke="#1D1B33" stroke-width="3" stroke-dasharray="5 5"/><text x="46" y="58" font-size="14" font-family="Fredoka, Arial, sans-serif" font-weight="700" fill="#1D1B33" text-anchor="middle">ROMA</text><text x="46" y="76" font-size="12" font-family="Fredoka, Arial, sans-serif" font-weight="700" fill="#1D1B33" text-anchor="middle">→ NAPOLI</text><circle cx="94" cy="60" r="6" fill="#E63946"/></svg><p class="w">il biglietto</p><p class="gl">lo compri prima di partire</p></div>
-<div class="tile tb" data-cat="stazione"><svg viewBox="0 0 120 120" role="img" aria-label="convalidare" xmlns="http://www.w3.org/2000/svg"><rect x="34" y="30" width="56" height="78" rx="10" fill="#00A651" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><rect x="46" y="48" width="32" height="7" rx="2" fill="#1D1B33"/><rect x="51" y="8" width="22" height="44" rx="3" fill="#FFC93C" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="62" cy="80" r="9" fill="#FFFFFF" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M57 80 l4 4 l7 -8" fill="none" stroke="#00A651" stroke-width="4" stroke-linecap="round"/></svg><p class="w">convalidare</p><p class="gl">timbrare il biglietto</p></div>
-<div class="tile ty" data-cat="stazione"><svg viewBox="0 0 120 120" role="img" aria-label="la biglietteria" xmlns="http://www.w3.org/2000/svg"><path d="M14 40 L60 14 L106 40 Z" fill="#E63946" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><rect x="20" y="40" width="80" height="64" fill="#FFFFFF" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><rect x="32" y="52" width="56" height="30" rx="4" fill="#BFE3FF" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><rect x="30" y="90" width="60" height="8" rx="2" fill="#9AA3AD"/><text x="60" y="36" font-size="11" font-family="Fredoka, Arial, sans-serif" font-weight="700" fill="#FFFFFF" text-anchor="middle">BIGLIETTI</text></svg><p class="w">la biglietteria</p><p class="gl">dove compri i biglietti</p></div>
-<div class="tile to" data-cat="stazione"><svg viewBox="0 0 120 120" role="img" aria-label="la coincidenza" xmlns="http://www.w3.org/2000/svg"><circle cx="30" cy="60" r="10" fill="#1D1B33"/><path d="M30 60 C60 60 64 30 94 30" fill="none" stroke="#00A651" stroke-width="8" stroke-linecap="round"/><path d="M30 60 C60 60 64 90 94 90" fill="none" stroke="#E63946" stroke-width="8" stroke-linecap="round"/><path d="M86 20 L102 30 L86 40 Z" fill="#00A651"/><path d="M86 80 L102 90 L86 100 Z" fill="#E63946"/></svg><p class="w">la coincidenza</p><p class="gl">il treno successivo</p></div>
-<div class="tile tp" data-cat="stazione"><svg viewBox="0 0 120 120" role="img" aria-label="in ritardo" xmlns="http://www.w3.org/2000/svg"><circle cx="54" cy="62" r="40" fill="#FFFFFF" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M54 62 L54 36 M54 62 L72 72" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="54" cy="62" r="4" fill="#1D1B33"/><circle cx="92" cy="28" r="22" fill="#E63946" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><text x="92" y="35" font-size="18" font-family="Fredoka, Arial, sans-serif" font-weight="700" fill="#FFFFFF" text-anchor="middle">+20</text></svg><p class="w">in ritardo</p><p class="gl">arriva più tardi</p></div>
-<div class="tile tg" data-cat="stazione"><svg viewBox="0 0 120 120" role="img" aria-label="lo sciopero" xmlns="http://www.w3.org/2000/svg"><rect x="56" y="62" width="8" height="48" fill="#6B3E26"/><rect x="12" y="20" width="96" height="48" rx="6" fill="#E63946" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><text x="60" y="50" font-size="16" font-family="Fredoka, Arial, sans-serif" font-weight="700" fill="#FFFFFF" text-anchor="middle">SCIOPERO</text></svg><p class="w">lo sciopero</p><p class="gl">i treni non partono</p></div>
-<div class="tile tr" data-cat="stazione"><svg viewBox="0 0 120 120" role="img" aria-label="la valigia" xmlns="http://www.w3.org/2000/svg"><path d="M46 34 V22 H74 V34" fill="none" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><rect x="20" y="34" width="80" height="64" rx="12" fill="#FF8C2A" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><line x1="44" y1="38" x2="44" y2="94" stroke="#1D1B33" stroke-width="3"/><line x1="76" y1="38" x2="76" y2="94" stroke="#1D1B33" stroke-width="3"/><circle cx="34" cy="104" r="6" fill="#1D1B33"/><circle cx="86" cy="104" r="6" fill="#1D1B33"/></svg><p class="w">la valigia</p><p class="gl">ci metti i vestiti</p></div>
-<div class="tile tb" data-cat="stazione"><svg viewBox="0 0 120 120" role="img" aria-label="andata e ritorno" xmlns="http://www.w3.org/2000/svg"><path d="M16 42 H92" stroke="#00A651" stroke-width="10" stroke-linecap="round"/><path d="M84 28 L104 42 L84 56 Z" fill="#00A651"/><path d="M104 80 H28" stroke="#E63946" stroke-width="10" stroke-linecap="round"/><path d="M36 66 L16 80 L36 94 Z" fill="#E63946"/></svg><p class="w">andata e ritorno</p><p class="gl">vai e torni</p></div>
-<div class="tile ty" data-cat="stazione"><svg viewBox="0 0 120 120" role="img" aria-label="il traghetto" xmlns="http://www.w3.org/2000/svg"><path d="M30 48 H74 V66 H30 Z" fill="#FFFFFF" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><rect x="56" y="30" width="12" height="18" fill="#E63946" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M12 66 H108 L96 88 H24 Z" fill="#1E88E5" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 100 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="#1E88E5" stroke-width="5" stroke-linecap="round"/><circle cx="42" cy="57" r="4" fill="#1D1B33"/></svg><p class="w">il traghetto</p><p class="gl">la nave per le isole</p></div>
-<div class="tile to" data-cat="stazione"><svg viewBox="0 0 120 120" role="img" aria-label="la fermata" xmlns="http://www.w3.org/2000/svg"><rect x="56" y="40" width="8" height="70" fill="#9AA3AD"/><rect x="24" y="12" width="72" height="40" rx="8" fill="#FFC93C" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><text x="60" y="40" font-size="20" font-family="Fredoka, Arial, sans-serif" font-weight="700" fill="#1D1B33" text-anchor="middle">BUS</text><rect x="40" y="100" width="40" height="8" rx="3" fill="#1D1B33"/></svg><p class="w">la fermata</p><p class="gl">dove aspetti l’autobus</p></div>
-<div class="tile tp" data-cat="stazione"><svg viewBox="0 0 120 120" role="img" aria-label="la mappa" xmlns="http://www.w3.org/2000/svg"><path d="M12 28 L44 18 L76 28 L108 18 V92 L76 102 L44 92 L12 102 Z" fill="#BFE3FF" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M44 18 V92 M76 28 V102" stroke="#1D1B33" stroke-width="3"/><path d="M22 70 C40 50 60 80 92 46" fill="none" stroke="#00A651" stroke-width="4" stroke-dasharray="6 6"/><path d="M90 20 c-10 0 -16 8 -16 16 c0 12 16 26 16 26 s16 -14 16 -26 c0 -8 -6 -16 -16 -16z" fill="#E63946" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="90" cy="36" r="5" fill="#FFFFFF"/></svg><p class="w">la mappa</p><p class="gl">per non perderti</p></div>
-<div class="tile tg" data-cat="citta"><svg viewBox="0 0 120 120" role="img" aria-label="la ZTL" xmlns="http://www.w3.org/2000/svg"><rect x="56" y="80" width="8" height="32" fill="#9AA3AD"/><circle cx="60" cy="50" r="40" fill="#FFFFFF" stroke="#E63946" stroke-width="12"/><text x="60" y="60" font-size="26" font-family="Fredoka, Arial, sans-serif" font-weight="700" fill="#1D1B33" text-anchor="middle">ZTL</text></svg><p class="w">la ZTL</p><p class="gl">zona a traffico limitato</p></div>
-<div class="tile tr" data-cat="citta"><svg viewBox="0 0 120 120" role="img" aria-label="il centro storico" xmlns="http://www.w3.org/2000/svg"><rect x="44" y="12" width="26" height="92" fill="#FF8C2A" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M50 30 a7 7 0 0 1 14 0 v10 h-14z" fill="#1D1B33"/><rect x="12" y="56" width="34" height="48" fill="#E9B872" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><rect x="70" y="48" width="38" height="56" fill="#E9B872" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M20 104 v-16 a8 8 0 0 1 16 0 v16" fill="#1D1B33"/><path d="M80 104 v-18 a9 9 0 0 1 18 0 v18" fill="#1D1B33"/><path d="M40 12 L57 0 L74 12 Z" fill="#E63946"/></svg><p class="w">il centro storico</p><p class="gl">la parte antica della città</p></div>
-<div class="tile tb" data-cat="citta"><svg viewBox="0 0 120 120" role="img" aria-label="la piazza" xmlns="http://www.w3.org/2000/svg"><path d="M6 104 H114" stroke="#9AA3AD" stroke-width="8" stroke-linecap="round"/><path d="M24 96 h72 l-8 -22 h-56 z" fill="#FFFFFF" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><rect x="54" y="44" width="12" height="30" fill="#FFFFFF" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M60 44 C40 20 30 40 30 68 M60 44 C80 20 90 40 90 68 M60 44 V14" fill="none" stroke="#1E88E5" stroke-width="5" stroke-linecap="round"/></svg><p class="w">la piazza</p><p class="gl">il cuore del paese</p></div>
-<div class="tile ty" data-cat="albergo"><svg viewBox="0 0 120 120" role="img" aria-label="l’albergo" xmlns="http://www.w3.org/2000/svg"><rect x="22" y="20" width="76" height="88" fill="#1E88E5" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><g fill="#FFC93C"><rect x="32" y="32" width="14" height="14"/><rect x="53" y="32" width="14" height="14"/><rect x="74" y="32" width="14" height="14"/><rect x="32" y="56" width="14" height="14"/><rect x="74" y="56" width="14" height="14"/></g><rect x="50" y="80" width="20" height="28" fill="#FFFFFF" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="60" cy="63" r="11" fill="#E63946" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><text x="60" y="69" font-size="15" font-family="Fredoka, Arial, sans-serif" font-weight="700" fill="#FFFFFF" text-anchor="middle">H</text></svg><p class="w">l’albergo</p><p class="gl">l’hotel</p></div>
-<div class="tile to" data-cat="albergo"><svg viewBox="0 0 120 120" role="img" aria-label="la chiave" xmlns="http://www.w3.org/2000/svg"><circle cx="38" cy="56" r="22" fill="#FFC93C" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="38" cy="56" r="8" fill="#FFFFFF" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M60 56 H106 M90 56 V72 M100 56 V68" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M60 56 H106" stroke="#FFC93C" stroke-width="2"/><rect x="66" y="80" width="30" height="22" rx="5" fill="#E63946" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><text x="81" y="96" font-size="13" font-family="Fredoka, Arial, sans-serif" font-weight="700" fill="#FFFFFF" text-anchor="middle">12</text></svg><p class="w">la chiave</p><p class="gl">apre la camera</p></div>
-<div class="tile tp" data-cat="albergo"><svg viewBox="0 0 120 120" role="img" aria-label="la prenotazione" xmlns="http://www.w3.org/2000/svg"><rect x="16" y="22" width="88" height="82" rx="10" fill="#FFFFFF" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M16 32 a10 10 0 0 1 10 -10 h68 a10 10 0 0 1 10 10 v14 h-88z" fill="#E63946" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M38 14 v16 M82 14 v16" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M40 74 l14 14 l28 -30" fill="none" stroke="#00A651" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><p class="w">la prenotazione</p><p class="gl">riservare in anticipo</p></div>
-<div class="tile tg" data-cat="albergo"><svg viewBox="0 0 120 120" role="img" aria-label="la tassa di soggiorno" xmlns="http://www.w3.org/2000/svg"><path d="M42 16 a26 26 0 1 0 26 34 a20 20 0 1 1 -26 -34z" fill="#FFC93C" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="78" cy="78" r="28" fill="#FF8C2A" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><text x="78" y="88" font-size="28" font-family="Fredoka, Arial, sans-serif" font-weight="700" fill="#1D1B33" text-anchor="middle">€</text></svg><p class="w">la tassa di soggiorno</p><p class="gl">si paga a notte</p></div>
-<div class="tile tr" data-cat="albergo"><svg viewBox="0 0 120 120" role="img" aria-label="l’agriturismo" xmlns="http://www.w3.org/2000/svg"><path d="M0 104 Q40 70 80 96 T120 90 V120 H0Z" fill="#00A651"/><rect x="24" y="52" width="50" height="40" fill="#E9B872" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M18 54 L49 28 L80 54 Z" fill="#E63946" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><rect x="42" y="68" width="14" height="24" fill="#6B3E26"/><circle cx="96" cy="50" r="16" fill="#00A651" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><rect x="93" y="64" width="6" height="24" fill="#6B3E26"/><circle cx="96" cy="16" r="9" fill="#FFC93C"/></svg><p class="w">l’agriturismo</p><p class="gl">dormire in campagna</p></div>
-<div class="tile tb" data-cat="tavola"><svg viewBox="0 0 120 120" role="img" aria-label="il coperto" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="72" rx="46" ry="26" fill="#FFFFFF" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="60" cy="68" rx="28" ry="13" fill="#E9B872" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 64 l6 6 M60 62 l6 6 M70 64 l5 5" stroke="#6B3E26" stroke-width="3" stroke-linecap="round"/><path d="M16 20 V44 M10 20 V34 a6 6 0 0 0 12 0 V20 M104 20 c10 8 10 22 0 26 V20" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/></svg><p class="w">il coperto</p><p class="gl">pane e servizio al tavolo</p></div>
-<div class="tile ty" data-cat="tavola"><svg viewBox="0 0 120 120" role="img" aria-label="il conto" xmlns="http://www.w3.org/2000/svg"><path d="M26 10 H94 V108 l-8 -6 l-9 6 l-8 -6 l-9 6 l-8 -6 l-9 6 l-8 -6 l-9 6 Z" fill="#FFFFFF" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M38 30 H82 M38 46 H82 M38 62 H70" stroke="#9AA3AD" stroke-width="5" stroke-linecap="round"/><text x="60" y="92" font-size="20" font-family="Fredoka, Arial, sans-serif" font-weight="700" fill="#E63946" text-anchor="middle">€ 24</text></svg><p class="w">il conto</p><p class="gl">quanto devi pagare</p></div>
-<div class="tile to" data-cat="tavola"><svg viewBox="0 0 120 120" role="img" aria-label="la mancia" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="88" rx="48" ry="14" fill="#FFFFFF" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><g stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="#FFC93C"><ellipse cx="60" cy="78" rx="22" ry="7"/><ellipse cx="60" cy="68" rx="22" ry="7"/><ellipse cx="60" cy="58" rx="22" ry="7"/></g><circle cx="92" cy="32" r="18" fill="#FFC93C" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><text x="92" y="40" font-size="20" font-family="Fredoka, Arial, sans-serif" font-weight="700" fill="#1D1B33" text-anchor="middle">€</text></svg><p class="w">la mancia</p><p class="gl">non è obbligatoria</p></div>
-<div class="tile tp" data-cat="tavola"><svg viewBox="0 0 120 120" role="img" aria-label="il caffè al banco" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="96" width="112" height="12" rx="3" fill="#6B3E26"/><ellipse cx="56" cy="92" rx="34" ry="7" fill="#FFFFFF" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M34 52 H78 V72 a22 18 0 0 1 -44 0 Z" fill="#FFFFFF" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="56" cy="54" rx="20" ry="4" fill="#6B3E26"/><path d="M78 58 a10 10 0 0 1 0 18" fill="none" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 40 c-6 -8 6 -12 0 -22 M64 40 c-6 -8 6 -12 0 -22" fill="none" stroke="#9AA3AD" stroke-width="4" stroke-linecap="round"/></svg><p class="w">il caffè al banco</p><p class="gl">in piedi, al bar</p></div>
-<div class="tile tg" data-cat="frasi"><svg viewBox="0 0 120 120" role="img" aria-label="Mi scusi, dov’è…?" xmlns="http://www.w3.org/2000/svg"><path d="M14 20 H106 V82 H52 L30 104 V82 H14 Z" fill="#1E88E5" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><text x="60" y="70" font-size="50" font-family="Fredoka, Arial, sans-serif" font-weight="700" fill="#FFFFFF" text-anchor="middle">?</text></svg><p class="w">Mi scusi, dov’è…?</p><p class="gl">chiedere la strada (Lei)</p></div>
-<div class="tile tr" data-cat="frasi"><svg viewBox="0 0 120 120" role="img" aria-label="Quanto costa?" xmlns="http://www.w3.org/2000/svg"><path d="M20 50 L56 14 H104 V62 L68 98 Z" fill="#FFC93C" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="88" cy="30" r="7" fill="#FFFFFF" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><text x="62" y="70" font-size="30" font-family="Fredoka, Arial, sans-serif" font-weight="700" fill="#1D1B33" text-anchor="middle">€</text><path d="M95 23 C106 8 116 14 112 24" fill="none" stroke="#1D1B33" stroke-width="3"/></svg><p class="w">Quanto costa?</p><p class="gl">chiedere il prezzo</p></div>
-<div class="tile tb" data-cat="frasi"><svg viewBox="0 0 120 120" role="img" aria-label="Vorrei prenotare…" xmlns="http://www.w3.org/2000/svg"><path d="M30 20 c-10 4 -16 14 -12 28 c8 28 28 48 54 56 c14 4 24 -2 28 -12 l-16 -14 l-14 8 c-12 -6 -22 -16 -28 -28 l8 -14 z" fill="#E63946" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M74 14 a30 30 0 0 1 32 32 M74 28 a16 16 0 0 1 18 18" fill="none" stroke="#00A651" stroke-width="5" stroke-linecap="round"/></svg><p class="w">Vorrei prenotare…</p><p class="gl">una richiesta cortese</p></div>
-<div class="tile ty" data-cat="frasi"><svg viewBox="0 0 120 120" role="img" aria-label="A che ora parte…?" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="22" width="104" height="66" rx="10" fill="#1D1B33"/><text x="60" y="60" font-size="30" font-family="Fredoka, Arial, sans-serif" font-weight="700" fill="#FFC93C" text-anchor="middle">10:45</text><text x="60" y="80" font-size="12" font-family="Fredoka, Arial, sans-serif" font-weight="700" fill="#FFFFFF" text-anchor="middle">BINARIO 4</text><rect x="30" y="88" width="6" height="22" fill="#9AA3AD"/><rect x="84" y="88" width="6" height="22" fill="#9AA3AD"/></svg><p class="w">A che ora parte…?</p><p class="gl">chiedere l’orario</p></div>
-<div class="tile to" data-cat="frasi"><svg viewBox="0 0 120 120" role="img" aria-label="Posso pagare con la carta?" xmlns="http://www.w3.org/2000/svg"><rect x="12" y="28" width="96" height="62" rx="10" fill="#1E88E5" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><rect x="12" y="40" width="96" height="12" fill="#1D1B33"/><rect x="24" y="62" width="20" height="16" rx="3" fill="#FFC93C" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M56 72 H94" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/></svg><p class="w">Posso pagare con la carta?</p><p class="gl">carta o contanti?</p></div>
-<div class="tile tp" data-cat="espressioni"><svg viewBox="0 0 120 120" role="img" aria-label="In bocca al lupo!" xmlns="http://www.w3.org/2000/svg"><path d="M24 22 L42 46 L78 46 L96 22 L96 60 L60 102 L24 60 Z" fill="#9AA3AD" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M42 66 L60 84 L78 66 Z" fill="#FFFFFF"/><circle cx="46" cy="58" r="5" fill="#1D1B33"/><circle cx="74" cy="58" r="5" fill="#1D1B33"/><path d="M54 80 h12 l-6 8 z" fill="#1D1B33"/></svg><p class="w">In bocca al lupo!</p><p class="gl">buona fortuna! Si risponde «Crepi!»</p></div>
-<div class="tile tg" data-cat="espressioni"><svg viewBox="0 0 120 120" role="img" aria-label="fare il ponte" xmlns="http://www.w3.org/2000/svg"><path d="M4 98 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="#1E88E5" stroke-width="5" stroke-linecap="round"/><path d="M8 54 H112" stroke="#1D1B33" stroke-width="8" stroke-linecap="round"/><path d="M18 92 V60 a42 42 0 0 1 84 0 V92" fill="none" stroke="#FF8C2A" stroke-width="10"/><rect x="40" y="12" width="40" height="30" rx="5" fill="#FFFFFF" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M40 20 h40" stroke="#E63946" stroke-width="8"/></svg><p class="w">fare il ponte</p><p class="gl">giorno libero tra festa e weekend</p></div>
-<div class="tile tr" data-cat="espressioni"><svg viewBox="0 0 120 120" role="img" aria-label="essere al verde" xmlns="http://www.w3.org/2000/svg"><path d="M14 40 H96 a10 10 0 0 1 10 10 V96 a10 10 0 0 1 -10 10 H24 a10 10 0 0 1 -10 -10 Z" fill="#00A651" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M14 40 L80 18 L86 40" fill="#00A651" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><rect x="74" y="58" width="32" height="24" rx="6" fill="#FFFFFF" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><text x="56" y="84" font-size="22" font-family="Fredoka, Arial, sans-serif" font-weight="700" fill="#FFFFFF" text-anchor="middle">0 €</text></svg><p class="w">essere al verde</p><p class="gl">non avere più soldi</p></div>
-<div class="tile tb" data-cat="espressioni"><svg viewBox="0 0 120 120" role="img" aria-label="prendere il treno al volo" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="40" width="88" height="46" rx="14" fill="#E63946" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><rect x="34" y="50" width="20" height="14" rx="3" fill="#BFE3FF"/><rect x="62" y="50" width="20" height="14" rx="3" fill="#BFE3FF"/><path d="M4 50 H14 M0 64 H14 M6 78 H14" stroke="#1D1B33" stroke-width="4" stroke-linecap="round"/><circle cx="40" cy="92" r="7" fill="#1D1B33"/><circle cx="88" cy="92" r="7" fill="#1D1B33"/><path d="M8 104 H116" stroke="#9AA3AD" stroke-width="5"/></svg><p class="w">prendere il treno al volo</p><p class="gl">all’ultimo secondo</p></div>
-<div class="tile ty" data-cat="espressioni"><svg viewBox="0 0 120 120" role="img" aria-label="andare a gonfie vele" xmlns="http://www.w3.org/2000/svg"><path d="M58 12 V84" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M58 14 C92 26 100 56 92 78 H58 Z" fill="#FFFFFF" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M56 24 C34 40 30 62 36 78 H56 Z" fill="#E63946" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M18 86 H100 L90 100 H30 Z" fill="#FF8C2A" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M4 108 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="#1E88E5" stroke-width="5" stroke-linecap="round"/></svg><p class="w">andare a gonfie vele</p><p class="gl">va tutto benissimo</p></div>
-<div class="tile to" data-cat="espressioni"><svg viewBox="0 0 120 120" role="img" aria-label="Tutte le strade portano a Roma" xmlns="http://www.w3.org/2000/svg"><rect x="56" y="18" width="8" height="94" fill="#6B3E26"/><path d="M60 22 H100 L110 32 L100 42 H60 Z" fill="#00A651" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M60 48 H20 L10 58 L20 68 H60 Z" fill="#E63946" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M60 74 H96 L106 84 L96 94 H60 Z" fill="#1E88E5" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><text x="84" y="37" font-size="12" font-family="Fredoka, Arial, sans-serif" font-weight="700" fill="#FFFFFF" text-anchor="middle">ROMA</text><text x="36" y="63" font-size="12" font-family="Fredoka, Arial, sans-serif" font-weight="700" fill="#FFFFFF" text-anchor="middle">ROMA</text><text x="82" y="89" font-size="12" font-family="Fredoka, Arial, sans-serif" font-weight="700" fill="#FFFFFF" text-anchor="middle">ROMA</text></svg><p class="w">Tutte le strade portano a Roma</p><p class="gl">ci sono tanti modi</p></div>
-<div class="tile tp" data-cat="espressioni"><svg viewBox="0 0 120 120" role="img" aria-label="Chi va piano va sano e va lontano" xmlns="http://www.w3.org/2000/svg"><path d="M6 100 H114" stroke="#9AA3AD" stroke-width="6" stroke-linecap="round"/><path d="M14 96 H92 c10 0 14 -6 14 -14 V70 c0 -6 -8 -8 -10 -2 l-2 6 H20 Z" fill="#00A651" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="54" cy="58" r="30" fill="#FF8C2A" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M54 58 m0 -6 a6 6 0 1 1 -6 6 a12 12 0 1 1 12 12 a18 18 0 1 1 -18 -18" fill="none" stroke="#1D1B33" stroke-width="3"/><path d="M98 66 L94 46 M104 66 L106 46" stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg><p class="w">Chi va piano va sano e va lontano</p><p class="gl">con calma si arriva</p></div>
-      </div>
-    </div></div>
-  </section>
-
-  <section class="panel" id="registro" role="tabpanel">
-    <h2>Lei o tu?</h2>
-    <p class="sub">Pick one register and keep it for the whole conversation.</p>
-    <div class="grid">
-      <div class="card"><h3>Lei (formale)</h3><p>Hotel, biglietteria, ristorante, adulti che non conosci.</p><p class="ex">Scusi, mi saprebbe dire dov’è il binario 4?</p></div>
-      <div class="card"><h3>tu (informale)</h3><p>Coetanei, amici, famiglia, ostello.</p><p class="ex">Scusa, sai dov’è il binario 4?</p></div>
-    </div>
-    <p class="tip">Everything changes together: Scusi · Lei · Le · Suo  /  Scusa · tu · ti · tuo</p>
-  </section>
-
-  <section class="panel" id="condizionale" role="tabpanel">
-    <h2>Il condizionale di cortesia</h2>
-    <p class="sub">Ask, don’t order.</p>
-    <table>
-      <tr><th>Formula</th><th>Esempio</th></tr>
-      <tr><td>Vorrei + nome / infinito</td><td>Vorrei un biglietto di andata e ritorno per Bologna.</td></tr>
-      <tr><td>(Mi) potrebbe + infinito</td><td>Mi potrebbe cambiare la camera, per favore?</td></tr>
-      <tr><td>Le dispiacerebbe + infinito</td><td>Le dispiacerebbe chiudere il finestrino?</td></tr>
-      <tr><td>Sarebbe possibile + infinito</td><td>Sarebbe possibile fare il check-in prima?</td></tr>
-      <tr><td>Avrebbe…?</td><td>Avrebbe una camera con vista sul mare?</td></tr>
-    </table>
-  </section>
-
-  <section class="panel" id="congiuntivo" role="tabpanel">
-    <h2>Il congiuntivo per consigliare</h2>
-    <p class="sub">Three patterns. The third one is the trap.</p>
-    <div class="grid">
-      <div class="card"><h3>Soggetto preciso → che + congiuntivo</h3><p>È meglio che tu prenda il regionale delle 8.</p><p class="ex">Conviene che prenotiate in anticipo.</p></div>
-      <div class="card"><h3>consigliare di + infinito</h3><p>Ti consiglio di visitare Matera fuori stagione.</p><p class="ex">Le consiglio di arrivare presto.</p></div>
-      <div class="card"><h3>Nessun soggetto → infinito</h3><p>È meglio prenotare.</p><p class="ex">Bisogna convalidare il biglietto.</p></div>
-    </div>
-    <p class="tip">“È meglio che prenoti” works for io, tu, lui and lei. If it isn’t clear, add the subject.</p>
-  </section>
-
-  <section class="panel" id="pratica" role="tabpanel">
-    <h2>Pratica</h2>
-    <p class="sub">First try: 5 BC. Right after a hint: 2 BC. Each question pays once.</p>
-    <div id="qs"></div>
-  </section>
-</main>
-
-<div class="trip bottom" aria-hidden="true"></div>
-<footer>
-  Boh. Italiano Seniors · Bonus “Viaggiare in Italia” · Created by Assunta Scotto, 2026
-  <span class="stamp">Boh. Created by Assunta Scotto, 2026.</span>
-</footer>
-<div class="toast" id="toast" role="status"></div>
-
+<body data-made-by="Assunta Scotto" data-created="2026-12-11" data-updated="2026-12-17">
+<div id="app"></div>
+<span class="hid">Boh. Created by Assunta Scotto, 2026.</span>
+<dialog id="tab" aria-label="La Tabella"></dialog>
+<script src="../../assets/recorder.js"></script>
+<script src="../../assets/bohdrill.js?v=202612151030"></script>
 <script>
-/* Boh. Created by Assunta Scotto, 2026. Bonus: Viaggiare in Italia.
-   Boh Cashi rules (Italiano 4): add to localStorage "boh_bc_inbox_4" (old + n);
-   balance shown = bohItaliano4_v2.cashi + inbox; this page NEVER writes bohItaliano4_v2.
-   Paid items are remembered in "boh_bonus_viaggiare_4" so each pays once. */
-(function () {
-  var INBOX = 'boh_bc_inbox_4', SAVE = 'bohItaliano4_v2', PAID = 'boh_bonus_viaggiare_4';
-  var FIRST = 5, AFTER_HINT = 2;
-
-  var QS = [
-    { id: 'c1', p: 'Alla biglietteria. Qual è la richiesta più cortese?',
-      o: ['Voglio un biglietto per Bologna.', 'Vorrei un biglietto per Bologna.', 'Dammi un biglietto per Bologna.'], a: 1,
-      h: 'Look for the conditional of volere.', e: '“Vorrei” è il condizionale di cortesia.' },
-    { id: 'c2', p: 'Alla reception (Lei): vuoi un’altra camera.',
-      o: ['Mi potresti cambiare la camera?', 'Cambiami la camera.', 'Mi potrebbe cambiare la camera?'], a: 2,
-      h: 'You need the conditional AND the Lei form.', e: '“Potrebbe” = condizionale + Lei.' },
-    { id: 'c3', p: 'Chiedi se c’è un treno più tardi, con cortesia.',
-      o: ['Ci sarebbe un treno più tardi?', 'C’è stato un treno più tardi?', 'Ci sarà un treno più tardi!'], a: 0,
-      h: 'Conditional of essere: sar-…', e: '“Ci sarebbe…?” ammorbidisce la domanda.' },
-    { id: 'c4', p: 'Le dispiacerebbe ___ il finestrino?',
-      o: ['che chiude', 'chiudere', 'chiuda'], a: 1,
-      h: 'After “Le dispiacerebbe” the verb stays in the infinitive.', e: 'Le dispiacerebbe + infinito.' },
-    { id: 'c5', p: 'Quale frase mescola Lei e tu? (errore di registro)',
-      o: ['Scusi, mi saprebbe dire dov’è il binario 4?', 'Scusa, sai dov’è il binario 4?', 'Scusi, sai dov’è il binario 4?'], a: 2,
-      h: '“Scusi” is Lei. Does the verb match?', e: '“Scusi” (Lei) + “sai” (tu) = registri mescolati.' },
-    { id: 'g1', p: 'È meglio che voi ___ il biglietto.',
-      o: ['convalidate', 'convalidiate', 'convalidare'], a: 1,
-      h: 'Specific subject (voi) → che + congiuntivo.', e: 'voi → convalidiate.' },
-    { id: 'g2', p: 'Conviene che tu ___ in stazione presto.',
-      o: ['arrivare', 'arriva', 'arrivi'], a: 2,
-      h: 'Congiuntivo presente of an -are verb, tu form.', e: 'che tu arrivi.' },
-    { id: 'g3', p: 'Bisogna che Lei ___ attenzione alla ZTL.',
-      o: ['faccia', 'fa', 'fare'], a: 0,
-      h: 'Fare is irregular in the congiuntivo: facci-…', e: 'che Lei faccia.' },
-    { id: 'g4', p: 'Ti consiglio di ___ l’alta stagione.',
-      o: ['che eviti', 'eviti', 'evitare'], a: 2,
-      h: 'Look at the word right before the blank: “di”.', e: 'consigliare di + infinito: la trappola!' },
-    { id: 'g5', p: 'È importante che loro ___ dello sciopero.',
-      o: ['sappiano', 'sanno', 'sapere'], a: 0,
-      h: 'Sapere is irregular in the congiuntivo: sapp-…', e: 'che loro sappiano.' }
-  ];
-
-  function getJSON(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
-  function getInt(k) { try { return parseInt(localStorage.getItem(k) || '0', 10) || 0; } catch (e) { return 0; } }
-  function balance() { var s = getJSON(SAVE, {}) || {}; return (parseInt(s.cashi, 10) || 0) + getInt(INBOX); }
-  function pay(n) {
-    try { localStorage.setItem(INBOX, String(getInt(INBOX) + n)); return true; } catch (e) { return false; }
-  }
-  var paid = getJSON(PAID, {}) || {};
-  function savePaid() { try { localStorage.setItem(PAID, JSON.stringify(paid)); } catch (e) {} }
-
-  var $ = function (id) { return document.getElementById(id); };
-  function toast(t) { var el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(function () { el.classList.remove('show'); }, 1800); }
-
-  function refresh() {
-    $('bal').textContent = balance();
-    var done = 0, earned = 0;
-    QS.forEach(function (q) { if (paid[q.id]) { done++; earned += paid[q.id].bc; } });
-    $('bar').style.width = (done / QS.length * 100) + '%';
-    $('ptext').textContent = done + ' / ' + QS.length + ' done · ' + earned + ' BC earned here';
-  }
-
-  function render() {
-    var box = $('qs');
-    QS.forEach(function (q, i) {
-      var tries = 0;
-      var card = document.createElement('div'); card.className = 'q';
-      var head = document.createElement('div'); head.className = 'qhead';
-      var num = document.createElement('span'); num.className = 'qnum'; num.textContent = (i + 1);
-      var rw = document.createElement('span'); rw.className = 'reward';
-      head.appendChild(num); head.appendChild(rw);
-      var pr = document.createElement('div'); pr.className = 'prompt'; pr.textContent = q.p;
-      var opts = document.createElement('div'); opts.className = 'opts';
-      var fb = document.createElement('div'); fb.className = 'fb'; fb.setAttribute('aria-live', 'polite');
-      var btns = q.o.map(function (txt, j) {
-        var b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.textContent = txt;
-        b.addEventListener('click', function () { choose(j, b); });
-        opts.appendChild(b); return b;
-      });
-      function lock() { btns.forEach(function (b) { b.disabled = true; }); }
-      function showDone() {
-        card.classList.add('done'); lock(); btns[q.a].classList.add('right');
-        rw.textContent = '✓ ' + paid[q.id].bc + ' BC paid';
-        fb.className = 'fb ok'; fb.textContent = q.e;
-      }
-      function choose(j, b) {
-        if (paid[q.id]) return;
-        if (j === q.a) {
-          var bc = tries === 0 ? FIRST : AFTER_HINT;
-          if (!pay(bc)) { fb.className = 'fb no'; fb.textContent = 'Could not save Boh Cashi on this device.'; return; }
-          paid[q.id] = { bc: bc, at: Date.now() }; savePaid();
-          showDone(); refresh(); toast('Bravo/a! +' + bc + ' BC');
-        } else {
-          tries++; b.classList.add('wrong'); b.disabled = true;
-          fb.className = 'fb no'; fb.textContent = 'Hint: ' + q.h;
-          rw.textContent = 'Now worth ' + AFTER_HINT + ' BC';
-        }
-      }
-      card.appendChild(head); card.appendChild(pr); card.appendChild(opts); card.appendChild(fb);
-      box.appendChild(card);
-      if (paid[q.id]) showDone(); else rw.textContent = 'Worth ' + FIRST + ' BC';
-    });
-  }
-
-  var chipsEl = Array.prototype.slice.call(document.querySelectorAll('.chip'));
-  chipsEl.forEach(function (c) {
-    c.addEventListener('click', function () {
-      chipsEl.forEach(function (x) { x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
-      document.querySelectorAll('#wall .tile').forEach(function (t) {
-        t.hidden = !(c.dataset.c === 'all' || t.dataset.cat === c.dataset.c);
-      });
-    });
-  });
-
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
-  tabs.forEach(function (t) {
-    t.addEventListener('click', function () {
-      tabs.forEach(function (x) { x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
-      document.querySelectorAll('.panel').forEach(function (p) { p.classList.toggle('on', p.id === t.dataset.p); });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  });
-
-  render(); refresh();
-  window.addEventListener('storage', refresh);
-})();
+/* Boh. Created by Assunta Scotto, 2026. Italiano 4 · Viaggiare in Italia v3 (December 16, 2026). (c) 2026 Assunta Scotto. All rights reserved.
+   Ungraded side lesson: one trip to Napoli in 5 stops. Light learning: vorrei, potrebbe, e meglio che tu prenda are ready-made phrases, no grammar terms.
+   Saves: boh_viaggiare4_v2 (this page). Boh Cashi go to boh_bc_inbox_4; italiano4/index.html adds them the next time it opens. This page NEVER writes bohItaliano4_v2.
+   boh_bonus_viaggiare_4 (the old word-wall page) is left as it is, so BC earned there is kept.
+   Pay: each card pays once, ever (2 BC, 4 for harder ones). First finish of a stop 25 BC; a replay pays 5 BC only when it beats the best. Optional extra card 10. Postcard 10. Recording 10. 0 BC is never shown.
+   Hearts: 3. Two misses in a row, or 0 hearts = Win Ladder (2 easy cards), then 2 hearts back. Missed cards come back until right (2 times at most). Easy wins pay 2 BC in one ladder per stop.
+   Audio: Sara only, from assets/audio/manifest.json. A word with no clip has no Hear button; add the clip and its key to the manifest and the button appears by itself.
+   Listening boxes (BOX, December 17, 2026): one recording per box; at[] = the second each sentence starts. Next opens when she finishes, or with No sound? Read it.
+   Teacher preview: ?prof=1 opens every stop, saves nothing and pays nothing. Check code: BohDrill.code, the same one drills/check/ reads. */
+{
+const ART={"biglietto": "<svg viewBox=\"0 0 120 120\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"12\" y=\"34\" width=\"96\" height=\"52\" rx=\"8\" fill=\"#FFC93C\" stroke=\"#1D1B33\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"80\" y1=\"38\" x2=\"80\" y2=\"82\" stroke=\"#1D1B33\" stroke-width=\"3\" stroke-dasharray=\"5 5\"/><text x=\"46\" y=\"58\" font-size=\"14\" font-family=\"Fredoka, Arial, sans-serif\" font-weight=\"700\" fill=\"#1D1B33\" text-anchor=\"middle\">ROMA</text><text x=\"46\" y=\"76\" font-size=\"12\" font-family=\"Fredoka, Arial, sans-serif\" font-weight=\"700\" fill=\"#1D1B33\" text-anchor=\"middle\">→ NAPOLI</text><circle cx=\"94\" cy=\"60\" r=\"6\" fill=\"#E63946\"/></svg>", "convalidare": "<svg viewBox=\"0 0 120 120\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"34\" y=\"30\" width=\"56\" height=\"78\" rx=\"10\" fill=\"#00A651\" stroke=\"#1D1B33\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"46\" y=\"48\" width=\"32\" height=\"7\" rx=\"2\" fill=\"#1D1B33\"/><rect x=\"51\" y=\"8\" width=\"22\" height=\"44\" rx=\"3\" fill=\"#FFC93C\" stroke=\"#1D1B33\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"62\" cy=\"80\" r=\"9\" fill=\"#FFFFFF\" stroke=\"#1D1B33\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M57 80 l4 4 l7 -8\" fill=\"none\" stroke=\"#00A651\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg>", "ritardo": "<svg viewBox=\"0 0 120 120\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"54\" cy=\"62\" r=\"40\" fill=\"#FFFFFF\" stroke=\"#1D1B33\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M54 62 L54 36 M54 62 L72 72\" stroke=\"#1D1B33\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"54\" cy=\"62\" r=\"4\" fill=\"#1D1B33\"/><circle cx=\"92\" cy=\"28\" r=\"22\" fill=\"#E63946\" stroke=\"#1D1B33\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"92\" y=\"35\" font-size=\"18\" font-family=\"Fredoka, Arial, sans-serif\" font-weight=\"700\" fill=\"#FFFFFF\" text-anchor=\"middle\">+20</text></svg>", "valigia": "<svg viewBox=\"0 0 120 120\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M46 34 V22 H74 V34\" fill=\"none\" stroke=\"#1D1B33\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"20\" y=\"34\" width=\"80\" height=\"64\" rx=\"12\" fill=\"#FF8C2A\" stroke=\"#1D1B33\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"44\" y1=\"38\" x2=\"44\" y2=\"94\" stroke=\"#1D1B33\" stroke-width=\"3\"/><line x1=\"76\" y1=\"38\" x2=\"76\" y2=\"94\" stroke=\"#1D1B33\" stroke-width=\"3\"/><circle cx=\"34\" cy=\"104\" r=\"6\" fill=\"#1D1B33\"/><circle cx=\"86\" cy=\"104\" r=\"6\" fill=\"#1D1B33\"/></svg>", "andata": "<svg viewBox=\"0 0 120 120\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M16 42 H92\" stroke=\"#00A651\" stroke-width=\"10\" stroke-linecap=\"round\"/><path d=\"M84 28 L104 42 L84 56 Z\" fill=\"#00A651\"/><path d=\"M104 80 H28\" stroke=\"#E63946\" stroke-width=\"10\" stroke-linecap=\"round\"/><path d=\"M36 66 L16 80 L36 94 Z\" fill=\"#E63946\"/></svg>", "mappa": "<svg viewBox=\"0 0 120 120\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 28 L44 18 L76 28 L108 18 V92 L76 102 L44 92 L12 102 Z\" fill=\"#BFE3FF\" stroke=\"#1D1B33\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M44 18 V92 M76 28 V102\" stroke=\"#1D1B33\" stroke-width=\"3\"/><path d=\"M22 70 C40 50 60 80 92 46\" fill=\"none\" stroke=\"#00A651\" stroke-width=\"4\" stroke-dasharray=\"6 6\"/><path d=\"M90 20 c-10 0 -16 8 -16 16 c0 12 16 26 16 26 s16 -14 16 -26 c0 -8 -6 -16 -16 -16z\" fill=\"#E63946\" stroke=\"#1D1B33\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"90\" cy=\"36\" r=\"5\" fill=\"#FFFFFF\"/></svg>", "chiave": "<svg viewBox=\"0 0 120 120\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"38\" cy=\"56\" r=\"22\" fill=\"#FFC93C\" stroke=\"#1D1B33\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"38\" cy=\"56\" r=\"8\" fill=\"#FFFFFF\" stroke=\"#1D1B33\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M60 56 H106 M90 56 V72 M100 56 V68\" stroke=\"#1D1B33\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M60 56 H106\" stroke=\"#FFC93C\" stroke-width=\"2\"/><rect x=\"66\" y=\"80\" width=\"30\" height=\"22\" rx=\"5\" fill=\"#E63946\" stroke=\"#1D1B33\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"81\" y=\"96\" font-size=\"13\" font-family=\"Fredoka, Arial, sans-serif\" font-weight=\"700\" fill=\"#FFFFFF\" text-anchor=\"middle\">12</text></svg>", "prenotazione": "<svg viewBox=\"0 0 120 120\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"16\" y=\"22\" width=\"88\" height=\"82\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#1D1B33\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16 32 a10 10 0 0 1 10 -10 h68 a10 10 0 0 1 10 10 v14 h-88z\" fill=\"#E63946\" stroke=\"#1D1B33\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M38 14 v16 M82 14 v16\" stroke=\"#1D1B33\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M40 74 l14 14 l28 -30\" fill=\"none\" stroke=\"#00A651\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"},AS='../../assets/',PROF=new Proxy({},{get:(_,n)=>AS+'guide/bust/'+String(n)+'.webp'});
+let CL={'in ritardo':'c_b162683d73.mp3','la prenotazione':'c_36570c7d8c.mp3','vorrei':'c_2f8e7ef27a.mp3','vorrei un biglietto per firenze andata e ritorno per domani mattina':'c_70978e65eb.mp3','il traghetto per la sicilia è partito in ritardo':'c_37f491e637.mp3'};
+try{fetch(AS+'audio/manifest.json?v=202612161300').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.clips)CL={...CL,...j.clips}}).catch(()=>{})}catch(e){}
+const K='stroke="#1D1B33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
+const car=(x,y,c)=>`<g transform="translate(${x} ${y})"><path d="M2 4h30q14 0 16 18H2z" fill="${c}" ${K}/><path d="M9 10h8v6H9zM23 10h8v6h-8z" fill="#BFE3FF"/><circle cx="12" cy="25" r="4" fill="#1D1B33"/><circle cx="37" cy="25" r="4" fill="#1D1B33"/></g>`;
+const pic_=x=>`<svg viewBox="0 0 120 120" aria-hidden="true">${x}</svg>`;
+ART.binario=pic_(`<path d="M18 94h84M28 72h64M36 52h48M43 35h34" ${K} stroke="#9A5B22" style="stroke:#9A5B22;stroke-width:8"/><path d="M50 18L26 108M70 18l24 90" fill="none" ${K} style="stroke-width:7"/>`);
+ART.coincidenza=pic_(car(8,14,'#E63946')+`<path d="M62 46c22 4 24 12 12 24m0 0l1-13m-1 13l13-4" fill="none" ${K} style="stroke:#1E88E5;stroke-width:6"/>`+car(62,76,'#00A651'));
+ART.sciopero=pic_(`<g transform="translate(12 28) scale(1.95)">${car(0,0,'#9AA3AD')}</g>`+`<path d="M22 18l76 84M98 18l-76 84" ${K} style="stroke:#E63946;stroke-width:9"/>`);
+const TR=`<svg viewBox="0 0 54 30" aria-hidden="true">${car(1,0,'#E63946')}</svg>`;
+const sky=['#FFE3A8','#BFE3FF','#2B3A77','#FFC1A1','#BFE3FF'];
+const scene=i=>`<div class="scene" aria-hidden="true"><svg viewBox="0 0 640 230"><path d="M0 0h640v230H0z" fill="${sky[i]}"/><circle cx="540" cy="50" r="26" fill="${i===2?'#FFF6DB':'#FFC93C'}"/><path d="M150 150l90-84q14 12 34 0l100 84z" fill="${i===2?'#48559A':'#7C8FC9'}"/><path d="M0 146h640v60H0z" fill="${i===2?'#1D5C9E':'#1E88E5'}"/><path d="M0 168q160-26 320 0t320 0v62H0z" fill="${i===2?'#2F6B3F':'#4CAF50'}"/><path d="M0 206h640" stroke="#1D1B33" stroke-width="5"/><path d="M0 214h640" stroke="#9A5B22" stroke-width="9" stroke-dasharray="10 14"/>
+<g class="${i===3||i===2?'':'tr'}">${i===2?`<path d="M330 196V70h150v126z" fill="#E8743B" ${K}/><path d="M318 70h174l-18-22H336z" fill="#A83A1E" ${K}/><path d="M388 196v-34h34v34z" fill="#5B2A16" ${K}/><path d="M352 88h22v22h-22zM394 88h22v22h-22zM436 88h22v22h-22zM352 126h22v22h-22zM436 126h22v22h-22z" fill="#FFC93C" ${K}/>`:[0,1,2].map(n=>`<g transform="translate(${170+n*96} 156) scale(1.75)">${car(0,0,i===3?'#9AA3AD':'#E63946')}</g>`).join('')}</g><g transform="translate(28 64) scale(.95)"><rect width="104" height="104" rx="16" fill="#fff" ${K}/><svg x="8" y="8" width="88" height="88" viewBox="0 0 120 120">${ART[S[i].art].replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></g></svg></div>`;
+const W={ // key:[Italian, English, memory trick]
+valigia:['la valigia','the suitcase','<b>V</b>aligia goes on <b>V</b>acation.'],
+biglietto:['il biglietto','the ticket','<b>Bi</b>glietto, like a <b>bi</b>ll: you pay for it.'],
+binario:['il binario','the train track','<b>Bi</b> means two, like a <b>bi</b>cycle. A track has two rails.'],
+ritardo:['in ritardo','late','Late to class? You get a <b>tardy</b> slip. Same idea: <b>ritardo</b>.'],
+andata:['andata e ritorno','round trip','<b>Ritorno</b> = return. <b>Andata</b> comes from andare, to go.'],
+convalidare:['convalidare','to validate (stamp) your ticket','Look inside: con<b>valid</b>are. You make the ticket <b>valid</b>.'],
+coincidenza:['la coincidenza','the train connection','What a <b>coincidence</b>! One train arrives, the next one leaves.'],
+prenotazione:['la prenotazione','the reservation','<b>Pre</b> = before. <b>Not</b> = note. They note your name before you come.'],
+chiave:['la chiave','the key','Both start with a <b>K</b> sound: key, <b>KYAH</b>-veh.'],
+sciopero:['lo sciopero','the strike','Say <b>SHOH</b>-peh-roh. Workers don’t <b>show</b> up.']};
+const L=k=>({t:'learn',k}),P=(k,...o)=>({t:'pic',k,o}),M=(q,o,tip,x={})=>({t:'mc',q,o,tip,...x}),T=(h,en,how)=>({t:'idea',h,en,how}),B=(q,a,tip,x={})=>({t:'build',q,a,tip,hard:1,...x}),Y=(q,a,tip,x={})=>({t:'type',q,a,tip,hard:1,...x}),H=(s,q,o,tip)=>({t:'mc',sara:s,q,o,tip,hard:1}),MT=(...k)=>({t:'match',k});
+const ST=(p,i)=>({t:'story',p,i}),FL=(...k)=>({t:'flip',k,hard:1}),SP=(k)=>({t:'spell',k,hard:1});
+const BOX={"sciopero": {"h": "Lo sciopero", "f": "c_b0738c6e11.mp3", "at": [0, 3.05, 7.02, 10.07], "l": ["In Italia ci sono spesso scioperi.", "I lavoratori si fermano per qualche ora o per un giorno.", "Spesso vogliono un contratto migliore.", "Ma alcuni treni partono lo stesso, la mattina e la sera."], "g": "si fermano = they stop · un contratto = a contract · lo stesso = anyway"}, "convalidare": {"h": "Convalidare", "f": "c_7cfebaa818.mp3", "at": [0, 3.59, 7.49, 10.05], "l": ["Hai un biglietto di carta per un treno regionale?", "Convalida il biglietto in stazione, prima di partire.", "Hai un biglietto digitale?", "È già a posto."], "g": "di carta = paper · prima di = before · a posto = all set"}};
+const HR=k=>({t:'hear',k});
+const TARDY='Like a <b>tardy</b> slip: <b>ritardo</b> means late.';
+const S=[
+{n:'Si parte!',e:'Pack 4 easy words',can:'I can name what I need for a train trip.',art:'valigia',w:['valigia','biglietto','binario','ritardo'],c:[
+ST('You’re going to Napoli today. Pack fast!'),
+L('valigia'),P('valigia','biglietto','chiave'),L('biglietto'),
+M('You need this to get on the train.',['il biglietto','la valigia'],'<b>Bi</b>glietto, like a <b>bi</b>ll: you pay for it.',{alt:{q:'You buy this before you travel.'}}),
+L('binario'),P('binario','valigia','biglietto'),
+L('ritardo'),H('in ritardo','What did you hear?',['late','the ticket','the track'],TARDY),
+FL('valigia','biglietto','binario','ritardo'),
+M('Real Italian word, or fake?',['Fake!','Real!'],'It’s made up. The real word is <b>il biglietto</b>.',{big:'la ticketta',brk:1,alt:{o:['Real!','Fake!'],big:'il trenino',tip:'Real! <b>Il treno</b> is a train. <b>Il trenino</b> is a little one.'}}),
+{...SP('valigia'),alt:{k:'binario'}},
+Y('Il treno parte dal b______ 4.','binario','<b>Bi</b> means two: two rails.',{d:'The train leaves from track 4. Type one word.',alt:{q:'La v______ è pronta.',a:'valigia',tip:'<b>V</b>aligia goes on <b>V</b>acation.',d:'The suitcase is ready. Type one word.'}})]},
+{n:'Alla stazione',e:'Buy a ticket, politely',can:'I can buy a ticket in a polite way.',art:'biglietto',w:['andata','convalidare','coincidenza'],c:[
+ST('You’re at the ticket window. Be nice, or wait in line again!'),
+L('andata'),M('You go to Napoli AND you come back.',['andata e ritorno','in ritardo'],'<b>Ritorno</b> = return.',{alt:{q:'You leave on Friday. You come back on Sunday.'}}),
+T('Vorrei…','I would like…','The kind way to ask.<br><b>Vorrei</b> un biglietto. = I’d like a ticket.'),
+M('Which one sounds kind?',['Vorrei un biglietto.','Voglio un biglietto.'],'<b>Vorrei</b> is the kind one.'),
+H('vorrei un biglietto per firenze andata e ritorno per domani mattina','Where is this person going?',['Firenze','Roma','Napoli'],'You heard: Vorrei un biglietto per <b>Firenze</b>, andata e ritorno, per domani mattina.'),
+B('I would like a ticket for Napoli.','Vorrei un biglietto per Napoli','Start with the kind word: <b>Vorrei</b>.',{alts:['Per Napoli vorrei un biglietto'],alt:{q:'I would like a ticket for tomorrow.',a:'Vorrei un biglietto per domani',alts:['Per domani vorrei un biglietto'],g:'domani = tomorrow'}}),
+L('convalidare'),HR('convalidare'),M('Which ticket do you stamp?',['The paper one','The one on your phone','Both of them'],'You heard: un biglietto <b>di carta</b>. A digital ticket is already all set.',{bx:'convalidare',hint:'Listen again. Which ticket is already <b>a posto</b>?',alt:{q:'Where do you stamp a paper ticket?',o:['At the station, before you leave','On the train','At the hotel'],tip:'You heard: <b>in stazione, prima di partire</b>.',hint:'Listen again for the place.'}}),M('You have a paper ticket for a regional train. What do you do before you get on?',['convalidare','dormire','mangiare'],'Con<b>valid</b>are: make it <b>valid</b>.'),
+L('coincidenza'),P('coincidenza','binario','valigia'),
+T('Mi potrebbe…?','Could you…?','For adults you don’t know.<br><b>Mi potrebbe</b> aiutare? = Could you help me?'),
+{t:'talk',hard:1,alt:{s:[['Buongiorno! Dica.',['Vorrei un biglietto per Firenze.','Dammi un biglietto!'],'Pick the kind one.'],['Andata e ritorno?',['Sì, andata e ritorno.','Sì, in ritardo.'],'You’re coming back tomorrow.'],['Ecco il biglietto.',['Mi potrebbe dire il binario?','Voglio il binario!'],'Ask him to tell you the track, politely.'],['Binario 2. Buon viaggio!']]},tip:'You bought a ticket in Italian, and you were polite.',s:[['Buongiorno! Dica.',['Vorrei un biglietto per Napoli.','Voglio un biglietto!'],'Pick the kind one.'],['Solo andata?',['No, andata e ritorno.','No, in ritardo.'],'Solo andata = one way only. But you’re coming back on Sunday.'],['Ecco il biglietto.',['Mi potrebbe dire il binario?','Dammi il binario!'],'Ask him to tell you the track, politely.'],['Binario 4. Buon viaggio!']]},
+Y('V______ un biglietto, per favore.','vorrei','<b>Vorrei</b> = I would like.',{d:'Say “I would like.” Type one word.',alt:{q:'Mi p______ aiutare?',a:'potrebbe',tip:'<b>Mi potrebbe aiutare?</b> = Could you help me?',d:'Could you help me? (to an adult you don’t know) Type one word.'}})]},
+{n:'In albergo',e:'Lei or tu?',can:'I can ask for help and choose Lei or tu.',art:'chiave',w:['prenotazione','chiave'],c:[
+ST('It’s late. You’re at the hotel, but you have no key!'),
+L('prenotazione'),H('la prenotazione','What did you hear?',['the reservation','the suitcase','the track'],'<b>Pre</b> = before. They note your name before you come.'),
+L('chiave'),SP('chiave'),
+T('Scusi  or  Scusa?','Excuse me','Scus<b>i</b>: for someone <b>i</b>mportant or new (Lei).<br>Scus<b>a</b>: for an <b>a</b>mico (tu).'),
+{t:'sort',hard:1,n:3,b:['Scusi!','Scusa!'],s:[['your friend Marco',1],['the hotel manager',0],['an older lady on the train',0],['your cousin',1],['a police officer',0],['a classmate',1],['your brother',1],['a waiter',0],['your best friend',1],['the bus driver',0]],h:['New or important: Scus<b>i</b>.','An <b>a</b>mico or family: Scus<b>a</b>.'],tip:'Scus<b>i</b> = <b>i</b>mportant. Scus<b>a</b> = <b>a</b>mico.'},
+M('Real Italian word, or fake?',['Real!','Fake!'],'Real! Italians say <b>il check-in</b> too.',{big:'il check-in',brk:1,alt:{o:['Fake!','Real!'],big:'la keya',tip:'It’s made up. The real word is <b>la chiave</b>.'}}),
+T('potrebbe  or  potresti?','Could you…?','Potres<b>ti</b> has <b>t</b> for <b>t</b>u: use it with a friend.<br>Mi <b>potresti</b> aiutare? = Could you help me?'),
+M('Scusa, Marco, mi ____ aiutare?',['potresti','potrebbe'],'Marco is a friend. Potres<b>ti</b> goes with <b>t</b>u.'),
+M('Scusi, mi ____ aiutare?',['potrebbe','potresti'],'<b>Scusi</b> is Lei, so <b>potrebbe</b> is Lei too.'),
+B('Excuse me, could you give me the key? (Lei)','Scusi mi potrebbe dare la chiave','<b>Scusi</b> and <b>potrebbe</b> are both Lei. They match.',{g:'dare = to give',alt:{q:'Excuse me, could you help me? (Lei)',a:'Scusi mi potrebbe aiutare',g:'aiutare = to help',alts:['Mi potrebbe aiutare scusi','Mi scusi potrebbe aiutare']},alts:['Mi potrebbe dare la chiave scusi','Mi scusi potrebbe dare la chiave']}),
+Y('Scusi, mi p______ aiutare?','potrebbe','<b>Scusi</b> and <b>potrebbe</b> go together.',{d:'Could you help me? (Lei) Type one word.',alt:{q:'Ecco la c______ della camera.',a:'chiave',tip:'Key and <b>chiave</b> both start with a K sound.',d:'Here is the room key. Type one word.'}}),
+{t:'extra',c:M('Find the mistake! Tap the sentence that is <u>wrong</u>.',['Scusi, mi potresti aiutare?','Scusi, mi potrebbe aiutare?','Scusa, mi potresti aiutare?'],'It mixes formal and informal: <b>Scusi</b> is formal (Lei), but <b>potresti</b> is informal (tu).<br>Correct: Scusi, mi <b>potrebbe</b> aiutare?',{hard:1,d:'Two are correct. One mixes formal (Lei) and informal (tu).',al:'The wrong sentence is:',ok:'Yes, that one is wrong!',hint:'That sentence is correct. Look for the one where <b>Scusi / Scusa</b> and the verb don’t match.'})}]},
+{n:'Sciopero!',e:'Give a friend advice',can:'I can give advice when plans go wrong.',art:'sciopero',w:['sciopero'],c:[
+ST('Marco is coming to see you. But at noon, his train is canceled!'),
+L('sciopero'),HR('sciopero'),M('There’s a strike today. When do some trains still run?',['In the morning and the evening','Only at noon','Never'],'You heard: <b>la mattina e la sera</b>. Strikes happen often in Italy, so check before you go.',{bx:'sciopero',hint:'Listen again to the last sentence.',alt:{q:'Why do workers often strike?',o:['They want a better contract','It’s a holiday','The trains are too old'],tip:'You heard: Spesso vogliono <b>un contratto migliore</b>.',hint:'Listen again for what they want.'}}),M('Marco’s train is canceled! Why?',['C’è uno sciopero.','C’è una valigia.'],'Workers don’t <b>show</b> up: <b>sciopero</b>.'),
+M('What is Marco’s problem?',['There is a strike.','He lost his suitcase.','He lost his key.'],'Oggi c’è uno <b>sciopero</b>.',{read:'È mezzogiorno. Marco è alla stazione di Roma. Ha il biglietto e la valigia. Ma oggi c’è uno sciopero e il suo treno non parte!',g:'mezzogiorno = noon · parte = leaves',alt:{q:'What is Sofia’s problem?',o:['The train is late.','There is a strike.','She lost her suitcase.'],tip:'Il treno è <b>in ritardo</b>.',read:'Sofia è alla stazione di Milano. Ha il biglietto e la valigia. Ma il treno è in ritardo!',g:'stazione = station'}}),
+T('È meglio…','It’s better to…','È meglio <b>aspettare</b>. = It’s better to wait.'),
+M('It’s better to wait: È meglio ____.',['aspettare','mangiare'],'È meglio <b>aspettare</b>.'),
+B('It’s better to take the bus.','È meglio prendere l’autobus','Start with <b>È meglio</b>.',{g:'prendere = to take',alts:['Prendere l’autobus è meglio'],alt:{q:'It’s better to book a hotel.',a:'È meglio prenotare un albergo',g:'prenotare = to book',alts:['Prenotare un albergo è meglio']}}),
+T('È meglio che tu prenda…','It’s better that you take…','È meglio che tu prenda <b>l’autobus</b>.<br>Learn it as one piece.'),
+M('Tell Marco: it’s better that you take the bus.',['È meglio che tu prenda l’autobus.','Vorrei un biglietto per Napoli.'],'È meglio che tu prenda <b>l’autobus</b>.'),
+M('Help Marco! What’s the best advice?',['È meglio che tu prenda l’autobus.','È meglio che tu mangi la valigia.','È meglio che tu prenda il treno.'],'His train is canceled, so the <b>autobus</b> gets him there.'),
+B('It’s better that you take the bus.','È meglio che tu prenda l’autobus','<b>È meglio che tu prenda</b>: one piece.',{alts:['Che tu prenda l’autobus è meglio']}),
+Y('È m______ aspettare.','meglio','<b>Meglio</b> = better.',{d:'It’s better to wait. Type one word.'})]},
+{n:'Tocca a te!',e:'Write your own postcard',can:'I can tell a friend about a travel problem.',art:'mappa',w:[],c:[
+ST('You made it! Now tell Marco what happened to you.'),
+FL('sciopero','coincidenza','prenotazione'),
+H('il traghetto per la sicilia è partito in ritardo','What was the problem?',['It was late.','There was a strike.','Someone lost a key.'],'You heard: Il traghetto per la Sicilia è partito <b>in ritardo</b>. (Il traghetto = the ferry)'),
+B('I would like a room, please.','Vorrei una camera per favore','<b>Vorrei</b> works everywhere.',{g:'la camera = the hotel room',alts:['Per favore vorrei una camera','Vorrei per favore una camera'],alt:{q:'I would like a coffee, please.',a:'Vorrei un caffè per favore',g:'un caffè = a coffee',alts:['Per favore vorrei un caffè','Vorrei per favore un caffè']}}),
+M('Real Italian word, or fake?',['Real!','Fake!'],'Real! <b>Il pullman</b> is a long-distance bus.',{big:'il pullman',brk:1,alt:{o:['Fake!','Real!'],big:'il suitcaso',tip:'It’s made up. The real word is <b>la valigia</b>.'}}),
+{t:'write'},{t:'rec'}]}];
+const $=s=>document.querySelector(s),app=$('#app'),sh=a=>{a=a.slice();for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const PV=/[?&]prof=1/.test(location.search),KEY='boh_viaggiare4_v2',INBOX='boh_bc_inbox_4',GAME='bohItaliano4_v2',NAMEK='boh_drill_name_v1';
+const ls={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},j(k){try{return JSON.parse(this.g(k))}catch(e){return null}}};
+const raw=PV?null:ls.j(KEY),sv=Object.assign({v:2,stops:{},paid:{},lad:{},cur:null,txt:''},raw&&typeof raw==='object'&&!Array.isArray(raw)?raw:{});
+for(const k of['stops','paid','lad'])if(!sv[k]||typeof sv[k]!=='object')sv[k]={};
+const save=()=>PV||ls.s(KEY,JSON.stringify(sv)),inb=()=>parseInt(ls.g(INBOX)||'0',10)||0,bal=()=>{const g=ls.j(GAME)||{};return(parseInt(g.cashi,10)||0)+inb()};
+const pay=n=>{if(PV||n<=0)return 0;return ls.s(INBOX,String(inb()+n))?n:0};
+const done=i=>!!(sv.stops[i]&&sv.stops[i].n),open=i=>PV||i===0||done(i-1)||done(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const code=b=>{try{return BohDrill.code(b)}catch(e){return ''}},two=n=>('0'+n).slice(-2),day=()=>{const d=new Date();return d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate())},hm=()=>{const d=new Date();return two(d.getHours())+':'+two(d.getMinutes())};
+const when=(d,t)=>{const p=d.split('-'),h=+t.split(':')[0];return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][p[1]-1]+' '+(+p[2])+', '+(h%12||12)+':'+t.split(':')[1]+(h<12?' AM':' PM')};
+const seal=(i,s)=>code(['viaggiare',i,s.n,s.best,s.of,s.m,s.d,s.t].join('|')),prf=()=>{const p=ls.j('boh_profile_v1');return p&&p.bohBase?p:null},name=()=>(ls.g(NAMEK)||'').trim(),bravo=()=>{const p=prf();return p&&p.bohBase!=='m'?'Bravissima':'Bravissimo'};
+const HEART='<svg viewBox="0 0 24 24"><path d="M12 21S3 14.5 3 8.5A4.7 4.7 0 0 1 12 6a4.7 4.7 0 0 1 9 2.5C21 14.500 12 21 12 21z" fill="currentColor"/></svg>',LOCK='<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.500" y="7" width="11" height="8" rx="2" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+const st={stop:-1,ln:[]};let q=[],cur,tot=0,got=0,miss=0,pool=[],aud,prof=0,run=0,tm=0,h=3,ok1=0,of=0,rc=null;
+const hearts=()=>`<span class="hh" id="hh" role="img" aria-label="${h} of 3 hearts">${[0,1,2].map(i=>HEART.replace('<svg',`<svg aria-hidden="true" class="${i<h?'':'off'}"`)).join('')}</span>`;
+const vk=s=>String(s).toLowerCase().normalize('NFC').replace(/[‘’]/g,"'").replace(/[^\p{L}\p{N}' ]/gu,' ').replace(/\s+/g,' ').trim();
+let tk=0,ti=0;const hush=()=>{tk++;clearInterval(ti);try{aud&&aud.pause()}catch(e){}},AU=f=>{aud=aud||new Audio();aud.src=AS+'audio/'+f;return aud};
+const say=k=>{const f=CL[vk(k)];if(!f)return;hush();try{AU(f).play().catch(()=>{})}catch(e){}};
+/* tell: one Sara recording, line(n) fires when she starts sentence n, done() when she finishes, stuck(tap) when it cannot play (tap = the browser wants a tap first) */
+function tell(b,line,done,stuck){hush();const me=tk;let n=0,over=0;const bad=t=>{if(me!==tk||over)return;over=1;clearInterval(ti);stuck(t)};
+try{const a=AU(b.f);a.onerror=()=>bad(false);ti=setInterval(()=>{if(me!==tk||over)return clearInterval(ti);if(!a.paused&&a.currentTime>0)while(n<b.at.length&&a.currentTime>=b.at[n]-.05)line(n++);if(a.ended){over=1;clearInterval(ti);done()}},80);a.play().catch(e=>bad(e&&e.name==='NotAllowedError'))}catch(e){bad(false)}}
+const gap=s=>s.replace(/_{2,}/g,m=>`<span class="blank">${m}</span>`);
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’']/g,"'").replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();
+const lev=(a,b)=>{const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]!==b[j-1]));p=t}}return d[b.length]};
+const bust=(p,w)=>`<div class="prof"><img id="pf" src="${PROF[p]}" alt="Prof. Lo So"><p class="bub" id="bub" lang="it">${w}</p></div>`;
+function home(){clearTimeout(tm);hush();if(rc){rc.destroy();rc=null}st.stop=-1;const nx=S.findIndex((_,i)=>!done(i)),all=nx<0;
+app.innerHTML=`<div class="top"><a class="ghost" href="../../italiano4/">&larr; Italiano 4</a><span class="sp1"></span><button class="ghost" id="tb">La Tabella</button><span class="bc">${bal()} BC</span></div><div class="home"><div><h1>What do I say when my trip goes wrong?</h1><p class="it" lang="it">(vorrei, potrebbe, è meglio)</p>
+<div class="case"><p>${all?'Suitcase full. Buon viaggio!':'Fill your suitcase: one sticker a stop'}</p><div class="slots">${S.map((s,i)=>`<div class="slot ${done(i)?'on':''}">${done(i)?ART[s.art]:i+1}</div>`).join('')}</div></div></div>
+<ol class="line">${S.map((s,i)=>{const d=sv.stops[i],o=open(i);return `<li><button data-i="${i}" ${o?'':'disabled'} class="${done(i)?'ok':i===nx?'cur':''}"><i>${o?i+1:LOCK}</i><span><b lang="it">${s.n}</b>${done(i)?`<span class="dots"><span class="hid">Played ${d.n} times. </span>${[1,2,3].map(k=>`<u class="${k<=d.n?'on':''}"></u>`).join('')}${d.n>3?'×'+d.n:''} <span lang="it">${WORD[d.m]}</span></span>`:`<small>${o?(sv.cur&&sv.cur.i===i?'Keep going':s.e):'Locked: finish stop '+i}</small>`}</span>${ART[s.art]}</button></li>`}).join('')}</ol></div>
+<p class="foot">${Object.keys(sv.stops).length?'<button class="skip" id="wk">My work · for Google Classroom</button><br>':''}${PV?'Teacher preview: nothing is saved or paid. ':''}Boh. Created by Assunta Scotto, 2026.</p>`;
+app.querySelectorAll('.line button').forEach(b=>b.onclick=()=>start(+b.dataset.i));$('#tb').onclick=tabella;if($('#wk'))$('#wk').onclick=work;scrollTo(0,0)}
+const WORD=['','FATTO','ESPERTO','MAESTRO'];
+function tabella(){clearTimeout(tm);const b=$('#nx');if(b)b.classList.remove('auto');if($('#wt'))$('#wt').remove();const d=$('#tab'),PH=[['Vorrei…','I would like…'],['Mi potrebbe aiutare?','Could you help me? (Lei)'],['Mi potresti aiutare?','Could you help me? (tu)'],['Scusi / Scusa','Excuse me (Lei / tu)'],['È meglio aspettare.','It’s better to wait.'],['È meglio che tu prenda l’autobus.','It’s better that you take the bus.']];
+d.innerHTML=`<div class="top" style="margin-bottom:8px"><h2 style="flex:1;margin:0">La Tabella</h2><button class="ghost" id="tx">Close</button></div><table><tbody>${[...Object.values(W).map(w=>[w[0],w[1]]),...PH].map(x=>`<tr><td lang="it">${x[0]}</td><td>${x[1]}</td></tr>`).join('')}</tbody></table>`;$('#tx').onclick=()=>d.close();d.showModal();d.scrollTop=0}
+const SC=/^(pic|mc|flip|spell|sort|talk|build|type)$/,pick=(a,n)=>sh(a).slice(0,n);
+function start(i){st.stop=i;st.ln=[];const c=sv.cur;
+if(c&&c.i===i&&Array.isArray(c.q)&&c.q.length){q=c.q;tot=c.tot;got=c.got;ok1=c.ok1;of=c.of;h=c.h;pool=c.pool;st.ln=c.ln||[];miss=0;run=0;return next()}
+const rep=done(i),rn=rep?sv.stops[i].n:0;let an=0;q=S[i].c.map((c,k)=>{let x={...c,id:i+'.'+k};if(rep){if(x.alt&&(rn+an++)%2===1)x={...x,...x.alt};if(x.t==='pic')x.o=pick(Object.keys(W).filter(z=>z!==x.k),x.o.length);if(x.t==='learn'||x.t==='idea')x=null}if(x){delete x.alt;if(x.n)x.s=[0,1].flatMap(v=>pick(x.s.filter(y=>y[1]===v),x.n))}return x}).filter(Boolean);
+tot=q.length;got=0;miss=0;run=0;h=3;ok1=0;of=q.filter(x=>SC.test(x.t)&&!x.brk).length;pool=S.slice(0,rep?i+1:i).flatMap(s=>s.w);next()}
+function shell(inner){clearTimeout(tm);hush();const s=S[st.stop];app.innerHTML=`<div class="top"><button class="ghost" id="bk">Stops</button><b><span lang="it">${s.n}</span></b>${hearts()}<button class="ghost" id="tb">Tabella</button><span class="bc" id="bc">${bal()} BC</span></div><div class="trk"><div class="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(got/tot*100)}"><span style="width:${got/tot*100}%"></span></div><span style="position:absolute;bottom:0;left:max(40px,${got/tot*100}%)">${TR}</span></div><div class="play">${inner}${PV?'<button class="skip" id="sk">Skip this card (teacher preview)</button>':''}</div>`;$('#bk').onclick=home;$('#tb').onclick=tabella;if(PV)$('#sk').onclick=()=>{q.shift();adv();next()};scrollTo(0,0)}
+function adv(){if(!cur.x)got++}
+function next(){clearTimeout(tm);if(rc){rc.destroy();rc=null}cur=q[0];sv.cur=cur?{i:st.stop,q,tot,got,ok1,of,h,pool,ln:st.ln}:null;save();if(!cur)return fin();({learn,hear,extra,idea,story,pic,mc,flip,spell,sort,talk,build,type,write,rec})[cur.t]()}
+const fbx='<div class="fb" id="fb" aria-live="polite"></div>';
+const ez=()=>(cur.easy?'<p class="easy">Easy win</p>':cur.brk?'<p class="easy">Quick break</p>':'');
+function react(ok){const a=ok?[['clap','Eccellente!'],['thumbs-up-wink','Oooo!'],['jump-joy','Uè!']]:[['think','E dai!'],['cheeky-what','Ma no!']],r=a[prof++%a.length],i=$('#pf');if(i){i.src=PROF[r[0]];$('#bub').textContent=r[1]}}
+function hint(t){react(0);const f=$('#fb');f.className='fb p';f.innerHTML=`<div><strong>Not that one.</strong> ${t}</div>`}
+function end(ok,tip,ans,first=true,note=''){react(ok);let pd=0;const good=ok&&first,free=cur.brk||cur.easy||cur.xt;
+if(good){if(cur.easy){if(cur.pe)pd=pay(2)}else if(!sv.paid[cur.id]){pd=pay(cur.xt?10:cur.hard?4:2);if(pd)sv.paid[cur.id]=pd}if(!free&&!cur.x)ok1++}
+run=good?run+1:0;let hb='';if(good&&run%3===0&&h<3&&!cur.easy){h++;hb='One heart back! '}if(cur.hb){h=Math.max(h,2);hb='2 hearts back! '}
+$('.play').classList.add('done');q.shift();adv();
+if(!good&&!free){h=Math.max(0,h-1);miss++;if(!ok&&(cur.r||0)<2)q.splice(Math.min(3,q.length),0,{...cur,x:1,r:(cur.r||0)+1});
+if(miss>=2||h===0){miss=0;if(pool.length>1){const pe=!sv.lad[st.stop];if(pe)sv.lad[st.stop]=1;q.unshift(...pick(pool,2).map((k,n)=>({t:'pic',k,o:[pick(Object.keys(W).filter(z=>z!==k),1)[0]],easy:1,x:1,pe,hb:n===1&&h===0})))}else if(h===0)h=2}}else if(good)miss=0;
+$('#hh').outerHTML=hearts();$('#bc').textContent=bal()+' BC';
+const f=$('#fb');f.className='fb '+(ok?'g':'p');f.innerHTML=`<div><strong>${ok?(cur.ok||(run>2&&run%3===0?run+' di fila!':'Yes!'))+' '+(pd?`+${pd} BC`:''):(cur.al||'It’s:')+' <span lang="it">'+ans+'</span>'}</strong>${hb}${note?note+'<br>':''}${tip||''}</div><button class="btn" id="nx">Next</button>`;
+sv.cur=q.length?{i:st.stop,q,tot,got,ok1,of,h,pool,ln:st.ln}:sv.cur;save();
+$('#nx').onclick=next;$('#nx').focus({preventScroll:true});f.scrollIntoView({block:'nearest'});
+if(ok&&!note&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const d=Math.min(8500,3200+f.textContent.length*38),b=$('#nx');b.classList.add('auto');b.style.setProperty('--d',d+'ms');b.insertAdjacentHTML('beforebegin','<button class="ghost" id="wt">Wait</button>');tm=setTimeout(next,d);$('#wt').onclick=()=>{clearTimeout(tm);b.classList.remove('auto');$('#wt').remove()}}}
+const ear=(t,c='')=>CL[vk(t)]?`<button class="ghost ${c}" id="hr">Hear it</button>`:'',wire=t=>{if($('#hr'))$('#hr').onclick=()=>say(t)};
+function extra(){shell(`${bust('finger-up','E!!')}<p class="q">Want a harder one?</p><p class="do">It’s optional. It pays 10 BC.</p><div class="opts two"><button class="opt" id="ey">Yes, try it</button><button class="opt" id="en">No, finish the stop</button></div>`);$('#ey').onclick=()=>{q[0]={...cur.c,id:cur.id,xt:1};next()};$('#en').onclick=()=>{q.shift();adv();next()}}
+function learn(){const w=W[cur.k];if(!pool.includes(cur.k))pool.push(cur.k);shell(`<div class="teach"><div>${ART[cur.k]}</div><div><h2 lang="it">${w[0]}</h2><p class="en">${w[1]}</p><p class="how">${w[2]}</p>${ear(w[0],'hr')}</div></div><button class="btn mid" id="nx">Got it</button>`);wire(w[0]);$('#nx').onclick=()=>{q.shift();adv();next()}}
+function idea(){shell(`<div class="teach no"><div><h2 lang="it">${cur.h}</h2><p class="en">${cur.en}</p><p class="how">${cur.how}</p></div></div><button class="btn mid" id="nx">Got it</button>`);$('#nx').onclick=()=>{q.shift();adv();next()}}
+function choose(sel,right,tip,ans,h){let t=0;const bs=[...document.querySelectorAll(sel)];bs.forEach(b=>b.onclick=()=>{if(b.dataset.v===right){bs.forEach(x=>x.disabled=true);b.classList.add('r');end(1,tip,ans,t===0)}else{t++;b.classList.add('x');b.disabled=true;if(t>1||bs.length<3){bs.forEach(x=>{x.disabled=true;if(x.dataset.v===right)x.classList.add('show')});end(0,tip,ans)}else hint(h||'Take another look. You can do this one.')}})}
+function pic(){const o=sh([cur.k,...cur.o]),w=W[cur.k];shell(`${ez()}${bust('point-side','Uè!')}<p class="q">Tap <span class="blank" lang="it">${w[0]}</span></p><div class="pics" style="--n:${o.length>3?2:o.length};${o.length>3?'max-width:min(270px,38vh);margin:auto;width:100%':''}">${o.map((k,i)=>`<button class="opt" data-v="${k}" aria-label="Picture: ${W[k][1]}">${ART[k].replace(/aria-label="[^"]*"/,'aria-hidden="true"').replace(/<title>.*?<\/title>/,'')}</button>`).join('')}</div>${fbx}`);choose('.pics .opt',cur.k,w[2],w[0]+' = '+w[1],w[2])}
+function mc(){const o=sh(cur.o);shell(`${ez()}${cur.chat||cur.read?'':bust(cur.sara?'listen':'present',cur.sara?'E!!':'Uè!')}${cur.read?`<p class="read" lang="it">${cur.read}</p><p class="do">Helper: ${cur.g}</p>`:''}${cur.chat?`<div class="chat" lang="it">${cur.chat.map(c=>`<p class="${c[1]?'me':''}">${c[0]}</p>`).join('')}</div>`:''}${cur.big?`<h2 class="q blank" style="font-size:38px" lang="it">${cur.big}</h2>`:''}${cur.sara?'<div class="mid" style="display:flex;gap:10px"><button class="btn" id="hear">Hear it</button><button class="ghost" id="nohear">Can’t hear it?</button></div><p class="read" id="cap" lang="it" hidden></p>':''}<p class="q">${gap(cur.q)}</p>${cur.d?`<p class="do">${cur.d}</p>`:''}${cur.bx?'<button class="ghost mid" id="bxh">Hear it again</button>':''}<div class="opts ${o.length===2?'two':o.every(v=>v.length<24)?'sm3':''}">${o.map(v=>`<button class="opt" data-v="${v}">${v}</button>`).join('')}</div>${fbx}`);if(cur.sara){$('#hear').onclick=()=>say(cur.sara);$('#nohear').onclick=()=>{const s=cur.sara;$('#cap').textContent=s[0].toUpperCase()+s.slice(1).replace('firenze','Firenze').replace('sicilia','Sicilia');$('#cap').hidden=false;$('#nohear').remove()}}if(cur.bx)$('#bxh').onclick=()=>tell(BOX[cur.bx],()=>{},()=>{},()=>{});choose('.opts .opt',cur.o[0],cur.tip,cur.o[0],cur.hint)}
+function hear(){const b=BOX[cur.k];let over=0;shell(`<div class="hbx"><div class="hbt">${bust('listen','E!!')}<h2 lang="it">${b.h}</h2></div><div class="hbl" lang="it">${b.l.map(x=>`<p>${x}</p>`).join('')}</div></div><p class="do" id="hd">Listen to Sara. One question is next.</p><p class="do" id="hg" hidden>Helper: <span lang="it">${b.g}</span></p><div class="mid hbb"><button class="ghost" id="ha">Hear it again</button><button class="skip" id="ns">No sound? Read it</button><button class="btn" id="nx" disabled>Next</button></div>`);
+const ps=[...app.querySelectorAll('.hbl p')],now=n=>ps.forEach((p,i)=>{if(i<=n)p.classList.add('on');p.classList.toggle('now',i===n)}),end=()=>{if(!over){over=1;$('#hg').hidden=false;$('#hd').hidden=true;$('#ns').remove();$('#nx').disabled=false;$('#nx').focus({preventScroll:true})}},all=()=>{ps.forEach(p=>{p.classList.add('on');p.classList.remove('now')});end()};
+const go=()=>{$('#ha').textContent='Hear it again';tell(b,now,()=>{if(ps[0].isConnected)all()},tap=>{if(!ps[0].isConnected)return;if(tap)$('#ha').textContent='Tap to hear Sara';else all()})};
+$('#ha').onclick=go;$('#ns').onclick=()=>{hush();all()};$('#nx').onclick=()=>{q.shift();adv();next()};go()}
+function story(){shell(`${scene(st.stop)}<p class="plot">${cur.p}</p><button class="btn mid" id="nx">Let’s go</button>`);$('#nx').onclick=()=>{q.shift();adv();next()}}
+const nt=(g,h,x)=>{const f=$('#fb');f.className='fb '+(g?'g':'p');f.innerHTML=`<div><strong>${h}</strong>${x}</div>`};
+function flip(){const d=sh(cur.k.flatMap(k=>[[k,0],[k,1]]));let a=null,n=0,open2=null,ft=0;shell(`<p class="q">Find the pairs</p><p class="do">Turn over a picture and its word. Tap a card again to turn it back.</p><div class="flip ${cur.k.length<4?'n3':''}">${d.map((_,i)=>`<button class="opt dn" data-i="${i}" data-v="${d[i].join('-')}" aria-label="Card ${i+1}, face down">?</button>`).join('')}</div>${fbx}`);
+const up=b=>{const [k,p]=d[b.dataset.i];b.classList.remove('dn');b.innerHTML=p?ART[k]:`<span lang="it">${W[k][0]}</span>`;b.setAttribute('aria-label',p?'Picture: '+W[k][1]:W[k][0])},dn=b=>{b.classList.add('dn');b.classList.remove('sel');b.textContent='?';b.setAttribute('aria-label',`Card ${+b.dataset.i+1}, face down`)},shut=()=>{clearTimeout(ft);if(open2){open2.forEach(e=>e.isConnected&&dn(e));open2=null}};
+app.querySelectorAll('.flip .opt').forEach(b=>b.onclick=()=>{if(open2){const same=open2.includes(b);shut();if(same)return}if(b===a){dn(b);a=null;return}up(b);if(!a){a=b;b.classList.add('sel');return}const x=a;a=null;x.classList.remove('sel');const k=d[b.dataset.i][0];if(k===d[x.dataset.i][0]){[x,b].forEach(e=>{e.classList.add('r');e.disabled=true});if(++n===cur.k.length)end(1,W[k][2],'');else nt(1,`${W[k][0]} = ${W[k][1]}`,W[k][2])}else{open2=[x,b];ft=setTimeout(shut,2000)}})}
+function spell(){const w=W[cur.k][0].replace(/^(la|il|lo) /,''),o=sh([...w].map((c,i)=>({c,i})));let out=[],t=0;const ar=W[cur.k][0].split(' ')[0];shell(`<div class="sp">${ART[cur.k]}</div><p class="q">Spell it: <span lang="it">${ar}…</span></p><div class="spell" id="sl" lang="it"></div><div class="spell" id="lt" lang="it">${o.map(x=>`<button class="opt" data-c="${x.c}">${x.c}</button>`).join('')}</div>${fbx}`);
+const d=()=>$('#sl').innerHTML=[...w].map((_,i)=>`<b>${out[i]||''}</b>`).join('');d();app.querySelectorAll('#lt button').forEach(b=>b.onclick=()=>{if(b.dataset.c===w[out.length]){out.push(b.dataset.c);b.disabled=true;d();if(out.length===w.length)end(1,W[cur.k][2],'',t<2)}else{t++;nt(0,'Not that letter yet.',t>2?`Next letter: <b>${w[out.length]}</b>`:'Say the word slowly. What comes next?')}})}
+function sort(){const o=sh(cur.s);let i=0,bad=0;shell(`${bust('wave','Uè!')}<p class="do">Who are you talking to?</p><div class="who" id="wh" aria-live="polite"></div><div class="opts" style="grid-template-columns:1fr 1fr">${cur.b.map((x,j)=>`<button class="opt" data-j="${j}" lang="it">${x}</button>`).join('')}</div><p class="do" id="ct"></p>${fbx}`);const d=()=>{$('#wh').textContent=o[i][0];$('#ct').textContent=`${i+1} of ${o.length}`;$('#wh').dataset.a=o[i][1]};d();
+app.querySelectorAll('.opts .opt').forEach(b=>b.onclick=()=>{if(i>=o.length)return;const ok=+b.dataset.j===o[i][1];nt(ok,ok?'Yes!':'Other one.',cur.h[o[i][1]]);if(!ok){bad++;return}if(++i<o.length)d();else{app.querySelectorAll('.opts .opt').forEach(x=>x.disabled=true);$('#ct').textContent='All sorted!';end(1,cur.tip,'',bad<2)}})}
+function talk(){let i=0,bad=0,log=[];shell(`<div class="chat" id="cv" lang="it" aria-live="polite"></div><p class="q" id="tq"></p><div class="opts two" id="to"></div>${fbx}`);const d=()=>{const s=cur.s[i];log.push([s[0]]);$('#cv').innerHTML=log.slice(-4).map(c=>`<p class="${c[1]?'me':''}">${c[0]}</p>`).join('');if(!s[1]){$('#tq').remove();$('#to').remove();return end(1,cur.tip,'',bad<2)}$('#tq').textContent=s[2];$('#to').innerHTML=sh(s[1]).map(v=>`<button class="opt" data-v="${v}" lang="it">${v}</button>`).join('');$('#to').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.v===s[1][0]){log.push([b.dataset.v,1]);i++;$('#fb').className='fb';$('#fb').innerHTML='';d()}else{bad++;b.classList.add('x');b.disabled=true;nt(0,'Hmm, not that one.',s[2])}})};d()}
+function build(){const w=cur.a.split(' '),o=sh(w.map((t,i)=>({t,i})));let out=[],t=0;shell(`${bust('beckon','E!!')}<p class="q">${cur.q}</p><p class="do">Tap the words in order.${cur.g?` Helper: <span lang="it">${cur.g}</span>`:''}</p><div class="out" id="out" lang="it"></div><div class="tiles" id="ti" lang="it"></div><button class="btn mid" id="ck" disabled>Check</button>${fbx}`);
+const d=()=>{const f=(a,m)=>a.map(x=>`<button class="opt" data-i="${x.i}">${x.t}</button>`).join('');$('#out').innerHTML=f(out);$('#ti').innerHTML=f(o.filter(x=>!out.includes(x)));$('#ck').disabled=out.length<w.length;$('#out').querySelectorAll('button').forEach(b=>b.onclick=()=>{out=out.filter(x=>x.i!=b.dataset.i);d()});$('#ti').querySelectorAll('button').forEach(b=>b.onclick=()=>{out.push(o.find(x=>x.i==b.dataset.i));d()})};d();
+$('#ck').onclick=()=>{const s=norm(out.map(x=>x.t).join(' '));if([cur.a,...(cur.alts||[])].some(a=>norm(a)===s)){$('#ck').remove();app.querySelectorAll('#out button').forEach(b=>{b.disabled=true;b.classList.add('r')});end(1,cur.tip,cur.a,t===0)}else if(++t>1){$('#ck').remove();$('#ti').innerHTML='';app.querySelectorAll('#out button').forEach(b=>b.disabled=true);end(0,cur.tip,cur.a)}else hint('Close. Which word starts the sentence? Tap a word to move it back.')}}
+function type(){let t=0;shell(`${bust('tablet','Capisci?')}<p class="q" lang="it">${gap(cur.q)}</p><p class="do">${cur.d}</p><form class="typ" id="fm"><label class="hid" for="in">Your answer</label><input id="in" autocomplete="off" autocapitalize="off" spellcheck="false" lang="it"><button class="btn">Check</button></form><div class="acc">${[...'àèéìòù'].map(c=>`<button type="button" aria-label="Add ${c}">${c}</button>`).join('')}</div>${fbx}`);
+const i=$('#in');app.querySelectorAll('.acc button').forEach(b=>b.onclick=()=>{i.value+=b.textContent;i.focus()});$('#fm').onsubmit=e=>{e.preventDefault();const v=norm(i.value).replace(/^(la|il|lo|l') ?/,'');if(!v)return;const NO=/^(vorrai|vorra|vorresti|potrebbero|potreste|potresti|potrei|potremmo|binari)$/;const ds=NO.test(v)?99:lev(v,norm(cur.a)),lim=cur.a.length>6?2:1;if(ds<=lim){i.disabled=true;$('.typ button').remove();$('.acc').remove();end(1,cur.tip,cur.a,t===0,ds?`Full credit. It’s spelled <b>${cur.a}</b>.`:'')}else if(++t>1){i.disabled=true;$('.typ button').remove();$('.acc').remove();end(0,cur.tip,cur.a)}else hint(`It has ${cur.a.length} letters. It starts with ${cur.a.slice(0,2)}.`)}}
+const PC=[['What went wrong?','Oggi',['c’è','uno sciopero','il treno','è in ritardo','non ho','la chiave']],['What would you like?','Vorrei',['una camera','un biglietto','un caffè','per Roma']],['What did you say to the hotel manager?','Ho detto: «Scusi, mi potrebbe',['aiutare','dare','la chiave','dire','il binario']],['Give Marco advice.','È meglio',['prenotare','aspettare','prendere l’autobus','che tu prenda','l’autobus']]];
+function write(){const i=st.ln.length;if(i>3){sv.txt='Ciao Marco! '+st.ln.join(' ');if(!sv.paid.card&&pay(10))sv.paid.card=10;q.shift();adv();return next()}const p=PC[i],E=i===2?'?».':'.';
+shell(`<p class="do">Line ${i+1} of 4. Tap words or type your own.${i===2?'<br>Helper: ho detto = I said':''}</p>${i?`<div class="wrap" lang="it">Ciao Marco! ${st.ln.map(x=>x.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))).join(' ')}</div>`:''}<p class="q">${p[0]}</p><div class="chips" lang="it" style="justify-content:center">${sh(p[2]).map(c=>`<button>${c}</button>`).join('')}</div><form class="typ" id="fm" style="align-items:center"><b lang="it" style="font-size:21px">${p[1]}</b><label class="hid" for="in">Finish the sentence</label><input id="in" autocomplete="off" autocapitalize="off" spellcheck="false" lang="it"><button class="btn">Add it</button></form>${fbx}`);
+const n=$('#in');n.onpaste=e=>{e.preventDefault();nt(0,'No pasting here.','Tap the words or type your own.')};app.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{n.value=(n.value.trim()+' '+b.textContent).trim()});$('#fm').onsubmit=e=>{e.preventDefault();const v=n.value.trim().replace(/[.?!]+$/,'');if(v.length<4)return nt(0,'Finish the sentence.','Tap a word to start.');st.ln.push(p[1]+' '+v+E);sv.cur.ln=st.ln;save();write()}}
+function rec(){shell(`<p class="q">Now read your postcard out loud.</p><p class="read" lang="it" id="rd"></p><div id="rb"></div><div class="voc" id="vc" hidden><b>The mic isn’t working?</b><br>1. Record on <a href="https://vocaroo.com" target="_blank" rel="noopener">vocaroo.com</a>, or on your own phone.<br>2. Add the link or the file to the Google Classroom assignment. No assignment? Email it to your teacher.</div><button class="btn mid" id="nx">Finish</button>`);$('#rd').textContent=sv.txt||'';
+if(name()&&!ls.j('boh_scrivi_name')&&!PV)ls.s('boh_scrivi_name',JSON.stringify(name()));
+const got10=on=>{$('.play').classList.toggle('sv',!!on);if(on&&!sv.paid.rec){const p=pay(10);if(p){sv.paid.rec=p;save();$('#bc').textContent=bal()+' BC'}}};
+if(window.BohRecorder)rc=BohRecorder.mount($('#rb'),{key:'viaggiare4_cartolina',label:'My postcard',maxSec:60,unit:'Viaggiare in Italia',intro:'Press <b>Record</b> and read your postcard. It pays 10 BC.',onChange:got10,onEscalate:()=>{$('#vc').hidden=false}});else $('#vc').hidden=false;
+$('#nx').onclick=()=>{q.shift();adv();next()}}
+function report(){const L=[(PV?'NOT VALID · TEACHER PREVIEW · ':'')+'BOH Viaggiare in Italia · Italiano 4','Name: '+name(),'Date: '+day(),'Stops done: '+S.filter((_,i)=>done(i)).length+' of 5'];
+S.forEach((s,i)=>{const d=sv.stops[i];if(d&&d.n)L.push(`Stop ${i+1} · ${s.n} · best ${d.best}/${d.of} on the first try · played ${d.n} · ${d.d} ${d.t}`+(!PV&&d.h!==seal(i,d)?' · ⚠ changed':''))});
+if(sv.txt)L.push('Postcard: '+sv.txt);const b=L.map(x=>x.trim()).join('\n');return{text:b+'\nCheck code: '+code(b),code:code(b)}}
+function askName(then){app.innerHTML=`<div class="play"><p class="q">First, your real first and last name.</p><form class="typ" id="fm"><label class="hid" for="in">Your real name</label><input id="in" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="First and last name"><button class="btn">This is my name</button></form><p class="do">It goes on your finish card. You can’t change it later. Only your teacher can.</p>${fbx}</div>`;const n=$('#in');n.focus();$('#fm').onsubmit=e=>{e.preventDefault();const v=n.value.replace(/\s+/g,' ').trim();if(!/^[A-Za-zÀ-ÿ'’\-]{2,}( [A-Za-zÀ-ÿ'’\-]+)+$/.test(v))return nt(0,'Type your first and last name.','Letters only.');ls.s(NAMEK,v);then()}}
+function fin(){hush();const i=st.stop,d=sv.stops[i]||{n:0,best:0,of,m:0},nw=!d.n,beat=!nw&&ok1>d.best;let p=pay(nw?25:beat?5:0);const good=of?ok1/of>=.7:true;
+d.n++;d.of=of||d.of;d.best=Math.max(d.best,ok1);d.m=nw?1:Math.min(3,d.m+(good?1:0));d.d=day();d.t=hm();d.h=seal(i,d);sv.stops[i]=d;sv.cur=null;st.ln=[];save();
+const show=()=>card(i,p);!PV&&!name()?askName(show):show()}
+function card(i,p){const s=S[i],d=sv.stops[i],nx=S.findIndex((_,j)=>!done(j)),last=nx<0,nm=name(),r=report();
+app.innerHTML=`<div class="top"><button class="ghost" id="hm">Stops</button><b lang="it">${s.n}</b><span class="bc">${p?'+'+p+' BC · ':''}${bal()} BC</span></div><div class="play fin"><div class="fg"><div><section class="me" aria-label="Your finish card"><div class="wh"><div class="bo" id="bo" role="img" aria-label="Your Boh"></div><img class="pr" src="${PROF.clap}" alt="Prof. Lo So clapping"></div><h1 lang="it">${bravo()}${nm?', '+esc(nm.split(' ')[0]):''}!</h1><div class="ids"><div><span>Name</span><b>${esc(nm)||'-'}</b></div><div><span>Finished</span><b>${when(d.d,d.t)}</b></div><div><span>Check code</span><b>${r.code||'-'}</b></div></div>${PV?'<p class="do">NOT VALID · TEACHER PREVIEW</p>':''}</section></div>
+<div><div class="stamp st${d.m}">${ART[s.art]}<span lang="it">${WORD[d.m]}</span></div><p class="q" style="font-size:20px">${last?'Your suitcase is full! ':''}${s.can}</p><button class="btn" id="nx">${last?'See my suitcase':'Next stop'}</button><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center"><button class="skip" id="rp">Play this stop again</button><button class="skip" id="wk">My work</button></div></div></div></div>`;
+$('#nx').onclick=()=>last?home():start(nx);$('#hm').onclick=home;$('#rp').onclick=()=>start(i);$('#wk').onclick=work;boh();scrollTo(0,0);$('#nx').focus({preventScroll:true})}
+function boh(){const b=$('#bo'),p=prf(),fb=()=>{if(b.isConnected&&!b.firstChild)b.innerHTML=`<img alt="" src="${AS}boh-${p&&/^[fmh]$/.test(p.bohBase)?p.bohBase:'f'}.webp">`},draw=()=>{try{if(b.isConnected&&window.BohLook)b.innerHTML=BohLook.dollHTML(p,'dS')}catch(e){b.innerHTML=''}fb()};
+if(!p)return fb();if(window.BohLook)return draw();if(!$('#lkc')){const l=document.createElement('link');l.id='lkc';l.rel='stylesheet';l.href=AS+'bohlook.css?v=20261114b';document.head.append(l)}const s=document.createElement('script');s.src=AS+'bohlook.js?v=20261114b';s.onload=s.onerror=draw;document.head.append(s)}
+function work(){if(!PV&&!name())return askName(work);const r=report();app.innerHTML=`<div class="top"><button class="ghost" id="hm">Stops</button><b>My work</b></div><div class="play"><pre id="wt2"></pre><button class="btn mid" id="cp">Copy my work</button><p class="do" id="ms" role="status"></p><p class="do">Paste it in the Google Classroom assignment. No assignment? Email it to your teacher with the subject: Viaggiare in Italia · ${esc(name())}</p></div>`;
+$('#wt2').textContent=r.text;$('#hm').onclick=home;const ok=()=>{$('#ms').textContent='Copied! Now paste it in Google Classroom.'},old=()=>{const g=getSelection(),n=document.createRange();n.selectNodeContents($('#wt2'));g.removeAllRanges();g.addRange(n);let y=false;try{y=document.execCommand('copy')}catch(e){}y?ok():$('#ms').textContent='Press and hold the text above, then tap Copy.'};$('#cp').onclick=()=>{try{navigator.clipboard&&isSecureContext?navigator.clipboard.writeText(r.text).then(ok,old):old()}catch(e){old()}};scrollTo(0,0)}
+home();
+addEventListener('storage',e=>{if(e.key===INBOX&&$('.bc')&&st.stop<0)home()});
+}
 </script>
 </body>
 </html>
