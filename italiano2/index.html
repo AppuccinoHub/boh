@@ -12684,6 +12684,11 @@ function add(){var lp=document.querySelector('section.lp');if(!lp)return;var on=
 if(!on){if(t)t.remove();return}if(t)return;var a=document.createElement('a');a.className='lp-prova is-open song-tile-als';a.href='../canzoni/adesso-lo-so/';a.style.marginTop='10px';a.style.textDecoration='none';a.style.borderColor='var(--accent-strong,#E8338C)';
 a.innerHTML='<b>Bonus · Adesso lo so! · the song</b><small style="display:block;font-weight:600">Listen · write · fill in the song · earns Boh Cashi</small>';lp.appendChild(a)}
 add();setInterval(add,900)}catch(e){}})();</script>
+<script>/* boh-song-tile-indefinitamente-v1 (Created by Assunta Scotto, December 17, 2026): on the Gli articoli unit path only (Unità 6), a bonus tile to the song unit Indefinitamente, right under Adesso lo so! Remove this block to remove the tile. */(function(){try{
+function add(){var lp=document.querySelector('section.lp');if(!lp)return;var on=(typeof BT_UNIT!=='undefined'&&BT_UNIT==='articoli');var t=lp.querySelector('.song-tile-ind');
+if(!on){if(t)t.remove();return}var one=lp.querySelector('.song-tile-als');if(t||!one)return;var a=document.createElement('a');a.className='lp-prova is-open song-tile-ind';a.href='../canzoni/indefinitamente/';a.style.marginTop='10px';a.style.textDecoration='none';a.style.borderColor='var(--accent-strong,#E8338C)';
+a.innerHTML='<b>Bonus · Indefinitamente · the song</b><small style="display:block;font-weight:600">Listen · fill in the song · line it up · earns Boh Cashi</small>';one.insertAdjacentElement('afterend',a)}
+add();setInterval(add,900)}catch(e){}})();</script>
 <script src="../assets/bohquiz.js?v=202611131200"></script>
 <script>window.BOH_STRICT_E = true;   /* boh-strict-e-v1 (Assunta, Nov 11 + Dec 7 2026): in Italiano 2, e written for è (or è for e) is wrong, never an accent slip. Created by Assunta Scotto, December 7, 2026. */</script>
 <script src="../assets/bohgrade.js?v=202612071600"></script>

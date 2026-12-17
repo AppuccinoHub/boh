@@ -47,6 +47,12 @@
    number, 1 + the rounds of that level and game already passed with 80%, read from the sealed log, so nothing new is stored);
    cfg.quiet = true (after a right answer the voice or the song does not play again; after a wrong one it does).
    Pages without these settings work exactly as before. Boh. Created by Assunta Scotto, 2026.
+   v3.13 (Dec 17 2026, Assunta, for the two songs), optional:
+   cfg.song.voice = 'file.mp3' (the same song with the singing only, no music: a small "Hard to hear? Voice only" button; the file loads only when it is asked for);
+   c.after = [start, end] (another line of the song, played once after a right answer: Botta e risposta, the song sings the answer back);
+   step cards, c.step = { part, parts, name, lines, n, last } (Line up the song: tap the mixed-up lines in order; lv.keep = true keeps the order of the cards;
+   lv.game and lv.hint name the game; a wrong tap never ends the card: first miss = listen again, second miss = the right line turns pink, and 2 easy
+   cards come after that part). Pages without these settings work exactly as before. Boh. Created by Assunta Scotto, 2026.
    Built once for every level and unit: a page gives the words and the levels, this file runs them.
 
    How it works (Assunta, Dec 7 2026):
@@ -267,10 +273,24 @@
     soon(true);
   }
 
+  /* v3.13: voice only and Line up the song (added to the page only when a page uses them) */
+  var V13_CSS = '.dr-vo{display:block;margin:0 auto;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid transparent;background:transparent;color:var(--tap);font:inherit;font-weight:800;font-size:17px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}' +
+    '.dr-vo[aria-pressed="true"]{background:var(--tag);border-color:var(--prog);color:var(--text);text-decoration:none}' +
+    '.dr-steps{display:flex;flex-direction:column;gap:10px}.dr-steps .dr-card{padding:12px}' +
+    '.dr-slots{list-style:none;margin:0;padding:0;display:grid;gap:6px}.dr-slots li{display:flex;align-items:center;gap:10px;min-height:44px;border-radius:13px;border:2px dashed var(--line2);padding:5px 12px;font-size:18px;font-weight:800}' +
+    '.dr-slots li span{flex:none;width:26px;height:26px;border-radius:50%;background:var(--soft);color:var(--text);display:grid;place-items:center;font-size:16px}' +
+    '.dr-slots li.full{border:2px solid var(--ok-line);background:var(--ok-bg);color:var(--ok-text)}.dr-slots li.nx{border:3px solid var(--pop)}.dr-slots li.nx span{background:var(--pop);color:var(--pop-text)}' +
+    '.dr-tiles{display:grid;gap:8px}.dr-tiles .lz-opt{min-height:50px;font-size:18px}.dr-tiles .lz-opt.was{border-color:var(--line2);color:var(--mut)}.dr-tiles .lz-opt.help{border:3px solid var(--pop);background:var(--pop-tint);color:var(--pop)}' +
+    ':root[data-theme="dark"] .dr-tiles .lz-opt.help{color:var(--text)}' +
+    '.dr-steps .lz-fb{min-height:54px;font-size:17px}' +
+    '@media (min-width:800px) and (orientation:landscape){.lz:has(.dr-steps){max-width:900px}.dr-steps{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}}' +
+    '@media (min-width:800px) and (orientation:landscape){.lz:has(>.dr-teach){max-width:1000px;display:grid;grid-template-columns:5fr 6fr;column-gap:22px;align-content:start;align-items:center}.lz:has(>.dr-teach)>*{grid-column:1/-1}.lz>.dr-teach{grid-column:2;grid-row:2/span 4;align-self:stretch;justify-content:center}.lz:has(>.dr-teach)>.lz-stage,.lz:has(>.dr-teach)>button{grid-column:1}}' +
+    '@media (max-width:799px) and (max-height:700px){.dr-slots{gap:4px}.dr-slots li{min-height:34px;padding:2px 10px}.dr-tiles{gap:6px}.dr-tiles .lz-opt{min-height:44px;padding:6px 10px}.dr-steps{gap:8px}.dr-steps .dr-card{padding:6px 10px 2px}.dr-steps .dr-vo{margin-top:0}.dr-steps .dr-play,.dr-steps .dr-slow{min-height:46px;padding-top:6px;padding-bottom:6px}.dr-steps .lz-fb{min-height:44px;padding-top:4px;padding-bottom:4px}.dr-steps .dr-ask{margin:0}.lz:has(.dr-boxes):has(.dr-next) .dr-vo,.lz:has(.dr-type):has(.dr-next) .dr-vo{display:none}}';
   function mount(root, cfg) {
     fitter(root);
     if (!D.getElementById('dr-tab-css')) { var cs = D.createElement('style'); cs.id = 'dr-tab-css'; cs.textContent = TAB_CSS; D.head.appendChild(cs); }
     if (cfg.whole && !D.getElementById('dr-whole-css')) { var ws = D.createElement('style'); ws.id = 'dr-whole-css'; ws.textContent = WHOLE_CSS; D.head.appendChild(ws); }
+    if (((cfg.song && cfg.song.voice) || cfg.levels.some(function (x) { return x.keep; })) && !D.getElementById('dr-v13-css')) { var vs = D.createElement('style'); vs.id = 'dr-v13-css'; vs.textContent = V13_CSS; D.head.appendChild(vs); }
     if (!D.getElementById('dr-fin-css')) { var fs = D.createElement('style'); fs.id = 'dr-fin-css'; fs.textContent = FIN_CSS; D.head.appendChild(fs); }
     var KEY = cfg.key, PROF = /[?&]prof=1\b/.test(W.location.search || '');
     var st = load();
@@ -316,6 +336,30 @@
     }
     function hush() { if (SONG) { try { SONG.pause(); } catch (e) {} songEnd = null; songTick(); } }
 
+    /* v3.13: the singing only. Same element, other file, so a phone keeps its permission to play. */
+    var voOn = false;
+    function voBtn() { return SONG && cfg.song.voice ? '<button type="button" class="dr-vo" data-a="vo" aria-pressed="' + voOn + '">' + voText() + '</button>' : ''; }
+    function voText() { return voOn ? 'Voice only is on' : 'Hard to hear? Voice only'; }
+    function voLabel() { var b = root.querySelector('.dr-vo'); if (b) { b.setAttribute('aria-pressed', String(voOn)); b.textContent = voText(); } }
+    function voSet(on) {
+      var t = SONG.currentTime, rate = SONG.playbackRate;
+      songN++; songEnd = null; try { SONG.pause(); } catch (e) {}
+      voOn = on; SONG.src = on ? cfg.song.voice : cfg.song.src; SONG.load(); voLabel();
+      return { t: t, rate: rate };
+    }
+    function voTap() {
+      var w = whOn(), was = voSet(!voOn), my = songN;
+      if (w) {   /* the whole song goes on from the same spot */
+        SONG.muted = true;
+        SONG.addEventListener('loadedmetadata', function jump() { SONG.removeEventListener('loadedmetadata', jump); if (my !== songN) return; SONG.currentTime = was.t; SONG.playbackRate = was.rate;
+          SONG.addEventListener('seeked', function on() { SONG.removeEventListener('seeked', on); SONG.muted = false; }); });
+        whPlay(); return;
+      }
+      var c = R && R.q ? R.q[R.i] : null, k = root.querySelector('[data-a="thear"]'), t = !c && k && sel != null && L[sel].teach ? L[sel].teach[+k.getAttribute('data-k')] : null;
+      if (c && !R.locked) clip(c.clip); else if (t) clip(t.clip);
+    }
+    if (SONG && cfg.song.voice) SONG.addEventListener('error', function () { if (voOn) voSet(false); });   /* no voice file: back to the music */
+
     /* ------------------------------------------------ v3.11: the whole song, start to finish */
     var WH = cfg.whole && SONG && cfg.whole.starts && cfg.whole.starts.length === cfg.whole.lines.length ? cfg.whole : null, whPart = -1, whLine = -2;
     function whFirst(k) { for (var i = WH.parts[k][1]; i < WH.starts.length; i++) if (WH.starts[i] != null) return WH.starts[i]; return Infinity; }
@@ -352,7 +396,7 @@
         '<div class="lz-dots dw-dots" aria-hidden="true">' + WH.parts.map(function () { return '<i></i>'; }).join('') + '</div>' +
         '<div class="dw-play"><section class="dw-ly" aria-label="The words of the song"></section>' +
         '<div class="dw-side"><div class="lz-bust" role="img" aria-label="Prof. Lo So singing" ' + bust('mic') + '></div>' +
-        '<div class="dw-row"><button type="button" class="lz-btn" data-a="wpause">Pause</button><button type="button" class="lz-ghost" data-a="whole">Start over</button></div></div></div>' +
+        '<div class="dw-row"><button type="button" class="lz-btn" data-a="wpause">Pause</button><button type="button" class="lz-ghost" data-a="whole">Start over</button></div>' + voBtn() + '</div></div>' +
         '<p class="lz-note dw-pos" role="status"></p>');
       root.firstElementChild.classList.add('dr-wide', 'dw');
       /* keep the height of the longest part, so the buttons never move */
@@ -490,9 +534,9 @@
         stage('present', '<span><b>' + esc(lv.name) + '</b><br>' + lv.rule + '</span>') +
         '<div class="dr-games">' +
         (lv.teach ? '<button type="button" class="lz-btn dr-game" data-a="learn"><span><b>Learn it!</b><small>' + lv.teach.length + (lv.teach.length === 1 ? ' quick card' : ' quick cards') + '</small></span><em>' + (st.done[gid(i, 'learn')] ? 'Seen' : 'Start here') + '</em></button>' : '') +
-        '<button type="button" class="' + (lv.teach ? 'lz-ghost' : 'lz-btn') + ' dr-game" data-a="start" data-m="sort"><span><b>Sort it!</b><small>' + gameHint(i, 'sort', 'Tap the right box') + '</small></span><em>' + (bs ? 'Best ' + clock(bs) : 'No best yet') + '</em></button>' +
+        '<button type="button" class="' + (lv.teach ? 'lz-ghost' : 'lz-btn') + ' dr-game" data-a="start" data-m="sort"><span><b>' + gname(i, 'sort') + '</b><small>' + gameHint(i, 'sort', lv.hint || 'Tap the right box') + '</small></span><em>' + (bs ? 'Best ' + clock(bs) : 'No best yet') + '</em></button>' +
         (lv.only === 'sort' ? '' : '<button type="button" class="' + (to ? 'lz-ghost' : 'lz-ghost is-locked') + ' dr-game" data-a="start" data-m="type"' + (to ? '' : ' aria-disabled="true"') + '><span><b>Type it!</b><small>' + (to ? gameHint(i, 'type', esc(cfg.typeHint || 'Type the answer')) : 'Opens after Sort it!') + '</small></span><em>' + (bt ? 'Best ' + clock(bt) : to ? 'No best yet' : LOCK) + '</em></button>') +
-        '</div><p class="lz-note">' + (i + 1 < L.length ? 'Sort it! with 80% right on the first try opens level ' + (i + 2) + '.' : 'Last level: everything mixed. Beat your time.') + '</p>';
+        '</div><p class="lz-note">' + (i + 1 < L.length ? 'Sort it! with 80% right on the first try opens level ' + (i + 2) + '.' : lv.note || 'Last level: everything mixed. Beat your time.') + '</p>';
       draw(h);
       var b = root.querySelector('.lz-btn'); if (b) b.focus();
       /* v3.9 auto Tabella (opt-in, cfg.autoTab; Italiano 1, Assunta Dec 12 2026): the first time a student opens a level, La Tabella opens
@@ -509,10 +553,12 @@
       draw(top('Level ' + (i + 1) + ' · Learn it! ' + (k + 1) + ' / ' + lv.teach.length, true) +
         stage(t.pose || 'present', esc(t.line)) +
         '<section class="dr-card dr-teach" lang="it">' + t.html + '</section>' +
-        (t.hear || t.clip ? '<button type="button" class="lz-ghost dr-hear" data-a="thear" data-k="' + k + '">' + (clipOK(t.clip) ? 'Play the song' : 'Hear it') + '</button>' : '') +
-        '<button type="button" class="lz-btn" data-a="' + (last ? 'lgo' : 'lnext') + '" data-k="' + (k + 1) + '">' + (last ? 'Sort it! &rsaquo;' : 'Avanti &rsaquo;') + '</button>');
+        (t.hear || t.clip ? '<button type="button" class="lz-ghost dr-hear" data-a="thear" data-k="' + k + '">' + (clipOK(t.clip) ? 'Play the song' : 'Hear it') + '</button>' : '') + (clipOK(t.clip) ? voBtn() : '') +
+        '<button type="button" class="lz-btn" data-a="' + (last ? 'lgo' : 'lnext') + '" data-k="' + (k + 1) + '">' + (last ? gname(i, 'sort') + ' &rsaquo;' : 'Avanti &rsaquo;') + '</button>');
       var b = root.querySelector('.lz-btn'); if (b) b.focus();
     }
+
+    function gname(i, mode) { return mode === 'type' ? 'Type it!' : L[i].game || 'Sort it!'; }   /* v3.13 */
 
     /* ------------------------------------------------ a round */
     var R0mode = 'sort';
@@ -522,6 +568,7 @@
     }
     function gameHint(i, mode, text) { var r = roundOf(i, mode); return r > 1 ? 'Round ' + r + ' · new questions' : text; }
     function deck(i) {
+      if (L[i].keep) return L[i].cards(R0mode, roundOf(i, R0mode));   /* v3.13: steps stay in order */
       var cards = shuffle(L[i].cards(R0mode, roundOf(i, R0mode)));
       cards.sort(function (a, b) { return (st.miss[b.key] || 0) - (st.miss[a.key] || 0); });   // missed before = first (random among ties)
       if (!cfg.pace || !cards.some(function (c) { return c.hard; })) return shuffle(cards.slice(0, ROUND));
@@ -593,17 +640,55 @@
       c.spot = at;
       lastSpot = at; c[key] = a;
     }
+    /* v3.13: Line up the song */
+    function playStep(c) {
+      var s = c.step, f = R.fb, whole = f && f.ok, n = s.n + (whole ? 1 : 0), dots = '';
+      for (var k = 0; k < s.parts; k++) dots += '<i class="' + (k < s.part ? 'on' : k === s.part ? 'cur' : '') + '"></i>';
+      draw(top('Level ' + (R.li + 1) + ' · ' + gname(R.li, 'sort'), true) +
+        '<div class="lz-dots" aria-hidden="true">' + dots + '</div>' +
+        '<div class="dr-hud"><span>' + (s.part + 1) + ' / ' + s.parts + '</span><span class="dr-clock" aria-label="Time">' + clock(Date.now() - R.t0) + '</span><span>' + esc(s.name) + '</span></div>' +
+        '<div class="dr-steps"><div style="display:grid;gap:10px"><section class="dr-card"><div class="dr-clip"><button type="button" class="lz-btn dr-play" data-a="clip">Play it</button><button type="button" class="lz-ghost dr-slow" data-a="slow" aria-pressed="' + (songRate < 1) + '">Slower</button></div>' + voBtn() + '</section>' +
+        '<ol class="dr-slots" lang="it">' + s.lines.map(function (w, i) { return '<li class="' + (i < n ? 'full' : i === n ? 'nx' : '') + '"><span>' + (i + 1) + '</span>' + (i < n ? esc(w) : '') + '</li>'; }).join('') + '</ol></div>' +
+        '<div style="display:grid;gap:10px"><p class="dr-ask">' + (n < s.lines.length ? 'Tap line ' + (n + 1) + '.' : 'You lined it up!') + '</p>' +
+        (whole && s.last ? '' : '<div class="dr-tiles" role="group" aria-label="The mixed-up lines">' + c.boxes.filter(function (b) { return !(whole && b === c.answer); }).map(function (b) {
+          return '<button type="button" lang="it" class="lz-opt' + (f && !f.ok && f.help && b === c.answer ? ' help' : f && !f.ok && !f.help && b === f.pick ? ' was' : '') + '" data-a="pick" data-v="' + esc(b) + '"' + (R.locked ? ' disabled' : '') + '>' + esc(b) + '</button>';
+        }).join('') + '</div>') +
+        (f && !f.ok ? '<div class="lz-fb pop" role="status"><span class="m">' + (f.help ? 'Line ' + (s.n + 1) + ' is the pink one. Tap it.' : 'Not that one yet. Listen again.') + '</span></div>' : '') +
+        (whole && s.last ? '<div class="lz-fb ok" role="status"><span class="a" lang="it">' + esc(f.head) + '</span></div><button type="button" class="lz-btn dr-next" data-a="next">Next</button>' : '') + '</div></div>');
+      var b = root.querySelector('.dr-next') || root.querySelector('.dr-tiles .help') || root.querySelector('.dr-tiles .lz-opt'); if (b && !b.disabled) b.focus({ preventScroll: true });
+      if (R.heard !== 'p' + s.part) { R.heard = 'p' + s.part; clip(c.clip); }   /* the part plays once when it opens */
+    }
+    function answerStep(c, v) {
+      var s = c.step, ok = v === c.answer;
+      if (ok) {
+        if (!c.tried) { R.first++; R.streak++; }
+        R.fb = { ok: true, head: pickOne(cfg.cheers), pick: v };
+        if (s.last) {
+          hush();
+          if (R.partHelp) { R.partHelp = false; ladder(); }   /* 2 easy cards after a part that needed the pink line */
+          R.locked = true; playStep(c); return;
+        }
+        R.locked = true; R.i++; R.fb = null; R.locked = false; playStep(R.q[R.i]);   /* the song keeps playing while they tap */
+      } else {
+        if (!c.tried && R.missed.indexOf(c.full) === -1) R.missed.push(c.full);
+        c.tried = (c.tried || 0) + 1; R.streak = 0;
+        R.fb = { ok: false, pick: v, help: c.tried > 1 }; if (c.tried > 1) R.partHelp = true;
+        if (c.tried === 1) clip(c.clip);
+        playStep(c);
+      }
+    }
     function play() {
+      if (R.q[R.i].step) { playStep(R.q[R.i]); return; }
       if (R.mixed !== R.i) { R.mixed = R.i; if (R.mode === 'sort' || R.q[R.i].ladder) arrange(R.q[R.i]); }
       var c = R.q[R.i], lv = L[R.li], n = done(), dots = '';
       for (var k = 0; k < R.main; k++) dots += '<i class="' + (k < n ? 'on' : k === n && !c.ladder && !c.again ? 'cur' : '') + '"></i>';
       var useBoxes = R.mode === 'sort' || c.ladder;
-      var h = top('Level ' + (R.li + 1) + ' · ' + (R.mode === 'sort' ? 'Sort it!' : 'Type it!'), true) +
+      var h = top('Level ' + (R.li + 1) + ' · ' + gname(R.li, R.mode), true) +
         '<div class="lz-dots" aria-hidden="true">' + dots + '</div>' +
         '<div class="dr-hud"><span>' + Math.min(n + 1, R.main) + ' / ' + R.main + '</span><span class="dr-clock" aria-label="Time">' + clock(Date.now() - R.t0) + '</span><span class="dr-streak">' + R.streak + ' di fila</span></div>' +
         '<section class="dr-card' + (c.ladder ? ' is-easy' : '') + '">' + (c.ladder ? '<small class="dr-kick dr-easy">Easy one · just for fun</small>' : c.again ? '<small class="dr-kick">Again' + (c.kick ? ' · ' + esc(c.kick) : '') + '</small>' : c.kick ? '<small class="dr-kick">' + esc(c.kick) + '</small>' : '') +
         (c.show ? '<div class="dr-word dsp" lang="it">' + esc(c.show) + '</div>' : '') +
-        (clipOK(c.clip) ? '<div class="dr-clip"><button type="button" class="lz-btn dr-play" data-a="clip">Play it</button><button type="button" class="lz-ghost dr-slow" data-a="slow" aria-pressed="' + (songRate < 1) + '">Slower</button></div>' : '') + (c.en ? '<div class="dr-en">' + esc(c.en) + '</div>' : '') + '</section>' +
+        (clipOK(c.clip) ? '<div class="dr-clip"><button type="button" class="lz-btn dr-play" data-a="clip">Play it</button><button type="button" class="lz-ghost dr-slow" data-a="slow" aria-pressed="' + (songRate < 1) + '">Slower</button></div>' + voBtn() : '') + (c.en ? '<div class="dr-en">' + esc(c.en) + '</div>' : '') + '</section>' +
         (c.ask ? '<p class="dr-ask">' + (useBoxes ? 'Tap ' : 'Type ') + c.ask + '</p>' : '');   /* v3.3: page-written direction (may hold <b>) */
       if (useBoxes) {
         var bx = c.ladder ? c.two : c.boxes;
@@ -628,16 +713,18 @@
     }
     function answer(v) {
       if (!R || R.locked || !norm(v)) return;
+      if (R.q[R.i].step) { answerStep(R.q[R.i], v); return; }
       var c = R.q[R.i], ok = c.accept.indexOf(norm(v)) !== -1 || c.accept.some(function (a) { return tidy(a) && tidy(a) === tidy(v); }), acc = false;
       if (!ok && bare(v) !== 'e' && c.accept.some(function (a) { return tidy(bare(a)) === tidy(bare(v)); })) { ok = true; acc = true; }   /* accent rule (Nov 11 2026): a missing accent is not wrong; e / è stays strict */
-      if (ok && cfg.quiet) hush(); else voice(c, c.say || c.full);   /* v3.12: quiet = a right answer is not played again */
+      var sung = ok && clipOK(c.after) && clip(c.after) ? 250 + (c.after[1] - c.after[0]) * 1000 / songRate : 0;   /* v3.13: the song sings the answer */
+      if (sung) ; else if (ok && cfg.quiet) hush(); else voice(c, c.say || c.full);   /* v3.12: quiet = a right answer is not played again */
       if (ok) {
         if (!c.again && !c.ladder) R.first++;
         R.streak++; R.missRun = 0;
         if (!c.ladder && st.miss[c.key]) { st.miss[c.key]--; if (st.miss[c.key] <= 0) delete st.miss[c.key]; }
         R.fb = { ok: true, head: pickOne(cfg.cheers), pick: v, acc: acc };
         R.locked = true; play();
-        if (!acc) W.setTimeout(function later() { if (helpAt) { W.setTimeout(later, 300); return; } advance(); }, 700);   /* waits while La Tabella is open */
+        if (!acc) W.setTimeout(function later() { if (helpAt) { W.setTimeout(later, 300); return; } advance(); }, Math.max(700, sung));   /* waits while La Tabella is open */
       } else {
         if (!c.ladder) {   /* an easy card never breaks the streak and is never counted */
           R.streak = 0; R.missRun++;
@@ -668,7 +755,7 @@
       coins = pay(coins); save();
       var perfect = R.first === R.main, nextOpen = li + 1 < L.length && open(li + 1);
       var nx = nextStep(li, R.mode, counts);
-      var h = top('Level ' + (li + 1) + ' · ' + (R.mode === 'sort' ? 'Sort it!' : 'Type it!'), true) +
+      var h = top('Level ' + (li + 1) + ' · ' + gname(li, R.mode), true) +
         '<div class="lz-big"><div class="lz-bust" role="img" aria-label="Prof. Lo So" ' + bust(counts ? pickOne(CHEER) : 'fist-forza') + '></div>' +
         '<h2 class="dsp">' + (perfect ? bravo() : counts ? 'Fatto!' : 'Quasi!') + ' ' + R.first + ' / ' + R.main + '</h2>' +
         '<p>' + (counts ? 'Right on the first try: ' + pct + '%' : pct + '% right on the first try. 80% opens the next level. Ancora una volta!') + '</p>' +
@@ -687,11 +774,11 @@
     /* v3.5: what comes after a round (Assunta, Dec 11 2026) */
     function nextStep(li, mode, counts) {
       if (mode === 'sort' && L[li].only !== 'sort') return { label: 'Type it!', go: function () { sel = li; start('type'); } };
-      if (!passed(li)) return { label: 'Sort it! again', go: function () { sel = li; start('sort'); } };
+      if (!passed(li)) return { label: gname(li, 'sort') + ' again', go: function () { sel = li; start('sort'); } };
       if (li + 1 < L.length) {
         var nl = L[li + 1];
         if (nl.teach && !st.done[gid(li + 1, 'learn')]) return { label: 'Level ' + (li + 2) + ' · Learn it!', go: function () { learn(li + 1, 0); } };
-        return { label: 'Level ' + (li + 2) + ' · Sort it!', go: function () { sel = li + 1; start('sort'); } };
+        return { label: 'Level ' + (li + 2) + ' · ' + gname(li + 1, 'sort'), go: function () { sel = li + 1; start('sort'); } };
       }
       return { label: 'My work', go: function () { work(true); } };
     }
@@ -732,7 +819,7 @@
         'Levels passed: ' + passedN + ' of ' + L.length, 'Rounds today: ' + rows.length];
       rows.forEach(function (e) {
         var fast = e.ms < e.of * (e.m === 'sort' ? 1000 : 1500)   /* includes the 0.7 s pause after each right answer */, bad = e.h !== seal(e);
-        lines.push(e.t + ' · Level ' + e.lv + ' · ' + (e.m === 'sort' ? 'Sort it!' : 'Type it!') + ' · ' + e.ok + '/' + e.of + ' · ' + Math.round(100 * e.ok / e.of) + '% · ' + clock(e.ms) +
+        lines.push(e.t + ' · Level ' + e.lv + ' · ' + (L[e.lv - 1] ? gname(e.lv - 1, e.m) : e.m === 'sort' ? 'Sort it!' : 'Type it!') + ' · ' + e.ok + '/' + e.of + ' · ' + Math.round(100 * e.ok / e.of) + '% · ' + clock(e.ms) +
           (fast ? ' · ⚠ very fast' : '') + (bad ? ' · ⚠ changed' : '') + (e.pv ? ' · TEACHER PREVIEW' : ''));
       });
       var body = lines.join('\n');
@@ -797,6 +884,7 @@
       else if (a === 'next') advance();
       else if (a === 'help') helpOpen(sel != null && L[sel] && L[sel].tab ? L[sel].tab : 0);   /* v3.9: opens at the current level's card when the page sets lv.tab */
       else if (a === 'hear') { if (R && R.q) voice(R.q[R.i], R.q[R.i].say || R.q[R.i].full); }
+      else if (a === 'vo') voTap();
       else if (a === 'clip') { if (R && R.q) clip(R.q[R.i].clip); }
       else if (a === 'slow') { songRate = songRate < 1 ? 1 : 0.75; b.setAttribute('aria-pressed', String(songRate < 1)); if (R && R.q) clip(R.q[R.i].clip); }
       else if (a === 'acc') { var i = root.querySelector('#dr-in'); if (i) { i.value += b.getAttribute('data-v'); i.focus(); } }

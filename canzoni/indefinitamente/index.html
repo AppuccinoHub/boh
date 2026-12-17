@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<!-- BOH · Italiano 2 · Unità 6 Bonus · Indefinitamente (the un / uno / una / un' song): listen, dictation, Botta e risposta, fill in the song, line up the song (boh-drill-v3.13). Boh. Created by Assunta Scotto, 2026. Original work: song, lyrics and unit. (c) 2026 Assunta Scotto. All rights reserved. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="author" content="Assunta Scotto">
+<meta name="copyright" content="(c) 2026 Assunta Scotto. All rights reserved.">
+<title>Boh · Indefinitamente</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F7F4EE">
+<link rel="icon" href="../../assets/bc.svg">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<script>/* needs a Boh first */(function(){try{var p=JSON.parse(localStorage.getItem('boh_profile_v1')||'null');if(!(p&&p.bohBase&&p.bohName))location.replace('../../?next=italiano2');var t=localStorage.getItem('boh_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Manrope:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="../../assets/lezione.css?v=202610072330">
+<style>
+/* Same drill-only pieces as drills/articoli (copied, Dec 7 2026), plus the Learn it! cards (dr-teach, ft-*). */
+.dr .lz-stage .lz-bub b{font-weight:800}
+.dr-map{grid-auto-flow:row}
+.dr-map .lz-part.lock{cursor:not-allowed}
+.dr-games{display:flex;flex-direction:column;gap:10px}
+.dr-game{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;min-height:64px;padding:12px 18px;border-radius:18px}
+.dr-game span{display:flex;flex-direction:column;line-height:1.15}
+.dr-game b{font-size:19px;font-weight:800}
+.dr-game small{font-size:13px;font-weight:700;opacity:.9}
+.dr-game em{font-style:normal;font-size:14px;font-weight:800;white-space:nowrap}
+.dr-game.is-locked{opacity:.6;cursor:not-allowed}
+.dr-hud{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:800;color:var(--mut)}
+.dr-clock{color:var(--prog);font-variant-numeric:tabular-nums}
+.dr-streak{color:var(--pop)}
+.dr-card{border-radius:18px;border:2px solid var(--line);background:var(--card);padding:22px 14px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.dr-card.is-easy{border-color:var(--ok-line)}
+.dr-kick{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:800}
+.dr-easy{color:var(--ok-text)}
+.dr-word{font-size:40px;font-weight:800;line-height:1.1;word-break:break-word}
+.dr-en{font-size:15px;color:var(--mut);font-weight:700}
+.dr-boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dr-boxes.n3{grid-template-columns:1fr}
+.dr-boxes.is-wide{grid-template-columns:1fr;font-size:21px}.dr-boxes.is-wide .dr-box{min-height:58px;padding:12px 34px}
+@media (max-width:799px) and (max-height:700px){.dr-boxes.is-wide{gap:7px;font-size:19px}.dr-boxes.is-wide .dr-box{min-height:46px;padding:6px 30px}}
+@media (min-width:800px){.dr-boxes.is-wide{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dr-boxes.n3 .dr-box{min-height:60px}
+.dr-boxes{font-size:24px}
+.dr-box{position:relative;min-height:72px}
+.dr-k{position:absolute;top:5px;left:9px;font-size:12px;font-weight:700;color:var(--mut)}
+.dr-box.ok .dr-k,.dr-box.pop .dr-k{color:inherit}
+.dr-type{display:flex;flex-direction:column;gap:8px}
+.dr-type label{font-size:15px;font-weight:800}
+.dr-row{flex-wrap:nowrap}
+.dr-row{font-size:24px}
+.dr-row .lz-in{flex:1;min-width:0}
+.dr-row .dr-go{font-size:18px}
+.dr-row .dr-go{flex:none;min-width:104px}
+.dr-acc{display:flex;gap:8px;flex-wrap:wrap}
+.dr-acc .dr-ac{flex:none;min-width:48px;min-height:48px;padding:6px 10px;font-size:20px}
+.dr-miss{display:block;font-size:16px;font-weight:700;line-height:1.4}
+.dr .lz-big{flex:none;padding-top:6px}
+/* the sing-along line inside Prof. Lo So bubble (copied from the drill pages) */
+.ft-sing{display:block;margin-top:6px;font-weight:800;color:var(--pop)}
+.dr-teach{gap:10px;padding:18px 14px}
+.ft-big{font-size:30px;font-weight:800;line-height:1.25}
+.ft-big b,.ft-tab b,.ft-chant b{color:var(--pop)}
+.ft-big s{opacity:.45}
+.ft-tab{border-collapse:collapse;font-size:22px;font-weight:700;width:100%;max-width:340px}
+.ft-tab td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left}
+.ft-tab td:first-child{color:var(--mut);font-size:17px;width:38%}
+.ft-chant{font-size:32px;font-weight:800;line-height:1.35}
+.ft-note{font-size:16px;font-weight:700;color:var(--mut)}
+.dr-hear{min-height:52px}
+@media (max-width:360px){.dr-word{font-size:34px}.dr-boxes{font-size:20px}.dr-box{min-height:64px}.dr-boxes.n3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* The song lines on the Learn it! cards light up while they are sung */
+.ly-sec{margin:0 0 4px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:800}
+.ly{margin:0;font-size:22px;font-weight:800;line-height:1.35}
+.ly b{color:var(--pop)}
+@media (prefers-reduced-motion:reduce){[data-at]{transition:none!important;transform:none!important}}
+</style>
+</head>
+<body>
+<div id="lz"></div>
+<noscript>Boh needs JavaScript turned on.</noscript>
+<script src="../../assets/bohvoice.js?v=202610201500"></script>
+<script src="../../assets/bohdrill.js?v=202612170500"></script>
+<script>
+/* Italiano 2 · Unità 6 · Bonus · Indefinitamente (the un / uno / una / un' song). Boh. Created by Assunta Scotto, 2026.
+   Original work: song, lyrics and unit (c) 2026 Assunta Scotto. All rights reserved. Song made by Assunta Scotto on a paid Suno plan.
+   Order (Assunta, Dec 11 + 17 2026): listen, dictation un · uno, dictation una · un', Botta e risposta, fill in the song, line up the song.
+   Built on the shared drill engine (assets/bohdrill.js v3.13): every card plays its own line of the song; no new Sara recordings are needed.
+   zaino, amico / amica and penna are allowed in the two song tiles only (Assunta, Dec 11 2026). */
+
+/* The song's lines, in the order of the written lyrics. */
+var LINES = [
+  "Un libro.",
+  "Uno zaino.",
+  "Una pizza.",
+  "Un’amica.",
+  "Four little words.",
+  "A or an.",
+  "Pronti?",
+  "Andiamo!",
+  "Indefinitamente,",
+  "Un gelato, uno studente,",
+  "Una pizza, un’amica,",
+  "Alza il volume della musica!",
+  "Un, uno, una, let's go!",
+  "Maschile, femminile, now I know!",
+  "Un, uno, una, ancora!",
+  "Indefinitamente, canta ora!",
+  "Un telefono, un messaggio,",
+  "Un panino, un viaggio.",
+  "Un ragazzo, un fratello,",
+  "Un cappello, un ombrello.",
+  "Un cane, un gatto,",
+  "Un gelato al cioccolato.",
+  "Un amico, un italiano,",
+  "Un computer, un divano.",
+  "Maschile? Di solito UN!",
+  "Before a vowel? Still UN!",
+  "Keep it simple, keep it clean,",
+  "UN is usually all you need!",
+  "Uno zaino, uno studente,",
+  "Uno sport, naturalmente.",
+  "Uno zio, uno specchio,",
+  "Uno smartphone, uno scherzo.",
+  "S plus consonant,",
+  "Or the letter Z,",
+  "UNO, UNO,",
+  "That's what you need!",
+  "Indefinitamente,",
+  "Un gelato, uno studente,",
+  "Una pizza, un’amica,",
+  "Alza il volume della musica!",
+  "Un, uno, una, let's go!",
+  "Maschile, femminile, now I know!",
+  "Un, uno, una, ancora!",
+  "Indefinitamente, canta ora!",
+  "Una felpa, una maglietta,",
+  "Una borsa, una bicicletta.",
+  "Una casa, una cucina,",
+  "Una scuola, una piscina.",
+  "Una penna, una matita,",
+  "Una foto, una partita.",
+  "Una canzone, una lezione,",
+  "Una festa, una stagione.",
+  "Femminile, consonante?",
+  "UNA, UNA, va davanti!",
+  "Feminine word? Listen up!",
+  "Before a consonant, UNA!",
+  "Un amico.",
+  "Un’amica.",
+  "Un italiano.",
+  "Un’italiana.",
+  "Same little sound,",
+  "Different way to write.",
+  "Look at the word,",
+  "Get it right!",
+  "Un’arancia, un’insalata,",
+  "Un’idea, un’entrata.",
+  "Un’estate, un’emozione,",
+  "Un’ora di lezione.",
+  "Feminine vowel?",
+  "Drop the A!",
+  "Add that little mark,",
+  "You're on your way!",
+  "Masculine UN?",
+  "Leave it alone!",
+  "Feminine vowel?",
+  "Now you know!",
+  "Libro!",
+  "Un libro!",
+  "Zaino!",
+  "Uno zaino!",
+  "Pizza!",
+  "Una pizza!",
+  "Amica!",
+  "Un’amica!",
+  "Gatto!",
+  "Un gatto!",
+  "Sport!",
+  "Uno sport!",
+  "Festa!",
+  "Una festa!",
+  "Arancia!",
+  "Un’arancia!",
+  "Un libro, uno zaino!",
+  "Una pizza, un’amica!",
+  "Un libro, uno zaino!",
+  "Una pizza, un’amica!",
+  "Indefinitamente,",
+  "Un gelato, uno studente,",
+  "Una pizza, un’amica,",
+  "Alza il volume della musica!",
+  "Un, uno, una, let's go!",
+  "Maschile, femminile, now I know!",
+  "Un, uno, una, ancora!",
+  "Indefinitamente, canta ora!",
+  "Un libro.",
+  "Uno zaino.",
+  "Una pizza.",
+  "Un’amica.",
+  "On repeat.",
+  "On repeat.",
+  "Indefinitamente!"
+];
+/* When each line starts, in hundredths of a second. Measured from the singing itself on December 17, 2026. */
+var TIMES = 'IND1:206,406,534,654,786,1130,1238,1442,1886,2078,2314,2506,2802,2994,3250,3458,3874,4082,4314,4530,4778,4970,5194,5418,5650,5840,6074,6298,6538,6762,6980,7190,7450,7682,7906,8022,8334,8518,8754,8954,9242,9434,9690,9898,10306,10530,10754,10970,11194,11418,11620,11858,12114,12298,12506,12714,12986,13094,13194,13298,13394,13506,13642,13738,13858,14082,14298,14546,14770,14898,14994,15106,15218,15338,15442,15570,15676,15762,15842,15906,16018,16090,16170,16242,16338,16386,16458,16514,16614,16682,16770,16852,17418,17630,17866,18074,18322,18498,18730,18930,19218,19410,19658,19866,20076,20170,20290,20402,20550,20768,21250';
+var SONG_END = 222.2;
+var T = TIMES.replace(/^IND1:/, '').split(',').map(function (v) { return parseInt(v, 10) / 100; });
+/* music only after these lines: stop when the singing stops */
+var CUT = { 7: 16.4, 91: 170.2 };
+/* one line: from just before its start to just before the next line */
+function span(k) { return [Math.max(0, T[k] - 0.08), CUT[k] || (k + 1 < T.length ? T[k + 1] - 0.02 : SONG_END)]; }
+function line(k) { return span(k); }
+function part(a, b) { return [span(a)[0], span(b)[1]]; }
+/* Learn it! karaoke: the lines of one part light up while they are sung */
+function sing(a, b, title) {
+  var h = '<p class="ly-sec">' + title + '</p>';
+  for (var k = a; k <= b; k++) { var x = span(k); h += '<p class="ly" data-at="' + x[0] + '" data-to="' + (x[1] + 0.02) + '">' + LINES[k].replace(/\b(Un[oa]?|UN[OA]?|un[oa]?)\b(’?)/g, '<b>$1$2</b>') + '</p>'; }
+  return h;
+}
+function mix(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+var ART = ['un', 'uno', 'una', "un'"];
+function put(art, noun) { return art === "un'" ? "un'" + noun : art + ' ' + noun; }
+function notIn(list, x) { return list.filter(function (y) { return y !== x; }); }
+function other(art) { return mix(notIn(ART, art))[0]; }
+var TIP = {
+  un: 'un: most boy words, even before a vowel. un libro, un amico.',
+  uno: 'uno: a boy word with z or s + consonant. uno zaino, uno studente.',
+  una: 'una: a girl word that starts with a consonant. una pizza, una penna.',
+  "un'": "un': a girl word that starts with a vowel. Drop the a, add the mark. un'amica."
+};
+
+/* ---- Round 1: the cards approved on December 11, 2026 ---- */
+/* Level 1 · Listen: noun, English, article, line of the song */
+var WORDS = [['libro', 'book', 'un', 0], ['zaino', 'backpack', 'uno', 1], ['pizza', 'pizza', 'una', 2], ['amica', 'friend (girl)', "un'", 3],
+  ['gelato', 'ice cream', 'un', 9], ['studente', 'student', 'uno', 9], ['ragazzo', 'boy', 'un', 18], ['fratello', 'brother', 'un', 18],
+  ['cane', 'dog', 'un', 20], ['gatto', 'cat', 'un', 20], ['amico', 'friend (boy)', 'un', 22], ['italiano', 'Italian (boy)', 'un', 22],
+  ['sport', 'sport', 'uno', 29], ['zio', 'uncle', 'uno', 30], ['casa', 'house', 'una', 46], ['scuola', 'school', 'una', 47],
+  ['penna', 'pen', 'una', 48], ['matita', 'pencil', 'una', 48], ['italiana', 'Italian (girl)', "un'", 59], ['insalata', 'salad', "un'", 64],
+  ['estate', 'summer', "un'", 66], ['ora', 'hour', "un'", 67]].map(function (x) { return { n: x[0], en: x[1], a: x[2], k: x[3] }; });
+function word(n) { return WORDS.filter(function (w) { return w.n === n; })[0]; }
+/* a round of Level 1: 12 words, 3 for each little word, so no answer comes up more than the others */
+function even() { var out = []; ART.forEach(function (a) { out = out.concat(mix(WORDS.filter(function (w) { return w.a === a; })).slice(0, 3)); }); return out; }
+/* a typed or tapped article */
+function art(key, kick, show, en, ask, a, full, k) {
+  return { key: key, kick: kick, show: show, en: en, ask: ask, answer: a, boxes: mix(ART), two: mix([a, other(a)]), accept: [a], full: full, clip: line(k), tip: TIP[a] };
+}
+function L1() { return even().map(function (w) { return art('c:' + w.n, 'Listen', '___ ' + w.n, w.en, 'the article you hear.', w.a, put(w.a, w.n), w.k); }); }
+/* one card with up to 4 choices; wrong() gives every wrong choice, 3 are picked fresh each time */
+function pick4(key, kick, show, en, ask, right, wrong, full, k, tip, wide) {
+  function fresh() { return mix([right].concat(mix(wrong()).slice(0, 3))); }
+  return { key: key, kick: kick, show: show, en: en, ask: ask, answer: right, boxes: fresh(), fresh: fresh, wide: !!wide, two: mix([right, mix(wrong())[0]]), accept: [right], full: full, clip: line(k), tip: tip };
+}
+/* Levels 2 and 3 · Dettato: choices only, 4 each time (Assunta, Dec 15 2026). Every wrong choice has the same words with a wrong article. */
+function wrongs(list) {   /* [[article, noun], ...] -> the line with one or two wrong articles */
+  var out = [];
+  list.forEach(function (x, i) { notIn(ART, x[0]).forEach(function (a) { out.push(list.map(function (y, j) { return put(i === j ? a : y[0], y[1]); }).join(', ')); }); });
+  return out;
+}
+function dict(list, k) {
+  var text = list.map(function (x) { return put(x[0], x[1]); }).join(', ');
+  return pick4('w:' + text, 'Dettato', '', '', 'what you hear.', text, function () { return wrongs(list); }, text, k, TIP[list[list.length - 1][0]], true);
+}
+function order(text, wrong, k, tip) { return pick4('w:' + text, 'Dettato', '', '', 'what you hear.', text, function () { return wrong; }, text, k, tip, true); }
+var D2 = [[[['un', 'libro']], 0], [[['uno', 'zaino']], 1], [[['un', 'gelato'], ['uno', 'studente']], 9], [[['un', 'ragazzo'], ['un', 'fratello']], 18],
+  [[['un', 'cane'], ['un', 'gatto']], 20], [[['un', 'amico'], ['un', 'italiano']], 22], [[['uno', 'zaino'], ['uno', 'studente']], 28]];
+var D3 = [[[['una', 'pizza']], 2], [[["un'", 'amica']], 3], [[['una', 'pizza'], ["un'", 'amica']], 10], [[['una', 'penna'], ['una', 'matita']], 48],
+  [[['un', 'amico']], 56], [[["un'", 'italiana']], 59], [[["un'", 'ora di lezione']], 67]];
+function dicts(D) { return D.map(function (x) { return dict(x[0], x[1]); }); }
+function L2() { return dicts(D2).concat([order("un, uno, una, let's go", ["un, una, uno, let's go", "uno, un, una, let's go", "una, uno, un, let's go", "uno, una, un, let's go"], 12, 'The order of the song: un, uno, una.')]); }
+function L3() { return dicts(D3); }
+/* Level 4 · Botta e risposta: the song calls the word, the student answers, the song sings the answer (c.after) */
+var CALLS = [['libro', 'book', 'un', 76], ['zaino', 'backpack', 'uno', 78], ['pizza', 'pizza', 'una', 80], ['amica', 'friend (girl)', "un'", 82],
+  ['gatto', 'cat', 'un', 84], ['sport', 'sport', 'uno', 86], ['festa', 'party', 'una', 88], ['arancia', 'orange (the fruit)', "un'", 90]].map(function (x) { return { n: x[0], en: x[1], a: x[2], k: x[3] }; });
+function Cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+function L4() {
+  return CALLS.map(function (w) {
+    var full = put(w.a, w.n);
+    return { key: 'b:' + w.n, kick: 'The song says', show: Cap(w.n) + '!', en: w.en, ask: 'it with its article.', answer: full, boxes: mix(ART.map(function (a) { return put(a, w.n); })),
+      two: mix([full, put(other(w.a), w.n)]), accept: [full], full: full, clip: line(w.k), after: line(w.k + 1), tip: TIP[w.a] };
+  });
+}
+/* Level 5 · Fill in the song: one article is missing */
+var GAPS = [['un', 'gelato', 'uno', 'studente', 9], ['una', 'pizza', "un'", 'amica', 10], ['un', 'telefono', 'un', 'messaggio', 16], ['uno', 'zaino', 'uno', 'studente', 28],
+  ['uno', 'zio', 'uno', 'specchio', 30], ['uno', 'smartphone', 'uno', 'scherzo', 31], ['una', 'casa', 'una', 'cucina', 46], ['una', 'penna', 'una', 'matita', 48], ['una', 'festa', 'una', 'stagione', 51],
+  ["un'", 'estate', "un'", 'emozione', 66], ['un', 'libro', 'uno', 'zaino', 92]];
+function gap(g, second) {
+  var a = second ? g[2] : g[0], full = put(g[0], g[1]) + ', ' + put(g[2], g[3]), n = second ? g[3] : g[1];
+  var blank = a === "un'" ? '___' + n : '___ ' + n;
+  return art('g:' + g[4] + (second ? 'b' : 'a'), 'Fill in the song', second ? put(g[0], g[1]) + ', ' + blank : blank + ', ' + put(g[2], g[3]), '', 'the missing article.', a, full, g[4]);
+}
+function single(show, a, full, k) { return art('g:' + k, 'Fill in the song', show, '', 'the missing article.', a, full, k); }
+function L5() {
+  return [gap(GAPS[0]), gap(GAPS[0], true), gap(GAPS[1]), gap(GAPS[1], true), gap(GAPS[2]), gap(GAPS[3]), gap(GAPS[4]), gap(GAPS[6]), gap(GAPS[7]), gap(GAPS[8], true),
+    single('___ amico', 'un', 'un amico', 56), single('___italiana', "un'", "un'italiana", 59), gap(GAPS[9]), single('___ora di lezione', "un'", "un'ora di lezione", 67), gap(GAPS[10], true)];
+}
+
+/* ---- Rounds 2 and 3 (as in Adesso lo so!, Assunta, Dec 16 2026): each replay asks a new kind of question, with the same words and lines.
+   Round 2 = the word is missing. Round 3 = Which one is right? / fix the mistake. From round 4 on = a mix of all three. ---- */
+function noun(list, w, show, full, k) {   /* the article is there, the noun is missing: no other choice takes that article */
+  return pick4('w2:' + w.n + show, 'Which word?', show, '', 'the word you hear.', w.n, function () { return list.filter(function (x) { return x.a !== w.a; }).map(function (x) { return x.n; }); }, full, k, TIP[w.a]);
+}
+function right(list, w, k) {   /* only one pair is right */
+  return pick4('r3:' + w.n, 'Which one is right?', '', '', 'the only right one.', put(w.a, w.n), function () {
+    return list.filter(function (x) { return x.n !== w.n; }).map(function (x) { return put(other(x.a), x.n); }); }, put(w.a, w.n), k, TIP[w.a], true);
+}
+function fix(w, k) { var bad = mix(notIn(['un', 'uno', 'una'], w.a))[0]; return art('t3:' + w.n, 'Fix the mistake', put(bad, w.n), w.en || '', 'the right article for <b>' + w.n + '</b>.', w.a, put(w.a, w.n), k); }
+function nounsOf(D) { var out = []; D.forEach(function (d) { d[0].forEach(function (x) { out.push({ n: x[1], a: x[0], k: d[1], full: d[0].map(function (y) { return put(y[0], y[1]); }).join(', '), list: d[0] }); }); }); return out; }
+/* a dictation line with its last noun missing */
+function lastNoun(D) {
+  return D.map(function (d) { var l = d[0], x = l[l.length - 1], w = { n: x[1], a: x[0] }, full = l.map(function (y) { return put(y[0], y[1]); }).join(', ');
+    return noun(WORDS, w, l.slice(0, -1).map(function (y) { return put(y[0], y[1]); }).concat(put(x[0], '___')).join(', '), full, d[1]); });
+}
+var R2 = {
+  L1: function (mode) {
+    if (mode === 'type') return GAPS.slice(0, 2).concat([GAPS[7]]).reduce(function (o, g) { return o.concat([gap(g), gap(g, true)]); }, []).concat([fixless('cane', 'gatto', 20), fixless('ragazzo', 'fratello', 18), fixless('amico', 'italiano', 22), gap(GAPS[3]), single('___italiana', "un'", "un'italiana", 59), single('___ora di lezione', "un'", "un'ora di lezione", 67)]);
+    return even().map(function (w) { return noun(WORDS, w, put(w.a, '___'), put(w.a, w.n), w.k); });
+  },
+  L2: function () { return lastNoun(D2).concat([pick4('w2:order', 'Which word?', "un, ___, una, let's go", '', 'the word you hear.', 'uno', function () { return ['un', 'una', "un'"]; }, "un, uno, una, let's go", 12, 'The order of the song: un, uno, una.')]); },
+  L3: function () { return lastNoun(D3); },
+  L4: function (mode) {
+    return CALLS.map(function (w) {
+      return mode === 'type' ? art('t2:' + w.n, 'Sing it back', (w.a === "un'" ? '___' : '___ ') + w.n + '!', w.en, 'the article you hear.', w.a, put(w.a, w.n), w.k + 1)
+        : noun(CALLS, w, put(w.a, '___') + '!', put(w.a, w.n), w.k + 1); });
+  },
+  L5: function (mode) {
+    if (mode === 'type') { var ws = even(), more = mix(WORDS.filter(function (w) { return ws.indexOf(w) === -1; })).slice(0, 3); return ws.concat(more).map(function (w) { return fix(w, w.k); }); }
+    return GAPS.map(function (g) { var two = Math.random() < 0.5, w = two ? { n: g[3], a: g[2] } : { n: g[1], a: g[0] }, full = put(g[0], g[1]) + ', ' + put(g[2], g[3]);
+      return noun(WORDS, w, two ? put(g[0], g[1]) + ', ' + put(g[2], '___') : put(g[0], '___') + ', ' + put(g[2], g[3]), full, g[4]); })
+      .concat([noun(WORDS, word('italiana'), "un'___", "un'italiana", 59), noun(WORDS, word('amico'), 'un ___', 'un amico', 56), noun(WORDS, word('ora'), "un'___ di lezione", "un'ora di lezione", 67), noun(WORDS, word('insalata'), "un'arancia, un'___", "un'arancia, un'insalata", 64)]);
+  }
+};
+/* both words take un: the second article is missing */
+function fixless(a, b, k) { return art('t2:' + b, 'Finish the line', put('un', a) + ', ___ ' + b, '', 'the missing article.', 'un', put('un', a) + ', ' + put('un', b), k); }
+var R3 = {
+  L1: function (mode) { return even().map(function (w) { return mode === 'type' ? fix(w, w.k) : right(WORDS, w, w.k); }); },
+  L2: function () { return nounsOf(D2).slice(0, 3).concat(nounsOf(D2).slice(4, 8)).concat(nounsOf(D2).slice(11, 12)).map(function (w) { return right(WORDS, w, w.k); }); },
+  L3: function () { return nounsOf(D3).filter(function (w, i, l) { return l.map(function (x) { return x.n; }).indexOf(w.n) === i; }).map(function (w) { return right(WORDS, w, w.k); }); },
+  L4: function (mode) { return CALLS.map(function (w) { return mode === 'type' ? fix(w, w.k + 1) : right(CALLS, w, w.k + 1); }); },
+  L5: function (mode) {
+    if (mode === 'type') return GAPS.map(function (g, i) { return gap(g, i !== 8 && i !== 10 && i !== 1 && i !== 0); }).concat([gap(GAPS[0], true), single('___ amico', 'un', 'un amico', 56), single('___insalata', "un'", "un'arancia, un'insalata", 64), single('___ora di lezione', "un'", "un'ora di lezione", 67)]);
+    return mix(D2.slice(2).concat(D3.slice(2, 4))).map(function (d) { var c = dict(d[0], d[1]); c.key = 'r3l:' + c.answer; c.kick = 'Which one is right?'; c.ask = 'the only right line.'; return c; }).concat(even().filter(function (w, i) { return i % 3; }).map(function (w) { return right(WORDS, w, w.k); }));
+  }
+};
+/* the level's cards for this round */
+function rounds(id, first) {
+  return function (mode, round) {
+    if (!round || round === 1) return first();
+    if (round === 2) return R2[id](mode);
+    if (round === 3) return R3[id](mode);
+    var one = first(), seen = {};
+    return mix(one.concat(R2[id](mode), R3[id](mode))).filter(function (c) { return !seen[c.key] && (seen[c.key] = 1); }).slice(0, Math.min(15, one.length));
+  };
+}
+
+/* ---- Level 6 · Line up the song (Assunta, Dec 17 2026, approved mockup): 3 short parts, easy to harder. given = lines already placed, extra = a line that is not sung there ---- */
+var SETS = [
+  [['The intro', 0, 1], ['The chorus', 8, 0], ['Listen closely', 56, 0, 'Uno studente.']],
+  [['Verse 1', 20, 1], ['Verse 2', 44, 0], ['Listen closely', 64, 0, 'Una pizza.']],
+  [['Verse 1', 16, 1], ['Pre-chorus', 28, 0], ['Verse 2', 48, 0, 'Uno zaino.']]
+];
+var lastFirst = -1;
+function clean(k) { return LINES[k].replace(/,$/, ''); }
+function deal(lines, given, extra) {   /* never in song order, and the next right line is never where the last part's was */
+  var l = lines.slice(given).concat(extra ? [extra] : []), m, n = 0;
+  do { m = mix(l); } while (n++ < 60 && (m.join('|') === l.join('|') || m.indexOf(l[0]) === lastFirst));
+  lastFirst = m.indexOf(l[0]); return m;
+}
+function lineUp(mode, round) {
+  var r = round || 1, set = r <= 3 ? SETS[r - 1] : [0, 1, 2].map(function (i) { return mix(SETS.map(function (s) { return s[i]; }))[0]; }), out = [];
+  set.forEach(function (p, i) {
+    var lines = [0, 1, 2, 3].map(function (j) { return clean(p[1] + j); });
+    var boxes = deal(lines, p[2], p[3]);
+    for (var n = p[2]; n < 4; n++) {
+      out.push({ key: 'l:' + p[1] + ':' + n, answer: lines[n], accept: [lines[n]], full: lines[n], boxes: boxes.slice(), clip: part(p[1], p[1] + 3), tip: '',
+        step: { part: i, parts: set.length, name: p[0], lines: lines, n: n, last: n === 3 } });
+      boxes = boxes.filter(function (b) { return b !== lines[n]; });
+    }
+  });
+  return out;
+}
+
+function song(a, b, title, line1) { return { line: line1, pose: 'mic', html: sing(a, b, title), clip: part(a, b), hear: '' }; }
+var LEVELS = [
+  { id: 'i1', name: 'Listen', label: 'Type the article you hear', rule: 'Listen. Which one do you hear: <b>un · uno · una · un\'</b>?', cards: rounds('L1', L1),
+    teach: [song(0, 7, 'Intro', 'Canta con me! Watch the little word.'), song(8, 15, 'Chorus', 'Four little words: un, uno, una, un\'.')] },
+  { id: 'i2', name: 'Dettato · un · uno', only: 'sort', rule: 'Listen. Tap <b>Play it</b> as many times as you want. <b>Slower</b> helps.', cards: rounds('L2', L2),
+    teach: [song(16, 23, 'Verse 1', 'Boy words: un, almost always.'), song(24, 31, 'Pre-chorus', 'z or s + consonant: uno!')] },
+  { id: 'i3', name: 'Dettato · una · un\'', only: 'sort', rule: 'Listen for <b>una</b> and <b>un\'</b>.', cards: rounds('L3', L3),
+    teach: [song(44, 51, 'Verse 2', 'Girl word, consonant: una.'), song(56, 63, 'Bridge', 'Same little sound, different way to write.'), song(64, 67, 'Bridge', 'Same little sound, different way to write.')] },
+  { id: 'i4', name: 'Botta e risposta', label: 'Type the article and the word', rule: 'The song says the word. You say it with <b>un · uno · una · un\'</b>!', cards: rounds('L4', L4),
+    teach: [song(76, 83, 'Call and response', 'The song says the word. You say it with its article!'), song(84, 91, 'Call and response', 'The song says the word. You say it with its article!')] },
+  { id: 'i5', name: 'Fill in the song', label: 'Type the missing article', rule: 'Listen to the line, then fill in what is missing.', cards: rounds('L5', L5),
+    teach: [song(96, 103, 'Final chorus', 'Indefinitamente, canta ora!')] },
+  { id: 'i6', name: 'Line up the song!', only: 'sort', keep: true, game: 'Line it up!', hint: '3 short parts', note: 'Last level. Listen as many times as you want.', rule: 'Listen, then tap the lines in order.', cards: lineUp,
+    teach: [song(0, 3, 'Part 1 · The intro', 'Listen and follow.'), song(8, 11, 'Part 2 · The chorus', 'Listen and follow.'), song(56, 59, 'Part 3 · Listen closely', 'Listen and follow.')] }
+];
+
+/* La Tabella · help chart (full uno list, as on Assunta's Gli articoli Tabella) */
+var HELP = [
+  { title: 'A / an', pose: 'present',
+    html: '<table class="dr-tab-t"><thead><tr><th></th><th>when</th><th>in the song</th></tr></thead><tbody>' +
+      '<tr><th>un</th><td>most boy words, even before a vowel</td><td><b>un</b> libro, <b>un</b> amico</td></tr>' +
+      '<tr><th>uno</th><td>s + consonant, z, gn, ps, x, y</td><td><b>uno</b> zaino, <b>uno</b> studente</td></tr>' +
+      '<tr><th>una</th><td>girl word, consonant next</td><td><b>una</b> pizza, <b>una</b> penna</td></tr>' +
+      "<tr><th>un'</th><td>girl word, vowel next</td><td><b>un'</b>amica, <b>un'</b>ora</td></tr></tbody></table>",
+    line: 'S plus consonant, or the letter Z: <b>uno</b>! Feminine vowel? Drop the A!' }
+];
+/* Win Ladder easy cards: two choices, the four words of the intro and the chorus */
+function easy() { return ['libro', 'zaino', 'pizza', 'amica', 'gelato'].map(function (n) { var w = word(n); return art('c:' + n, 'Listen', '___ ' + n, w.en, 'the article you hear.', w.a, put(w.a, n), w.k); }); }
+BohDrill.mount(document.getElementById('lz'), {
+  key: 'boh_song_indefinitamente_v1', inbox: 'boh_bc_inbox_2',
+  title: 'Indefinitamente', sub: 'The un, uno, una song', typeHint: 'Type the answer',
+  backHref: '../../italiano2/', backLabel: 'Boh',
+  hello: 'Canta con me! Listen first, then choose, then fill in the song.',
+  cheers: ['Perfetto!', 'Sì!', 'Esatto!', 'Eccellente!', 'Oooo!'],
+  song: { src: 'indefinitamente.mp3', voice: 'indefinitamente-voce.mp3' },
+  whole: { lines: LINES, starts: T, en: [4, 5, 25, 26, 27, 32, 33, 35, 54, 55, 60, 61, 62, 63, 68, 69, 70, 71, 72, 73, 74, 75, 108, 109],
+    parts: [['Intro', 0], ['Chorus', 8], ['Verse 1', 16], ['Verse 1', 24], ['Pre-chorus', 28], ['Chorus', 36], ['Verse 2', 44], ['Verse 2', 52], ['Bridge', 56], ['Bridge', 64], ['Bridge', 72], ['Call and response', 76], ['Call and response', 84], ['Un libro, uno zaino!', 92], ['Final chorus', 96], ['The end', 104]] },
+  rounds: true, quiet: true, spread: true,
+  levels: LEVELS, easy: easy, help: HELP
+});
+</script>
+<link rel="stylesheet" href="../../assets/bohphone.css?v=202610181100"><script src="../../assets/bohphone.js?v=202610151030" defer></script>
+</body>
+</html>
