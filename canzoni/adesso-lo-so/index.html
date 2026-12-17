@@ -101,8 +101,9 @@ var LINES = [
   'Il-lo-la-la-la,', 'I-gli-le-le-le,', 'Seven ways to say THE,', 'Canta insieme a me!', 'Il-lo-la-la-la,', 'I-gli-le-le-le,', 'Prima dicevo BOH…', 'ADESSO LO SO!',
   'Il, lo, la!', 'I, gli, le!', 'Adesso lo so!', 'Canta con me!'
 ];
-/* When each line starts, in hundredths of a second: Assunta's taps from the "Time the song" page (- = not sung). */
-var TIMES = 'ALS1:54,568,815,987,1075,1324,1706,2023,2315,2518,2659,2830,3087,3171,3309,3486,3652,3812,3989,4102,4272,4561,5009,5240,5639,5894,6122,6251,6433,6594,6772,6983,7127,7282,7449,7613,7785,7941,8106,8302,8582,8936,9153,9332,9462,9613,9818,9977,10145,10298,10791,11154';   /* tapped again and corrected by Assunta Scotto, December 15, 2026 (replaces December 11, 2026) */
+/* When each line starts, in hundredths of a second (- = not sung). Measured from the singing itself on December 16, 2026 with a speech
+   tool that gives the time of every word; it replaces the taps of December 15. These times belong to adesso-lo-so-v2.mp3. */
+var TIMES = 'ALS1:294,550,774,910,984,1310,1654,1990,2314,2482,2654,2826,2982,3150,3310,3486,3678,3790,4006,4166,4360,4694,5040,5374,5686,5846,6030,6214,6358,6526,6694,6862,7054,7214,7390,7558,7730,7890,8062,8230,8740,8918,9070,9246,9414,9578,9742,9918,10102,10432,10754,11118';   /* Boh. Created by Assunta Scotto, 2026. */
 var SONG_END = 116.4;
 var T = (function () {
   var p = TIMES.replace(/^ALS1:/, '').split(','), out = [];
@@ -110,12 +111,12 @@ var T = (function () {
   return out;
 })();
 var TIMED = T.some(function (x) { return x != null; });
-/* one line: from its start to the next sung line's start */
+/* one line: from just before its start to just before the next sung line (Dec 16: it used to run 0.2 s into the next line) */
 function span(k) {
   if (T[k] == null) return null;
   var end = SONG_END;
   for (var j = k + 1; j < T.length; j++) if (T[j] != null) { end = T[j]; break; }
-  return [Math.max(0, T[k] - 0.1), Math.min(SONG_END, end + 0.2)];
+  return [Math.max(0, T[k] - 0.08), end - 0.02];
 }
 /* the first of these lines that was sung (the chorus lines come back) */
 function line() { for (var i = 0; i < arguments.length; i++) { var s = span(arguments[i]); if (s) return s; } return null; }
@@ -124,7 +125,7 @@ function part(a, b) { var s = null, e = null; for (var k = a; k <= b; k++) { var
 /* Learn it! karaoke: the lines of one part light up while they are sung */
 function sing(a, b, title) {
   var h = '<p class="ly-sec">' + title + '</p>';
-  for (var k = a; k <= b; k++) { var x = span(k); h += '<p class="ly"' + (x ? ' data-at="' + x[0] + '" data-to="' + (x[1] - 0.2) + '"' : '') + '>' + LINES[k].replace(/\b(IL|LO|LA|GLI|LE)\b|\bI(?= [a-z])|L'(?=[a-z])/g, '<b>$&</b>') + '</p>'; }
+  for (var k = a; k <= b; k++) { var x = span(k); h += '<p class="ly"' + (x ? ' data-at="' + x[0] + '" data-to="' + (x[1] + 0.02) + '"' : '') + '>' + LINES[k].replace(/\b(IL|LO|LA|GLI|LE)\b|\bI(?= [a-z])|L'(?=[a-z])/g, '<b>$&</b>') + '</p>'; }
   return h;
 }
 function mix(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
@@ -364,7 +365,7 @@ BohDrill.mount(document.getElementById('lz'), {
   backHref: '../../italiano2/', backLabel: 'Boh',
   hello: 'Canta con me! Listen first, then choose, then fill in the song.',
   cheers: ['Perfetto!', 'Sì!', 'Esatto!', 'Eccellente!', 'Oooo!'],
-  song: { src: 'adesso-lo-so.mp3' },
+  song: { src: 'adesso-lo-so-v2.mp3' },   /* v2: same recording at one steady bitrate. In the first file players landed up to 0.4 s away from where they were sent (Dec 16 2026) */
   /* Play the whole song (Assunta, Dec 15 2026): [part, number of its first line]; en = the English lines. Boh. Created by Assunta Scotto, 2026. */
   whole: { lines: LINES, starts: TIMED ? T : null, en: [0, 10, 17, 18, 30, 31, 42],
     parts: [['Intro', 0], ['Chorus', 4], ['Verse 1', 12], ['Chorus', 20], ['Verse 2', 24], ['Dance break', 32], ['Final chorus', 40], ['The end', 48]] },
