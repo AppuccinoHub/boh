@@ -174,10 +174,11 @@
     '@media (min-width:800px) and (min-aspect-ratio:23/20){.dw-play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);gap:26px;align-items:stretch}' +
     '.dw-side{order:-1;justify-content:center;align-items:center}.dw-side .lz-bust{display:block;width:190px;height:206px}.dw-row{flex-direction:column;width:100%}.dw-ly p{font-size:28px}}';
   var lookWait = [];
-  function withLook(fn) {   /* loads the shared Boh drawing (bohlook.css + bohlook.js) once, only when the finish screen needs it */
+  function withLook(fn) {   /* loads the shared Boh drawing (bohlook.css + bohfit.css + bohlook.js) once, only when the finish screen needs it */
     if (W.BohLook) { fn(); return; }
     lookWait.push(fn); if (lookWait.length > 1) return;
     if (!D.getElementById('dr-look-css')) { var l = D.createElement('link'); l.id = 'dr-look-css'; l.rel = 'stylesheet'; l.href = ASSETS + 'bohlook.css?v=20261114b'; D.head.appendChild(l); }
+    if (!D.getElementById('dr-fit-css')) { var f = D.createElement('link'); f.id = 'dr-fit-css'; f.rel = 'stylesheet'; f.href = ASSETS + 'bohfit.css?v=20261114b'; D.head.appendChild(f); }   /* outfit fit: hides the painted-on clothes under an outfit, same file as the hub (fixed Dec 18 2026) */
     var s = D.createElement('script'); s.src = ASSETS + 'bohlook.js?v=20261114b';
     s.onload = s.onerror = function () { var a = lookWait; lookWait = []; a.forEach(function (f) { try { f(); } catch (e) {} }); };
     D.head.appendChild(s);
